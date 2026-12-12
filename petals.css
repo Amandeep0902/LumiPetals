@@ -1,0 +1,69 @@
+main{isolation:isolate;background:radial-gradient(ellipse at 78% 49%,#eab2a7 0,transparent 49%),linear-gradient(115deg,#fffaf1,#fbe2dc 71%,#f5d4bc)}
+.sprig{display:none}
+.bloom,.ornaments,.loose,.gild,.constellation{position:absolute;pointer-events:none;user-select:none}
+.bloom{background:url(rose.png) center/contain no-repeat;aspect-ratio:1;width:21vw;right:-2%;top:-4%;filter:drop-shadow(0 9px 8px #73442920);z-index:2}
+.bloom.lower{inset:auto auto -6% -3%;width:14vw;rotate:180deg;z-index:-1}
+main>div:first-child{z-index:1}
+.stage:before,.stage:after{border-color:#ad754d80;box-shadow:inset 0 0 26px #fffcf5a6}
+.stage:before{background:linear-gradient(125deg,#fff8ef70,transparent 45%,#ecb89033)}
+#fan{transform-origin:center 75%}
+#fan .paper{transition:transform .4s,box-shadow .4s}
+#fan .paper:last-child{box-shadow:1px 1px #ebc996,3px 3px #866247,5px 6px 0 #795330,0 28px 35px #64333860}
+#fan .paper:last-child:after{position:absolute;inset:0;content:'';background:linear-gradient(110deg,transparent 36%,#fff9 49%,transparent 60%);opacity:.5;translate:-130% 0}
+.ornaments{top:0;left:48%;width:9%;height:24%;color:#b08145}
+.ornaments svg{height:100%;width:100%;overflow:visible}
+.ornaments g{transform-origin:top;transform-box:fill-box}
+.loose{width:clamp(10px,1.25vw,22px);aspect-ratio:1.45;border-radius:90% 12% 80% 20%;background:radial-gradient(ellipse at 15% 10%,#fff2df,#eda39e 50%,#ae405c);box-shadow:2px 3px 6px #9d38362b;z-index:0}
+.gild{top:0;left:0;position:fixed;width:100%;height:3px;background:linear-gradient(90deg,#ae4566,#dfb85f,#ad3753);transform-origin:left;transform:scaleX(0);z-index:9}
+#motion,#portfolio,#services,footer{position:relative;isolation:isolate;overflow:clip}
+#motion{background:radial-gradient(ellipse at 76% 52%,#326654,transparent 53%),linear-gradient(125deg,#072827,#0e4138)}
+.constellation{inset:0;z-index:-1;overflow:hidden}
+.constellation i{position:absolute;font-style:normal;color:#ffe3aa;opacity:.5;text-shadow:0 0 9px #ffdd9988}
+#portfolio,#services{background:radial-gradient(ellipse at 50% 0%,#fff9ef,transparent 630px),#fffcf8}
+#portfolio>.label:before,#portfolio>.label:after,#services>.label:before,#services>.label:after{display:inline-block;width:68px;background:linear-gradient(#cba567,#cba567) center/100% 1px no-repeat;line-height:1.5}
+#portfolio .label:before,#services .label:before{text-align:left}#portfolio .label:after,#services .label:after{text-align:right}
+#services{background:linear-gradient(112deg,#f9e8e1,#fff5e9 54%,#f7ddcf);box-shadow:inset 0 2px 0 #e7c69966}
+.pricebox{align-items:center}
+.scrollcase{position:relative;perspective:1000px;align-self:center;margin:28px 9px}
+.scrollcase .bundle{border-radius:2px;border:0;outline:4px double #e7c493;outline-offset:-14px;background:linear-gradient(90deg,#42121d60,transparent 10% 88%,#42121d70),radial-gradient(ellipse at top,#90384e,#5b1c32 85%);box-shadow:0 18px 28px #713b3729;padding:40px 32px;text-align:center}
+.scrollcase .bundle h3{margin:14px auto}.scrollcase .bundle p{margin:15px auto 23px}
+.rod{height:21px;border-radius:8px;position:absolute;left:-4%;width:108%;background:linear-gradient(#855022,#e9b35b 16%,#fff5bd 32%,#c88834 60%,#8d4b19 83%,#d5a15b);box-shadow:0 5px 7px #3a081f50;top:-10px;z-index:1;pointer-events:none}
+.rod:last-child{top:auto;bottom:-10px}
+.rod:after,.rod:before{content:'';position:absolute;width:21px;height:32px;background:linear-gradient(90deg,#885021,#f6ce79 28%,#fff2ac 40%,#b78031 68%,#753808);border-radius:45%;top:-6px;left:-3px;border:1px solid #a97441}
+.rod:after{left:auto;right:-3px}
+footer{background:radial-gradient(ellipse at center,#fffaf2,#f6d9d4)}
+footer .bloom{width:min(26vw,390px);z-index:-1}
+footer .bloom.lower{width:min(23vw,330px)}
+#grid>button{transform-style:preserve-3d}
+#grid button:focus-visible,.pill:focus-visible{outline:3px solid #bf9254;outline-offset:5px}
+.pill{transition:box-shadow .3s,translate .3s}
+@media(hover:hover){.pill:hover{translate:0 -2px;box-shadow:0 9px 20px #5a102b2a}}
+@keyframes glint{0%,62%{translate:-130% 0}90%,100%{translate:130% 0}}
+@keyframes glimmer{0%,100%{opacity:.15;scale:.7}50%{opacity:.85;scale:1.13}}
+@keyframes sway{0%,100%{rotate:-4deg}50%{rotate:5deg}}
+@keyframes breeze{0%,100%{translate:0 0;rotate:12deg}50%{translate:10px 14px;rotate:55deg}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.still) .loose{animation:breeze 6s ease-in-out infinite;animation-delay:var(--lag)}
+html:not(.still) .constellation i{animation:glimmer 4s ease-in-out infinite;animation-delay:var(--lag)}
+html:not(.still) .ornaments g{animation:sway 5s ease-in-out infinite;animation-delay:var(--lag)}
+html:not(.still) #fan .paper:last-child:after{animation:glint 8s ease-in-out infinite}
+}
+.still #fan,.still #grid button:hover .world,.still #grid button:hover .print,.still .reels button:hover{transform:none!important}
+@media(max-width:900px){.scrollcase{width:min(92%,465px);margin:24px auto}.ornaments{left:47%;height:19%}.bloom{width:23vw}.bloom.lower{width:12vw}.scrollcase .bundle{padding:34px 24px}}
+@media(max-width:700px){
+.bloom{width:32vw;top:-2%;right:-4%}.bloom.lower{width:30vw;bottom:-3%;left:-4%}
+.ornaments{top:46%;height:12%;left:1%;width:13%}
+main>div:first-child .label{font-size:11px;letter-spacing:1.3px}
+main{padding-top:49px;padding-bottom:21vw}
+.stage{margin-top:15vw}
+.pausefilm{bottom:-20%;padding:9px 16px}
+.scrollcase .bundle h3{font-size:32px}
+footer{padding:65px 7% 75px}footer .bloom,footer .bloom.lower{width:34vw}
+#portfolio>.label:before,#portfolio>.label:after,#services>.label:before,#services>.label:after{width:38px}
+}
+main .bloom.lower{bottom:-3%;left:-1%;width:12vw}
+main .bloom:not(.lower){right:-1%;top:-1%}
+#fan .paper:first-child{transform:translateX(calc(-66% - var(--spread,0%))) rotate(-14deg) rotateY(12deg)}
+#fan .paper:nth-child(2){transform:translateX(calc(66% + var(--spread,0%))) rotate(14deg) rotateY(-12deg)}
+@media(min-width:701px){main h1{font-size:4.85vw}}
+@media(max-width:700px){main .bloom.lower{width:27vw}main .bloom:not(.lower){width:30vw}.loose:nth-last-child(7),.loose:nth-last-child(6),.loose:nth-last-child(5){display:none}}

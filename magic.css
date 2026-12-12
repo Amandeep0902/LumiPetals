@@ -1,0 +1,43 @@
+.tools,.switches{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;margin:0 auto 22px}
+.tools button,.switches button{font-size:14px;padding:6px 0;border-bottom:1px solid #ba927755}
+.tools button:hover{color:#aa4163;border-color:currentColor}
+.switches{gap:5px 12px;color:#ffe0ce;margin:0}.switches button{font-size:13px}
+.float{position:fixed;right:18px;bottom:18px;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;box-shadow:0 5px 20px #08362233;background:#176749;z-index:5}
+.env{display:block;position:relative;width:94%;margin:45px auto 30px;aspect-ratio:1.58;perspective:780px;background:#a44f54;box-shadow:0 19px 34px #69362f48;border-radius:6px}
+.env:after,.fold,.insert,.wax{content:'';position:absolute;inset:0}
+.env:after{background:linear-gradient(32deg,#d18c80 49%,transparent 50%),linear-gradient(-32deg,#df9987 49%,transparent 50%)}
+.fold{clip-path:polygon(0 0,100% 0,50% 65%);background:linear-gradient(#efb59e,#c07065);transform-origin:top;transition:transform .65s;z-index:2}
+.insert{inset:5%;background:url(hero.jpg) center/cover;transition:transform .6s .35s}
+.wax{margin:auto;display:grid;place-items:center;font:italic 32px Georgia;color:#f9cf88;border-radius:50%;width:64px;height:64px;background:radial-gradient(#81212a,#ae4046 60%,#621521);border:5px double #6e2027;box-shadow:0 4px 8px #4a151677;z-index:3;transition:.32s}
+.env:hover .wax{scale:1.08}.opened .wax{opacity:0;transform:rotate(50deg) scale(1.6)}.opened .fold{transform:rotateX(165deg)}.opened .insert{transform:translateY(-54%)}
+.unseal{padding:24px 0}.unseal h2{font-size:36px;overflow-wrap:anywhere}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,42%),1fr));padding:24px;gap:22px}.compare button{max-width:270px;width:100%;margin:auto}
+.check{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border-bottom:1px solid #e3ccc4}.check input{width:20px;height:20px;margin:0;accent-color:#842d48}
+#code svg{max-width:100%;height:auto}.book h3,#notes{overflow-wrap:anywhere}
+#page{transform-origin:left;min-height:260px;background:#fff4e8;padding:14px;border:4px double #dab28d;border-radius:4px 18px 18px 4px;box-shadow:inset 10px 0 20px #74361f12,3px 5px 0 #ebd6c5}
+#memory{aspect-ratio:1;width:min(75%,210px);margin:15px auto;border-radius:50% 50% 4px 4px}.timeline{text-align:left;line-height:2;border-left:2px solid #c99858;padding-left:14px}
+.theatre{position:relative;background:radial-gradient(ellipse at top,#643e39,#241319);transition:background 1s;padding-inline:10px}.theatre.night{background:#0b1532}
+.theatre .scene{transition:filter 1.4s,transform .25s;isolation:isolate}
+.theatre.night .scene{filter:brightness(.84) hue-rotate(-22deg) saturate(1.25)}
+.land:after{content:'';position:absolute;inset:0;background:var(--wash,transparent);mix-blend-mode:color;border-radius:inherit;opacity:.82}
+.petal{position:absolute;top:-18px;width:9px;height:15px;border-radius:80% 0 80% 0;pointer-events:none;z-index:2}
+.spark{position:fixed;pointer-events:none;z-index:100;color:#d8a355}
+.scene.phone{outline:8px solid #161515;border-radius:28px;box-shadow:10px 3px 0 6px #907861,13px 14px 30px #0009;margin-bottom:10px}.phone:before{content:'';position:absolute;top:2%;left:36%;width:28%;height:4%;background:black;border-radius:20px;z-index:3}
+#turner input{padding:0;width:65%;accent-color:#ecba8b}
+.portrait{position:absolute;right:4%;bottom:9%;width:25%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid #fff9ea;box-shadow:0 4px 12px #0004}
+.simple .world{background:white;color:#333;transform:none!important}.scene.simple .land,.scene.simple .accent,.scene.simple .portrait,.scene.simple .door{display:none}
+.simple .world .type{inset:25% 0 auto;text-align:center;background:transparent;border:0}.simple .world .pair{display:block;font:calc(10cqw * var(--fit,1)) Arial;letter-spacing:0;text-transform:none;margin:15px auto}.simple .world .date{position:static}.simple .world .place{color:#333;background:white}
+.sidebar .tools{margin-bottom:8px;gap:4px 14px}.sidebar h2{margin:10px 0;font-size:34px}.sidebar p{margin:10px auto}.sidebar{padding:38px 6% 20px}.sidebar .fields>*{margin:6px 0;padding:10px 6px;min-width:0}.sidebar .browse{margin-top:14px}
+@media(max-width:680px){.sidebar{padding-top:18px}.theatre .scene{width:min(65%,33vh)}.float{right:12px;bottom:12px;width:46px;height:46px}.tools{gap:5px 12px}}
+@media(prefers-reduced-motion:reduce){.env *{transition:none}}
+.theatre .stars{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 1.8s;background:radial-gradient(circle,#fff9bf 0 .9px,transparent 1.5px) 0 0/43px 67px,radial-gradient(circle,#ffe7b5 0 .7px,transparent 1.2px) 10px 13px/73px 37px}
+.theatre.night .stars{opacity:.55}.theatre.night .land:before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#18144780,transparent 54%,#db7a2866)}
+.diya{position:absolute;bottom:6%;left:6%;width:11%;height:3.7%;background:linear-gradient(#ffcf66,#a04017 40%,#793011);border-radius:4% 4% 100% 100%;box-shadow:0 -3px 11px #ffcb52;pointer-events:none}
+.diya:before{content:'';position:absolute;width:35%;height:117%;left:32%;bottom:100%;background:linear-gradient(#fff4ad,#ffb52e);border-radius:80% 10% 65% 45%;box-shadow:0 0 8px #ffc348,0 0 15px #ff903a;transform-origin:bottom;animation:glow 1s alternate infinite}
+.rightLamp{left:auto;right:6%}.templeBell{position:absolute;left:7%;top:4%;width:6%;height:4%;transform-origin:50% -100%;background:linear-gradient(90deg,#ad702a,#ffe899,#98571c);border-radius:55% 55% 10% 10%;border-bottom:2px solid #e7b557;animation:swing 2.7s alternate infinite}
+.templeBell:before{content:'';position:absolute;bottom:98%;height:115%;border-left:2px solid #ba8338}
+@keyframes glow{from{transform:scale(.88) rotate(12deg)}to{transform:scaleY(1.15) rotate(-10deg)}}@keyframes swing{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+.scene.simple .diya,.scene.simple .templeBell{display:none}
+.theatre .scene{z-index:1}.theatre .switches{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.diya:before,.templeBell{animation:none}}
+.theatre{align-self:stretch;display:flex;flex-direction:column;justify-content:center}.theatre .scene{flex:none}.theatre #again{margin:auto auto 0}.compare{margin:0 auto;max-width:700px}

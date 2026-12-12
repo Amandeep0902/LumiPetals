@@ -1,0 +1,59 @@
+main{background:radial-gradient(ellipse at 78% 44%,#edb2a2,transparent 48%),linear-gradient(120deg,#fffbf3 10%,#ffebe5 57%,#edd0bb)}
+.sprig{position:absolute;left:-2%;bottom:-2%;width:10%;color:#ae7749;opacity:.53;z-index:-1;pointer-events:none}
+.sprig:last-child{left:auto;right:-1%;bottom:auto;top:0;transform:rotate(180deg);width:14%}
+.stage:before,.stage:after{content:'';position:absolute;pointer-events:none;inset:-7% 11% -5%;border:1px solid #ac775680;border-radius:50% 50% 7% 7%/58% 58% 5% 5%}
+.stage:after{inset:-9% 9% -7%;border-color:#b88c5961}
+.fan .paper:last-child{background:#241b1a;padding:5px;aspect-ratio:9/16;border:3px solid #b99863;border-radius:2.1vw;box-shadow:1px 1px 0 #e8c899,3px 3px 0 #866247,0 22px 34px #64333854;transform:translateZ(44px) rotateY(-7deg)}
+.fan video{width:100%;height:100%;object-fit:cover;display:block;border-radius:1.6vw}
+.pausefilm{position:absolute;bottom:-12%;font-size:13px;color:#6a3f32;background:#fff9f1;border:1px solid #d6b596;border-radius:30px;padding:8px 16px;z-index:3}
+#motion{display:grid;grid-template-columns:42% 58%;align-items:center;text-align:left;background:radial-gradient(ellipse at 76% 52%,#275d53,transparent 50%),#0c3532;color:#fff9ed;padding:5% 7%;border-block:4px double #b69262}
+#motion i,#motion .label{color:#f1cc8f}#motion p{color:#f5e8d3;max-width:365px}#motion .pill{background:#ffecd0;color:#54283b}
+#motion h2{margin-bottom:15px}#motion .label:before{margin-left:0}
+.reels{display:flex;justify-content:center;align-items:center;perspective:1050px;gap:2.7%;padding:16px 0}
+.reels button{width:28%;color:#fff3df;transition:transform .4s}
+.reels button:first-child{transform:rotateY(21deg) rotate(-5deg)}
+.reels button:last-child{transform:rotateY(-21deg) rotate(5deg)}
+.reels button:nth-child(2){transform:translateZ(42px);z-index:1}
+.reels button:hover,.reels button:focus-visible{transform:translateZ(65px) translateY(-5px);z-index:2}
+.reels button>span:last-child{display:block;font:italic clamp(15px,1.65vw,27px) Georgia;margin-top:14px}
+.cinestill{position:relative;display:block;overflow:hidden;border-radius:10px;aspect-ratio:9/16;box-shadow:0 16px 30px #0b141645;outline:1px solid #eac7869c}
+.cinestill img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s}
+button:hover .cinestill img{transform:scale(1.04)}
+.play{display:grid;place-items:center;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);padding-left:2px;border:1px solid white;border-radius:50%;background:#2c132195;backdrop-filter:blur(6px);width:clamp(32px,3vw,48px);aspect-ratio:1;color:white;font-size:14px}
+#filters{scroll-margin:16px}#filters button:last-child:before{content:'▶ ';font-size:12px}
+.screen{display:grid;place-items:center;background:#102522;padding:20px}
+.screen video{display:block;height:min(75dvh,710px);max-width:100%;aspect-ratio:9/16;object-fit:contain;background:#091815;box-shadow:0 16px 36px #04100e99;border-radius:10px}
+#grid.motiongrid .cinestill{box-shadow:0 10px 20px #40221824}
+[hidden]{display:none!important}
+@media(max-width:900px){main{padding-bottom:8vw}#motion{padding:6% 4%}#motion h2{font-size:34px}.reels button{width:30%}.pausefilm{bottom:-16%}}
+@media(max-width:700px){main{padding-bottom:19vw}.stage{margin-top:15vw}.pausefilm{bottom:-18%}.fan .paper:last-child{border-radius:4vw;padding:3px}.fan video{border-radius:3vw}.sprig{width:23%}.sprig:last-child{width:24%}#motion{display:flex;flex-direction:column;text-align:center;padding:36px 4%}#motion p{margin:14px auto 18px}.reels{order:1;margin-top:23px;width:100%}.reels button>span:last-child{font-size:14px}.screen video{height:45dvh}.screen{padding:14px}.reels button:nth-child(2){transform:translateZ(24px)}}
+@media(max-width:900px){header{flex-wrap:wrap;row-gap:14px}header nav{display:flex;width:100%;order:3;justify-content:space-around;padding-top:12px;border-top:1px solid #eeddd4}header nav a{font-size:14px}.float{right:9px;bottom:10px;width:40px;height:40px}.float svg{width:22px}}
+@media(max-width:365px){header nav a{font-size:13px}.brand svg{display:none}.actions{flex-wrap:wrap}}
+@media(max-width:700px){
+header nav a,.tools button,.browse button,.actions .link,.switches button{display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+header nav{padding-top:4px}header{padding-bottom:4px;row-gap:9px}
+dialog{max-height:94dvh;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+dialog .close{width:40px;height:40px}
+.screen video{height:min(42dvh,100vw)}
+#filters button{min-height:42px}
+input,select,textarea{font-size:16px;max-width:100%}
+.float{bottom:max(12px,env(safe-area-inset-bottom));right:10px}
+#portfolio,#services,#motion,footer{padding-bottom:52px}
+}
+#fan>* ,#fan video,.env>*{pointer-events:none}
+#fan,.env{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.unseal{padding:14px 0 0}.unseal h2{margin:14px 0;font-size:clamp(25px,7vw,36px)}
+.unseal .env{width:min(93%,38vh,352px);margin:18px auto 12px;isolation:isolate}
+.unseal .insert{z-index:1;inset:4% 5%;background:linear-gradient(140deg,#fffdf5,#ffe9d7);border:4px double #bf9454;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6%;gap:5%;font-family:Georgia;box-shadow:0 4px 10px #50101955;opacity:0;transition:transform .63s .26s,opacity .18s .15s}
+.insert small{letter-spacing:1px;text-transform:uppercase;font-size:12px}
+.insert strong{font:italic clamp(16px,5vw,24px) Georgia;overflow-wrap:anywhere;max-width:100%}
+.insert em{font-size:14px}
+.env:after{z-index:2;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);background:linear-gradient(32deg,#cd8274 49%,#e5a392 50%);pointer-events:none}
+.env .fold{z-index:3}.env .wax{z-index:4}
+.env.opened .fold{z-index:0}.env.opened .insert{opacity:1;transform:translateY(-49%)}
+.unseal:has(.opened) h2,.unseal:has(.opened) .label{opacity:0}
+#customise{display:block;margin:12px auto}
+#hint{margin:12px 0;font-size:15px}
+.notes .pill+.pill{margin-top:10px}
+@media(max-width:700px){.unseal .env{width:min(95%,36vh)}.unseal .insert strong{font-size:16px}}

@@ -1,0 +1,107 @@
+header .brand{gap:4%;width:clamp(228px,22.4vw,290px);flex:none}
+header .brand>img{display:block;width:66%;height:auto}
+header .signature{position:relative;display:block;width:30%;aspect-ratio:3/2;transform:scale(1.36);mix-blend-mode:multiply;pointer-events:none}
+.signature img,.signature svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.signature img{filter:brightness(1.09);clip-path:polygon(0 0,65% 0,65% 32%,74% 32%,74% 30.4%,83% 30.4%,83% 0,100% 0,100% 100%,0 100%)}
+header .brand .signature svg{display:block!important;width:100%;height:100%;overflow:visible}
+.signature path{transform-origin:284px 80px;stroke:#b97827;stroke-width:1.4;fill:url(#petal-gold)}
+.signature .west{--angle:42deg;--fold:55deg}
+.signature .east{--angle:-42deg;--fold:-55deg}
+.signature .middle{--angle:0deg;--fold:32deg}
+@media(prefers-reduced-motion:no-preference){
+html:not(.still) .signature path{animation:open-gold 8s cubic-bezier(.22,.65,.23,1) infinite}
+html:not(.still) .signature .middle{animation-delay:-.12s}
+html:not(.still) .signature .east{animation-delay:.09s}
+html:not(.still) .signature stop{animation:gold-light 8s ease-in-out infinite}
+html:not(.still) .signature stop:nth-child(2){animation-delay:.13s}
+html:not(.still) .signature stop:nth-child(3){animation-delay:.23s}
+html:not(.still) .signature stop:nth-child(4){animation-delay:.32s}
+html:not(.still) .signature stop:nth-child(5){animation-delay:.42s}
+}
+@keyframes open-gold{
+0%,100%{transform:perspective(190px) rotateZ(var(--angle)) rotateY(var(--fold)) rotateX(32deg) scale(.66)}
+17%{transform:perspective(190px) rotateZ(0deg) rotateY(-6deg) rotateX(-8deg) scale(1.09)}
+25%,87%{transform:perspective(190px) rotateZ(0deg) rotateY(0deg) rotateX(0deg) scale(1)}
+}
+@keyframes gold-light{14%,23%{stop-color:var(--tone)}18%{stop-color:#fffce1}}
+@media(max-width:700px){header .brand{width:min(51vw,230px)}}
+
+/* Opening monogram. The website renders underneath while the petals open. */
+#lp-intro{display:none}
+@media(prefers-reduced-motion:no-preference){
+#lp-intro.show{
+ position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;
+ width:100%;height:100%;padding:0;border:0;overflow:hidden;
+ background:transparent;mix-blend-mode:multiply;--size:min(86vw,62vh,490px)
+}
+body:has(>#lp-intro.show):before{
+ content:"";position:fixed;inset:0;z-index:2147483645;
+ background:radial-gradient(ellipse at center,#fffdf7 0%,#fff6ef 39%,#f9e4de 80%,#efd1c3);
+ animation:lp-reveal .77s 2.5s cubic-bezier(.45,0,.55,1) forwards
+}
+#lp-intro .signature{
+ position:relative;display:block;width:100%;aspect-ratio:3/2;
+ mix-blend-mode:multiply;animation:lp-arrive 1.6s both
+}
+#lp-intro .signature path{fill:url(#intro-gold);animation:lp-unfold 1.23s .25s cubic-bezier(.22,.64,.26,1) both}
+#lp-intro .signature .middle{animation-delay:.12s}
+#lp-intro .signature .east{animation-delay:.34s}
+#lp-intro .signature stop{animation:lp-shine .56s ease-in-out both;animation-delay:calc(1.09s + var(--i)*.075s)}
+#lp-intro .signature svg{overflow:visible}
+#lp-intro .signature:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(108deg,transparent 40%,#fff9dcab 49%,transparent 56%) 105% center/270% 100% no-repeat;
+ mix-blend-mode:screen;animation:lp-sheen 1.38s .48s ease-in-out both
+}
+#lp-intro:before{
+ content:"";position:absolute;width:min(84vw,68vh,540px);aspect-ratio:1;border-radius:50%;
+ border:1px solid #bb783b40;box-shadow:0 0 0 7px #fffaf532,0 0 0 8px #c2894926;
+ mask-image:linear-gradient(125deg,black 5%,transparent 34%,transparent 62%,black 98%);
+ animation:lp-halo 2.85s ease-out both
+}
+#lp-intro small{position:absolute;bottom:max(6%,env(safe-area-inset-bottom));font:13px Georgia,serif;letter-spacing:.14em;color:#754452}
+#lp-intro .lp-flight{
+ position:absolute;width:var(--size);aspect-ratio:3/2;top:50%;left:50%;
+ margin-left:calc(var(--size) * -.5);margin-top:calc(var(--size) / -3);
+ animation:lp-dock 1.04s 2.33s cubic-bezier(.63,.02,.19,1) both
+}
+#lp-intro .lp-title{
+ position:absolute;top:calc(50% + var(--size) * .26);left:0;right:0;
+ font:normal min(4.35vw,3.35vh,24px)/1.4 Georgia,serif;white-space:nowrap;
+ text-align:center;letter-spacing:.145em;padding-left:.145em;
+}
+#lp-intro .lp-title span{
+ display:inline-block;color:#783e19;
+ background:linear-gradient(108deg,#793c18 25%,#bb7825 40%,#ffdc83 48%,#fff3cd 50%,#dfaa51 55%,#874718 73%) 100% 0/370% 100%;
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ animation:lp-letter .39s cubic-bezier(.21,.75,.33,1) calc(.49s + var(--order) * .056s) both,
+ lp-polish .69s ease-in-out calc(1.2s + var(--order) * .033s) both
+}
+#lp-intro .lp-title,#lp-intro small{animation:lp-away .36s 2.27s ease-in both}
+#lp-intro:focus-visible{outline:2px solid #852c45;outline-offset:-6px}
+}
+@keyframes lp-arrive{
+ 0%{opacity:0;transform:perspective(700px) rotateX(16deg) scale(.83)}
+ 28%{opacity:1;transform:perspective(700px) rotateX(0deg) scale(.98)}
+ 100%{opacity:1;transform:none}
+}
+@keyframes lp-unfold{
+ 0%{transform:perspective(180px) rotateZ(var(--angle)) rotateY(var(--fold)) rotateX(56deg) scale(.18)}
+ 73%{transform:perspective(180px) rotateZ(0deg) rotateY(-8deg) rotateX(-10deg) scale(1.09)}
+ 100%{transform:none}
+}
+@keyframes lp-shine{0%,100%{stop-color:var(--tone)}48%{stop-color:#fffbe3}}
+@keyframes lp-sheen{from{background-position:115% center}to{background-position:-15% center}}
+@keyframes lp-halo{from{opacity:0;transform:scale(.76) rotate(-35deg)}45%,78%{opacity:1}to{opacity:0;transform:scale(1.1) rotate(22deg)}}
+@keyframes lp-reveal{to{opacity:0;visibility:hidden}}
+@keyframes lp-letter{from{opacity:0;transform:perspective(90px) translateY(.38em) rotateX(-55deg)}to{opacity:1;transform:none}}
+@keyframes lp-polish{from{background-position:100% 0}to{background-position:0% 0}}
+@keyframes lp-away{to{opacity:0;transform:translateY(.32em)}}
+@keyframes lp-dock{
+ from{transform:translate3d(0,calc(var(--size) * -.075),0) scale(1)}
+ to{transform:translate3d(var(--x),var(--y),0) scale(var(--ratio))}
+}
+@media(prefers-reduced-motion:no-preference){
+ #lp-intro.show ~ header .brand>img{animation:lp-wordmark .23s 3.12s ease-out both}
+}
+@keyframes lp-wordmark{from{opacity:0;transform:translateX(5px)}to{opacity:1;transform:none}}
