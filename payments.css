@@ -1,0 +1,35 @@
+.purchase{margin:24px 0;padding:24px;border:1px solid #c6a46a66;border-radius:18px;background:linear-gradient(130deg,#fffaf5,#f8e9e3)}
+.purchase h3{font:30px Georgia,serif;margin:10px 0}
+.purchase-summary{font:22px Georgia,serif;color:#75213f}
+.purchase p{line-height:1.55}
+.purchase-scope,.payment-methods{font-size:14px}
+.pay-form{display:grid;gap:14px;margin:22px 0}
+.pay-form label{font-size:15px;display:grid;gap:6px}
+.pay-form input:not([type=checkbox]){display:block;width:100%;min-height:46px;border-radius:8px;padding:12px;border:1px solid #c3a6aa;font:16px Arial;background:#fff;color:#502331}
+.pay-form .consent{display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.consent input{width:19px;height:19px;flex:none;accent-color:#842d48}
+.pay-button:disabled{opacity:.6;cursor:not-allowed}
+.payment-status{font-size:15px}
+@media(max-width:450px){.purchase{padding:18px 14px}.purchase .pill{width:100%;justify-content:center}}
+
+.whatsapp{background:#196b50!important;color:white!important}footer .whatsapp{margin:10px}.wa-float{position:fixed;z-index:20;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px);right:12px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#196b50;color:white;box-shadow:0 5px 18px #13513d33}
+#panel:has(#service){text-align:center}
+#panel:has(#service) [hidden]{display:none!important}
+#panel:has(#service) h3{margin:6px 0;font:30px Georgia,serif}
+#panel .purchase-summary{font:17px Georgia,serif;margin:8px 0 18px}
+#panel .brief{text-align:left;margin:12px 0;border:0;padding:0;font-size:15px}
+#panel .brief summary{cursor:pointer;padding:8px 0}
+#panel .purchase{padding:0;margin:14px 0;background:none;border:none}
+#panel .pay-form{gap:10px;text-align:left;margin:12px 0}
+#panel .pay-form input{margin:0}
+#panel .payment-status{font-size:14px;margin:8px 0}
+#panel #cp{display:block;font-size:14px;margin:12px auto}
+#panel:has(#service) a.pill{display:inline-flex;width:auto;padding:12px 15px;margin:4px;font-size:14px}
+#panel .pay-button{justify-content:center}
+#panel #statusMsg{overflow-wrap:anywhere}
+#panel .upi-card{background:#fffaf5;border:1px solid #d8b98a;border-radius:18px;color:#70203c;padding:16px 8px;font-size:14px}
+#panel .upi-card strong{font:24px Georgia,serif}
+#panel .upi-code{width:min(228px,100%);aspect-ratio:1;position:relative;overflow:hidden;margin:12px auto;background:white}
+#panel .upi-code img{position:absolute;width:153.18%;height:auto;max-width:none;left:-26.36%;top:-142.72%;border-radius:0;margin:0;display:block}
+#panel .upi-card p{max-width:340px;margin:10px auto;font-size:14px}
+#panel .upi-card a[download]{text-decoration:underline;color:inherit}

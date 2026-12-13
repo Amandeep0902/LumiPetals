@@ -1,0 +1,6 @@
+const fs=require('fs')
+fs.mkdirSync('dist/server',{recursive:true})
+fs.mkdirSync('dist/.openai',{recursive:true})
+const catalog=fs.readFileSync('worker/catalog.json','utf8')
+fs.writeFileSync('dist/server/index.js','const CATALOG='+catalog+';\n'+fs.readFileSync('worker/payment.js','utf8'))
+if(fs.existsSync('.openai/hosting.json')) fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json')
