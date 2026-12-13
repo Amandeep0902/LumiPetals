@@ -65,3 +65,12 @@ article+article{margin-top:36px}
 .rose-event:before{content:'';display:block;aspect-ratio:1;margin:4% 4% 9%;background:url(lp-03/rituals.jpg) right bottom/202%;border-radius:50% 50% 3px 3px}
 @media(max-width:800px){.rose-card{width:38%;left:16%;padding-top:10%}.rose-event{right:12%;width:35%}.mini-dice b{width:7cqw;height:7cqw}}
 @media(prefers-reduced-motion:no-preference){.preview:hover .rose-card{transform:translateY(-51%) rotate(-11deg) rotateY(10deg)}.preview:hover .rose-event{transform:translateY(-47%) rotate(12deg) rotateY(-10deg)}}
+#lp-04 .preview{container-type:inline-size;overflow:hidden}
+.ruby-cover,.ruby-page{position:absolute;top:50%;width:45%;aspect-ratio:2/3;left:9%;text-align:center;padding-top:26%;border-radius:4px;background:url(lp-04/velvet.jpg) center/cover;color:#fff1bc;font:italic 5.6cqw Georgia,serif;transform:translateY(-50%) rotate(-10deg);box-shadow:2px 2px #d79344,4px 4px #ffe4a9,5px 6px #89213b,2px 18px 26px #58200b66}
+.ruby-page{background-image:url(lp-04/portrait.jpg);padding-top:13%;left:47%;color:#7d1427;transform:translateY(-47%) rotate(8deg)}
+.ruby-page em{display:block;font:2.2cqw Georgia;letter-spacing:.1em;margin-top:2cqw}
+@media(prefers-reduced-motion:no-preference){
+.ruby-cover,.ruby-page{transition:transform .7s}
+.preview:hover .ruby-cover{transform:translateY(-51%) rotate(-12deg) rotateY(15deg)}
+.preview:hover .ruby-page{transform:translateY(-50%) rotate(11deg) rotateY(-12deg)}
+}

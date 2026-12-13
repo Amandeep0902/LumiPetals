@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ira &amp; Arjun · The Ruby Keepsake | LumiPetals LP-04</title>
+<meta name="theme-color" content="#721329">
+<meta property="og:image" content="https://www.lumipetals.com/lp-04/velvet.jpg">
+<link rel="icon" href="/lp.svg">
+<link rel="preload" as="image" href="/lp-04/velvet.jpg">
+<link rel="stylesheet" href="/lp-04/book.css">
+<script src="/lp-04/book.js" defer></script>
+</head>
+<body>
+<main>
+<div class="stage">
+<div class="book">
+<div class="portrait" inert>
+<small>With our families</small>
+<h1>Ira <i>&amp;</i> Arjun</h1>
+<p>We invite you to our wedding<br>in the gardens of Mysuru.</p>
+<a class="button" href="#date">Save the date ↓</a>
+</div>
+<button id="cover" aria-label="Open Ira and Arjun’s wedding invitation">
+<span class="front">
+<small>Shubh Vivah</small>
+<span class="names">Ira <i>&amp;</i> Arjun</span>
+<span class="flourish">❧</span>
+<span class="tap">Tap to open</span>
+</span>
+<span class="back"></span>
+</button>
+</div>
+<div id="petals" aria-hidden="true"></div>
+</div>
+<div id="inside" hidden>
+<section id="date">
+<small>Chapter one</small>
+<h2>Save the date</h2>
+<div class="scroll">
+<div class="sheet" inert>
+<div>
+<small>Sunday</small>
+<time datetime="2027-12-12T10:00:00+05:30">12 December 2027</time>
+10:00 AM IST · Mysuru
+<div id="countdown"></div>
+<button class="button" id="save">Add to calendar</button>
+</div>
+</div>
+</div>
+<button id="pull" aria-expanded="false" aria-label="Pull or tap the tassel to reveal our wedding date">
+<svg viewBox="0 0 60 142" height="118" aria-hidden="true">
+<defs><linearGradient id="gold"><stop stop-color="#834008"/><stop offset=".35" stop-color="#ffe58a"/><stop offset=".52" stop-color="#be700d"/><stop offset=".8" stop-color="#ffdc80"/><stop offset="1" stop-color="#7a360a"/></linearGradient></defs>
+<g fill="url(#gold)" stroke="#9c5818"><path d="M27 0h6v38h-6z"/><circle cx="30" cy="46" r="12"/><path d="M20 66 Q30 53 40 66 L53 130 Q30 140 7 130Z"/><rect x="17" y="57" width="26" height="12" rx="5"/></g>
+<path stroke="#82380f" opacity=".55" fill="none" d="M23 71L14 131M26 71L20 132M29 71L27 134M33 71L35 133M36 71L42 132M39 71L48 131"/>
+</svg>
+<span>Pull or tap the tassel</span>
+</button>
+</section>
+<section id="festivities">
+<small>Chapter two</small>
+<h2>Our celebrations</h2>
+<div class="carousel">
+<button id="prev" aria-label="Previous event">‹</button>
+<div id="album"></div>
+<button id="next" aria-label="Next event">›</button>
+</div>
+<div id="caption" aria-live="polite"></div>
+<button class="button" id="eventSave">Add to calendar</button>
+</section>
+<section class="venue">
+<small>Chapter three</small>
+<h2>Meet us in Mysuru</h2>
+<p>Lalitha Mahal Palace Hotel<br>Mysuru, Karnataka</p>
+<a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Lalitha+Mahal+Palace+Hotel+Mysuru" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+<h2>Will you join us?</h2>
+<button class="reply" aria-pressed="false">With joy</button>
+<button class="reply" aria-pressed="false">Can’t attend</button>
+<p role="status">Sample RSVP · Your reply stays on this page.</p>
+</section>
+<footer>
+<small>LumiPetals Studio · LP-04</small>
+<h2>The Ruby Keepsake</h2>
+<a class="button" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-04.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
+<div><button id="again">↻ Replay book</button> · <a href="/#portfolio">All invitations</a></div>
+</footer>
+</div>
+</main>
+<dialog aria-labelledby="eventName">
+<form method="dialog"><button aria-label="Close calendar options">×</button></form>
+<small>Sample invitation</small>
+<h2 id="eventName"></h2>
+<p id="when"></p>
+<a class="button" id="google" target="_blank" rel="noopener noreferrer">Google Calendar ↗</a>
+<a id="file">Apple Calendar / Outlook (.ics)</a>
+</dialog>
+</body>
+</html>
