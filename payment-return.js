@@ -1,5 +1,5 @@
 (()=>{
-const API='https://lumipetals-payments-27.graciousechidna32.chatgpt.site',q=s=>document.querySelector(s);
+const API='/api/payments',q=s=>document.querySelector(s);
 const params=Object.fromEntries(new URLSearchParams(location.search));
 history.replaceState(null,'',location.pathname);
 let summary='';

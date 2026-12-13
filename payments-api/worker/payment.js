@@ -1,7 +1,8 @@
-const ORIGIN='https://lumipetals-wedding-atelier-27.graciousechidna32.chatgpt.site';
+const CATALOG=require('./catalog.json');
+const ORIGIN='https://www.lumipetals.com';
 const amounts=[59900,19900,9900,19900,99900,null,7900];
 const encode=new TextEncoder();
-const ready=e=>!!(e.RAZORPAY_KEY_ID&&e.RAZORPAY_KEY_SECRET);
+const ready=e=>/^rzp_(live|test)_[A-Za-z0-9]+$/.test(e.RAZORPAY_KEY_ID)&&!!e.RAZORPAY_KEY_SECRET;
 const error=(message,status=400)=>Object.assign(new Error(message),{status});
 async function sign(secret,value){
  const key=await crypto.subtle.importKey('raw',encode.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
@@ -19,7 +20,7 @@ function item(k,id){
  return {service:CATALOG.services[k],design:CATALOG.designs[id],amount:amounts[k]};
 }
 function clean(value,max){return typeof value==='string'?value.trim().slice(0,max):''}
-export default {async fetch(request,env){
+module.exports={async fetch(request,env){
  const url=new URL(request.url),origin=request.headers.get('Origin'),allowed=env.STOREFRONT_ORIGIN||ORIGIN;
  const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'};
  if(origin===allowed)headers['Access-Control-Allow-Origin']=allowed;

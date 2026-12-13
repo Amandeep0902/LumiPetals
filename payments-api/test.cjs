@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('assert/strict'),cryptoNode=require('crypto')
 ;(async()=>{
 const worker=(await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync('dist/server/index.js')).toString('base64'))).default
-const origin='https://lumipetals-wedding-atelier-27.graciousechidna32.chatgpt.site',env={RAZORPAY_KEY_ID:'rzp_test_mock',RAZORPAY_KEY_SECRET:'mock-secret'}
+const origin='https://www.lumipetals.com',env={RAZORPAY_KEY_ID:'rzp_test_mock',RAZORPAY_KEY_SECRET:'mock-secret'}
 let called=0,last
 global.fetch=async(url,options)=>{
  called++;last=options.body&&JSON.parse(options.body)
@@ -19,7 +19,7 @@ assert.equal((await request('/create',{service:0,design:140,name:'A',email:'a@b.
 assert.equal((await request('/create',{service:5,design:80,name:'A',email:'a@b.com'})).status,400)
 for(const [service,design,price] of [[0,0,59900],[1,50,19900],[2,110,9900],[3,70,19900],[4,0,99900],[6,140,7900]]){
  assert.equal((await request('/create',{service,design,name:'Buyer',email:'buyer@example.com',amount:1})).status,200)
- assert.equal(last.amount,price);assert.equal(last.accept_partial,false);assert.equal(last.notes.design_id,String(design))
+ assert.equal(last.callback_url,origin+'/payment-return.html');assert.equal(last.amount,price);assert.equal(last.accept_partial,false);assert.equal(last.notes.design_id,String(design))
 }
 let body={razorpay_payment_link_id:'plink_mock',razorpay_payment_link_reference_id:'LP'+'a'.repeat(32),razorpay_payment_link_status:'paid',razorpay_payment_id:'pay_mock',razorpay_signature:'0'.repeat(64)}
 assert.equal((await request('/verify',body)).status,403)

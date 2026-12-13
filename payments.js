@@ -1,5 +1,5 @@
 (()=>{
-const API='https://lumipetals-payments-27.graciousechidna32.chatgpt.site';
+const API='/api/payments';
 const cost=[599,199,99,199,999,null,79];
 const original=window.order;
 let configuration;
