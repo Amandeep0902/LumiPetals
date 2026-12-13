@@ -30,3 +30,11 @@ dialog.cinema .close{position:absolute;right:12px;top:12px;margin:0;z-index:4}
 .v92 .type,.v95 .type{text-align:left;left:9%}.v92 .pair,.v95 .pair{font-family:Arial;font-weight:bold;letter-spacing:-.07em}
 .v94 .accent,.v98 .accent{inset:7% 7% 45%;border:1px solid #ab7b56;border-radius:50%}
 .v96 .type{top:22%}.v99 .type{background:#fff9e0aa;border-block:1px solid #d1aa68;padding:4cqw 0}
+.print.edition{display:block;position:relative;overflow:hidden;background:none;aspect-ratio:var(--ratio)}
+.edition svg{display:block;filter:drop-shadow(0 3px 2px #32150838)}
+.edition:after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 32%,#fff3 47%,transparent 64%);background-size:300% 100%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.mount .edition:after{animation:foilPass 6s ease infinite}@keyframes foilPass{from{background-position:100%}to{background-position:0%}}}
+#panel .portrait{position:absolute;z-index:12;width:21%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;left:39.5%;border:3px solid #e8c584;box-shadow:0 5px 16px #29120b66;pointer-events:none}
+.portrait0{top:2%}.portrait1{bottom:2%}
+#panel details input[type=file]{max-width:100%;font-size:13px;display:block;margin:6px 0}
+#panel details button[hidden]{display:none}

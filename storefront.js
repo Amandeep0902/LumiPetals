@@ -76,6 +76,7 @@ const motifs=['Palace doors','Starry sky','Temple steps','Mountain layers','Wedd
 show('<div class="experience"><div class="theatre">'+scene(i)+'<button id="again">↻ Replay opening</button></div><div class="sidebar"><small class="label">'+motifs[n]+'</small><h2>'+designs[i]+'</h2><details><summary>Preview your names</summary><div class="fields"><input id="firstName" maxlength="12" aria-label="First partner"><input id="secondName" maxlength="12" aria-label="Second partner"></div></details><details><summary>Try the RSVP</summary><form id="rsvp"><p>Sample invitation. No reply is sent.</p><select aria-label="Attendance" id="reply"><option>Joyfully attending</option><option>Unable to attend</option></select><button class="pill">Confirm RSVP</button></form></details><button class="pill" onclick="order(0,'+i+')">Order &amp; pay · ₹599</button><div class="browse"><button id="previous">Previous</button><small>'+(n+1)+' of 20</small><button id="next">Next design</button></div></div></div>')
 modal.classList.add('wide')
 const stage=panel.querySelector('.scene'),world=stage.firstElementChild,original=names[i].split(' & ')
+photos(panel.querySelector(".sidebar"),stage)
 const fields=[firstName,secondName]
 function personalise(){
 const pair=stage.querySelector('.pair')
@@ -162,6 +163,7 @@ const mediums={1:'Digital wedding card',2:'Event poster',3:'Social media post',5
 for(const [j,k] of [1,2,3,5].entries())groups[k]=range(50+10*j)
 folios.forEach(([name],j)=>designs[j+50]=name)
 function artwork(i){
+if(i>=160)return edition(i)
 if(i>=100){
 const j=i%10,sheet=Math.floor((i-100)/10)
 return '<span class="print" role="img" aria-label="'+folios[i-50][1]+'" style="--image:url(new'+sheet+'.jpg);--pos:'+(0.5+(j%5)*24.75)+'% '+(j<5?2:98)+'%;--ratio:'+(sheet<2?.6:1)+';background-size:510% 204%"></span>'
@@ -172,15 +174,22 @@ return '<span class="print" role="img" aria-label="'+folios[j][1]+'" style="--im
 }
 function exhibit(k,i){
 const j=groups[k].indexOf(i),square=k===3||k===5
-show('<div class="exhibit"><div class="mount '+(square?'square ':'')+(k===5?'dark':'')+'" style="--ratio:'+(square?1:.6667)+'"><button id="artZoom" aria-label="Zoom artwork" aria-pressed="false">'+artwork(i)+'</button></div><div class="notes"><div class="label">'+mediums[k]+'</div><h2>'+designs[i]+'</h2><div class="tools"><button id="zoomLabel">Zoom in</button><button id="backCollection">View collection</button></div><button class="pill" id="requestArt">'+(k===5?'Request a custom quote':'Order &amp; pay · '+prices[k])+'</button><div class="browse"><button id="artPrev">Previous</button><small>'+(j+1)+' of 20</small><button id="artNext">Next design</button></div></div></div>')
+show('<div class="exhibit"><div class="mount '+(square?'square ':'')+(k===5?'dark':'')+'" style="--ratio:'+(square?1:.6667)+'"><button id="artZoom" aria-label="Zoom artwork" aria-pressed="false">'+artwork(i)+'</button></div><div class="notes"><div class="label">'+mediums[k]+'</div><h2>'+designs[i]+'</h2><div class="tools"><button id="zoomLabel">Zoom in</button><button id="backCollection">View collection</button></div><button class="pill" id="requestArt">'+(k===5?'Request a custom quote':'Order &amp; pay · '+prices[k])+'</button><div class="browse"><button id="artPrev">Previous</button><small>'+(j+1)+' of '+groups[k].length+'</small><button id="artNext">Next design</button></div></div></div>')
 modal.classList.add('cinema')
 const zoom=document.getElementById('artZoom'),mount=zoom.parentNode,face=zoom.firstChild
 const origin=e=>{const b=zoom.getBoundingClientRect();face.style.setProperty('--origin',Math.max(0,Math.min(100,100*(e.clientX-b.left)/b.width))+'% '+Math.max(0,Math.min(100,100*(e.clientY-b.top)/b.height))+'%')}
 function toggle(e){const active=mount.classList.toggle('zoom');zoom.setAttribute('aria-pressed',active);zoomLabel.textContent=active?'Zoom out':'Zoom in';if(e.currentTarget===zoom&&e.detail)origin(e);else face.style.setProperty('--origin','50% 50%')}
+if(k===1)photos(panel.querySelector(".notes"),face)
 zoom.onclick=zoomLabel.onclick=toggle
-zoom.onpointermove=e=>{if(mount.classList.contains('zoom'))origin(e)}
-artPrev.onclick=()=>exhibit(k,groups[k][(j+19)%20])
-artNext.onclick=()=>exhibit(k,groups[k][(j+1)%20])
+zoom.onpointermove=e=>{
+if(mount.classList.contains('zoom')){zoom.style.transform='';origin(e);return}
+if(e.pointerType==='mouse'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const r=zoom.getBoundingClientRect()
+zoom.style.transform='perspective(1000px) rotateX('+((.5-(e.clientY-r.top)/r.height)*12)+'deg) rotateY('+(((e.clientX-r.left)/r.width-.5)*14)+'deg)'
+}}
+zoom.onpointerleave=()=>zoom.style.transform=''
+artPrev.onclick=()=>exhibit(k,groups[k][(j+groups[k].length-1)%groups[k].length])
+artNext.onclick=()=>exhibit(k,groups[k][(j+1)%groups[k].length])
 backCollection.onclick=()=>modal.close()
 requestArt.onclick=()=>order(k,i)
 if((i>=110&&i<=119)||i===120||i===121){
@@ -399,3 +408,11 @@ const floral='<svg viewBox="0 0 180 300" aria-hidden="true" class="sprig"><g fil
 document.querySelector('main').insertAdjacentHTML('beforeend',floral+floral)
 
 $('fan').addEventListener('click',()=>envelope(0))
+;[1,2,3,5].forEach((k,j)=>{
+const ids=editions.map((name,n)=>{
+const i=160+j*25+n
+designs[i]=name+' · '+[couples[n],topics[n],topics[n]+' Edit','Crest'][j]
+return i
+})
+groups[k].unshift(...ids)
+})
