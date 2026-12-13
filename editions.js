@@ -13,29 +13,55 @@ function edition(i){
  const names=n%3===0?a+'<em> &amp; </em>'+b:a+'<br><em>and</em><br>'+b
  const card='<span class="vows" style="top:'+([51,55,50,49,52,51,40,50,52,48,50,47,48,49,48,50,51,43,51,48,48,53,43,51,41][n])+'%"><small>'+['WITH LOVE','SAVE THE DATE','OUR WEDDING','TOGETHER','THE WEDDING OF'][n%5]+'</small><span style="font-size:'+(n%3===0?7:9)+'cqw">'+names+'</span><small>18 · 12 · 2027</small></span>'
  const caption='<span class="campaign" style="text-align:'+align+'"><small>'+ (g===1?['YOU’RE INVITED','CELEBRATE','JOIN US','SPECIAL EVENT','SAVE THE DATE'][n%5]:['THE EDIT','NEW STORIES','DISCOVER','SPOTLIGHT','IN FOCUS'][n%5])+'</small><span style="font-size:'+Math.min(12,132/topics[n].length)+'cqw">'+topics[n]+'</span></span>'
- return '<span class="print edition series'+g+' layout'+((n+g)%5)+'" style="--ratio:'+ (g<2?2/3:1)+';--shade:'+ink+';font-family:'+family+';font-style:'+(n%4===0?'italic':'normal')+'">'+photo+(g===0?card+'<img class="portrait portrait0" src="ganesha.jpg" alt="Lord Ganesha">':g===3?'':caption)+'</span>'
+ return '<span class="print edition series'+g+' layout'+((n+g)%5)+'" style="--ratio:'+ (g<2?2/3:1)+';--shade:'+ink+';font-family:'+family+';font-style:'+(n%4===0?'italic':'normal')+'">'+photo+(g===0?card:g===3?'':caption)+'</span>'
 }
-function photos(host,face){
- const box=document.createElement('details')
- box.innerHTML='<summary>Personalize with photos</summary><small>Private preview only. Share photos separately after ordering.</small>'
- host.append(box)
- for(const [j,title] of ['Deity photo','Couple photo'].entries()){
- const label=document.createElement('label'),img=document.createElement('img')
- label.innerHTML=title+'<input type="file" accept="image/jpeg,image/png,image/webp"><button type="button" hidden>Remove</button>'
- box.append(label)
- const input=label.querySelector('input'),remove=label.querySelector('button')
- if(j===0){
-  face.querySelector('.portrait0')?.remove()
-  img.src='ganesha.jpg';face.append(img);remove.hidden=false
-  const restore=document.createElement('button')
-  restore.type='button';restore.textContent='Use Ganesha'
-  restore.onclick=()=>{input.value='';img.src='ganesha.jpg';face.append(img);remove.hidden=false}
-  label.append(restore)
+const motifsList=['Crescent and star','Christian cross','Khanda','Dharma wheel','Star of David','Lotus','Lord Krishna','Goddess Lakshmi','Lord Shiva','Lord Ganesha']
+function photos(host,face,wedding=true){
+ const box=document.createElement('div')
+ box.className='faith-picker'
+ box.innerHTML='<label>Faith &amp; symbols · optional<select aria-label="Faith or symbol"><option>No symbol</option>'+motifsList.map(name=>'<option>'+name+'</option>').join('')+'</select></label><details><summary>Use your own artwork'+(wedding?' or couple photo':'')+'</summary><small>Preview only. Send your images separately after ordering.</small></details><small class="orderHint" hidden>Your choice will appear in your editable order note.</small>'
+ host.querySelector('h2').after(box)
+ const select=box.querySelector('select'),hint=box.querySelector('.orderHint')
+ const notes=['','']
+ function sync(){
+  box.dataset.choice=notes.filter(Boolean).join(' · ')
+  hint.hidden=!box.dataset.choice
  }
- img.className='portrait portrait'+j;img.alt=title
- remove.onclick=()=>{img.remove();remove.hidden=true;input.value='';URL.revokeObjectURL(img.src)}
- input.onchange=()=>{const file=input.files[0];if(!file)return
- if(file.size>12000000||!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('Choose a JPG, PNG or WebP under 12 MB.');return}
- URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(file);img.onload=()=>URL.revokeObjectURL(img.src);img.onerror=()=>remove.click();face.append(img);remove.hidden=false}
+ const badge=document.createElement('span')
+ badge.className='portrait portrait0 emblem'
+ badge.setAttribute('role','img')
+ for(let j=0;j<(wedding?2:1);j++){
+  const label=document.createElement('label')
+  label.innerHTML=(j?'Couple photo':'Your deity or symbol')+'<input type="file" accept="image/jpeg,image/png,image/webp"><button hidden type="button">Remove</button>'
+  box.querySelector('details').append(label)
+  const input=label.querySelector('input'),remove=label.querySelector('button'),img=document.createElement('img')
+  img.className='portrait portrait'+j
+  img.alt=j?'Couple photo':'Custom artwork'
+  function clear(){
+   img.remove();img.removeAttribute('src');remove.hidden=true;notes[j]=''
+   if(!j){badge.remove();select.selectedIndex=0}
+   sync()
+  }
+  remove.onclick=()=>{input.value='';clear()}
+  if(!j)select.onchange=()=>{
+   const n=select.selectedIndex-1
+   input.value='';clear()
+   if(n<0)return
+   select.selectedIndex=n+1
+   badge.style.background=n===9?'center/cover url(ganesha.jpg)':(n%3*50)+'% '+Math.floor(n/3)*50+'% / 300% 300% url(medallions.jpg)'
+   badge.setAttribute('aria-label',motifsList[n])
+   face.append(badge)
+   notes[0]='Motif: '+motifsList[n]
+   sync()
+  }
+  input.onchange=()=>{
+   const file=input.files[0];if(!file)return
+   if(file.size>12000000||!['image/jpeg','image/png','image/webp'].includes(file.type)){input.value='';alert('Choose a JPG, PNG or WebP under 12 MB.');return}
+   clear()
+   const url=URL.createObjectURL(file)
+   img.onload=img.onerror=e=>{URL.revokeObjectURL(url);if(e.type==='error')remove.click()}
+   img.src=url;face.append(img);remove.hidden=false
+   notes[j]=j?'Couple photo requested':'Custom motif requested';sync()
+  }
  }
 }

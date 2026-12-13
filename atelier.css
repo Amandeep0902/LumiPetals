@@ -58,3 +58,10 @@ dialog.cinema .close{position:absolute;right:12px;top:12px;margin:0;z-index:4}
 .series2.layout3 .campaign{background:#fff6e9ee;color:var(--shade);text-shadow:none;padding:4%;gap:1cqw}
 .series2.layout0 .campaign{padding-bottom:4%}
 @media(prefers-reduced-motion:no-preference){.mount .artplate{transition:transform .6s}.mount:not(.zoom):hover .artplate{transform:scale(1.025)}}
+#panel .faith-picker{margin:14px 0;text-align:left;font:15px/1.45 Georgia,serif;color:#64263a}
+#panel .faith-picker select{display:block;width:100%;padding:11px 12px;background:#fffaf4;color:#64263a;border:1px solid #cead79;border-radius:10px;margin:5px 0;font-size:16px}
+#panel .faith-picker summary{cursor:pointer;padding:7px 0}
+#panel .faith-picker small{font:13px/1.4 Arial,sans-serif}
+#panel .screen{position:relative}
+#panel .portrait.emblem{display:block;box-sizing:border-box;background-repeat:no-repeat}
+#panel .screen .portrait{width:min(15%,80px);left:50%;transform:translateX(-50%);top:7%}

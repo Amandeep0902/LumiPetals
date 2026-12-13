@@ -55,12 +55,13 @@ if(k){exhibit(k,i);return}
 envelope(i)
 }
 function order(k=0,i=-1){
+const chosen=panel.querySelector('.faith-picker')?.dataset.choice||''
 const couple=[person.a,person.b].filter(Boolean).join(' & ')+(person.date?' '+person.date:'')+(person.shade?' · '+person.shade:'')
 show('<h3>Order details</h3><select id="service" aria-label="Service">'+services.map((n,j)=>'<option '+(k===j?'selected':'')+'>'+n+' · '+prices[j]+'</option>').join('')+'</select><select id="design" aria-label="Design"></select><select hidden id="medium" aria-label="Animation format"><option>MP4 video</option><option>Looping GIF</option></select><details class="brief"><summary>Add a note</summary><textarea maxlength="250" id="msg" aria-label="Message" placeholder="Event date, names, venue or design ideas"></textarea></details><button class="link" id="cp">Copy order details</button><a class="pill insta" href="https://ig.me/m/lumipetals.studio" target="_blank" rel="noopener">Instagram</a><a class="pill whatsapp" id="waOrder" target="_blank" rel="noopener">WhatsApp</a><small id="statusMsg"></small>')
 const message=()=> 'ORDER — Hi Lumipetals Studio! I’m interested in '+service.value+(design.selectedIndex?' ('+design.value+')':'')+(service.selectedIndex===6?' · '+medium.value:'')+'. '+msg.value+' Could you confirm availability and next steps?'
 function update(){document.getElementById('waOrder').href='https://wa.me/918722890691?text='+encodeURIComponent(message());cp.textContent='Copy order details';statusMsg.textContent=''}
 function options(){medium.hidden=service.selectedIndex!==6;let choices=groups[service.selectedIndex]||(service.selectedIndex===4?groups[0]:[]);design.hidden=!choices.length;design.innerHTML='<option>Help me choose a design</option>'+choices.map(j=>'<option '+(i===j?'selected':'')+'>'+designs[j]+'</option>').join('');update()}
-if(k===6)msg.placeholder='Your wording, event date and preferred delivery date';if(k===5)msg.placeholder="Your initials, colours and occasion";if(couple&&(k===0||k===4))msg.value=couple+" ";options();service.onchange=options;design.onchange=medium.onchange=msg.oninput=update
+if(k===6)msg.placeholder='Your wording, event date and preferred delivery date';if(k===5)msg.placeholder="Your initials, colours and occasion";if(couple&&(k===0||k===4))msg.value=couple+" ";if(chosen){msg.value+=chosen+" ";msg.closest("details").open=true}options();service.onchange=options;design.onchange=medium.onchange=msg.oninput=update
 cp.onclick=async()=>{try{await navigator.clipboard.writeText(message());cp.textContent='Copied!'}catch{statusMsg.textContent=message()}}
 }
 function scene(i){
@@ -179,7 +180,7 @@ modal.classList.add('cinema')
 const zoom=document.getElementById('artZoom'),mount=zoom.parentNode,face=zoom.firstChild
 const origin=e=>{const b=zoom.getBoundingClientRect();face.style.setProperty('--origin',Math.max(0,Math.min(100,100*(e.clientX-b.left)/b.width))+'% '+Math.max(0,Math.min(100,100*(e.clientY-b.top)/b.height))+'%')}
 function toggle(e){const active=mount.classList.toggle('zoom');zoom.setAttribute('aria-pressed',active);zoomLabel.textContent=active?'Zoom out':'Zoom in';if(e.currentTarget===zoom&&e.detail)origin(e);else face.style.setProperty('--origin','50% 50%')}
-if(k===1)photos(panel.querySelector(".notes"),face)
+photos(panel.querySelector('.notes'),face,k===1)
 zoom.onclick=zoomLabel.onclick=toggle
 zoom.onpointermove=e=>{
 if(mount.classList.contains('zoom')){zoom.style.transform='';origin(e);return}
@@ -386,6 +387,7 @@ function allClips(){filter(6);filters.scrollIntoView({block:'start'})}
 function watchClip(j){
  show('<div class="exhibit"><div class="screen"><video id="player" autoplay muted loop playsinline controls poster="motion/'+j+'.jpg?v=holiday" src="motion/'+j+'.mp4?v=holiday" aria-label="'+clips[j]+' animation"></video></div><div class="notes"><div class="label">Videos &amp; GIFs</div><h2>'+clips[j]+'</h2><p>6 seconds · Vertical · Silent loop</p><label>Choose a format<select id="filetype"><option>MP4 video</option><option>Looping GIF</option></select></label><button id="clipOrder" class="pill">Order &amp; pay · ₹79</button><p><button class="link" id="viewAll">All 20 animations</button></p><div class="browse"><button id="prevClip">Previous</button><small>'+(j+1)+' of 20</small><button id="nextClip">Next video</button></div></div></div>')
  modal.classList.add('cinema','screening')
+ photos(panel.querySelector('.notes'),panel.querySelector('.screen'),false)
  $('clipOrder').onclick=()=>{let f=$('filetype').selectedIndex;order(6,140+j);$('medium').selectedIndex=f;$('medium').onchange()}
  $('prevClip').onclick=()=>watchClip((j+19)%20)
  $('nextClip').onclick=()=>watchClip((j+1)%20)
