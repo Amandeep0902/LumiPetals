@@ -1,1 +1,1 @@
-module.exports = require('../../payments-api/handler.js')('config')
+module.exports = (req,res) => res.status(200).json({enabled:false, mode:'quote'})
