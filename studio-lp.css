@@ -56,3 +56,12 @@ article+article{margin-top:36px}
 .preview:hover .gate{transform:translateY(-49%) rotate(-14deg) rotateY(12deg)}
 }
 @media(max-width:800px){.gate,.vista{width:37%}.gate{left:14%;padding-top:19%}.vista{padding-top:7%}}
+#lp-03 .preview{container-type:inline-size;background:radial-gradient(ellipse at 45% 68%,#f3ad87,#ba4453 56%,#560e25);overflow:hidden}
+.rose-card,.rose-event{position:absolute;top:50%;box-shadow:2px 4px #bb7b42,0 14px 22px #43031c88;border:1px solid #ffe7ab;text-align:center;transition:transform .7s}
+.rose-card{width:45%;left:13%;aspect-ratio:9/16;transform:translateY(-50%) rotate(-8deg);background:url(lp-03/rose.jpg) center/cover;border-radius:7px;color:#851333;font:italic 5.2cqw Georgia,serif;padding-top:12%}
+.mini-dice{display:flex;justify-content:center;gap:2cqw;margin-top:3cqw}
+.mini-dice b{display:grid;place-items:center;width:8cqw;height:8cqw;background:linear-gradient(145deg,#fff,#ffdc9b);border-radius:1.4cqw;box-shadow:1px 2px #b86c24,1px 4px 5px #82351e70;font:600 2.5cqw Georgia}
+.rose-event{right:9%;width:38%;aspect-ratio:.74;transform:translateY(-41%) rotate(10deg);background:#790e2c;border-radius:50% 50% 6px 6px;font:italic 4cqw Georgia;color:#ffe4b9}
+.rose-event:before{content:'';display:block;aspect-ratio:1;margin:4% 4% 9%;background:url(lp-03/rituals.jpg) right bottom/202%;border-radius:50% 50% 3px 3px}
+@media(max-width:800px){.rose-card{width:38%;left:16%;padding-top:10%}.rose-event{right:12%;width:35%}.mini-dice b{width:7cqw;height:7cqw}}
+@media(prefers-reduced-motion:no-preference){.preview:hover .rose-card{transform:translateY(-51%) rotate(-11deg) rotateY(10deg)}.preview:hover .rose-event{transform:translateY(-47%) rotate(12deg) rotateY(-10deg)}}
