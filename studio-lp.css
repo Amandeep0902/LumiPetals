@@ -74,3 +74,7 @@ article+article{margin-top:36px}
 .preview:hover .ruby-cover{transform:translateY(-51%) rotate(-12deg) rotateY(15deg)}
 .preview:hover .ruby-page{transform:translateY(-50%) rotate(11deg) rotateY(-12deg)}
 }
+#lp-29 .preview{background:radial-gradient(ellipse at top,#45759c,#142e61 60%,#070b24);container-type:inline-size;overflow:hidden}
+.lotus-lid,.lotus-leaf{display:grid;place-items:center;position:absolute;top:50%;left:6%;width:50%;aspect-ratio:1;transform:translateY(-48%) rotate(-12deg) rotateX(22deg);background:url(/lp-29/lid.webp) center/cover;box-shadow:0 2px #efc582,0 7px #151949,0 9px #aa7934,0 14px 20px #03082388;color:#fff2bf;font:italic 5cqw Georgia}
+.lotus-leaf{left:auto;right:9%;width:43%;aspect-ratio:2/3;align-items:start;padding-top:14%;background-image:url(/lp-29/lake.webp);transform:translateY(-50%) rotate(8deg);color:#192d55;box-shadow:0 2px #c09657,0 13px 24px #05082488}
+@media(prefers-reduced-motion:no-preference){.lotus-leaf,.lotus-lid{transition:transform .8s}.preview:hover .lotus-lid{transform:translateY(-54%) rotate(-16deg) rotateX(6deg)}.preview:hover .lotus-leaf{transform:translateY(-51%) rotate(12deg) rotateY(-12deg)}}
