@@ -38,3 +38,23 @@ dialog.cinema .close{position:absolute;right:12px;top:12px;margin:0;z-index:4}
 .portrait0{top:2%}.portrait1{bottom:2%}
 #panel details input[type=file]{max-width:100%;font-size:13px;display:block;margin:6px 0}
 #panel details button[hidden]{display:none}
+.print.edition{container-type:inline-size;isolation:isolate;background:var(--shade);color:var(--shade);box-shadow:0 2px #c3a16c,0 5px #997449,0 16px 24px #3a180e40;line-height:1.1}
+.artplate{position:absolute;inset:0;background-size:510% 510%;background-repeat:no-repeat;display:block}
+.edition .portrait{position:absolute;top:4%;width:21%;left:39.5%;border-radius:50%;aspect-ratio:1;box-shadow:0 4px 10px #53250955}
+.edition .vows,.edition .campaign{position:absolute;display:grid;gap:3cqw;line-height:1.06;z-index:1}
+.edition .vows{left:17%;width:66%;transform:translateY(-50%);text-align:center;text-shadow:0 1px 3px white}
+.vows:before{position:absolute;content:"";inset:-8%;background:radial-gradient(ellipse,#fff8eae6 25%,#fff8eab0 56%,transparent 72%);z-index:-1}
+.edition .vows em{font:italic 5cqw Georgia}
+.edition small{font:normal 2.7cqw Arial;letter-spacing:.42cqw;color:inherit}
+.edition .campaign{inset:auto 0 0;padding:7%;color:#fff7e1;background:linear-gradient(transparent,#130908dc);padding-top:26%;text-shadow:0 2px 6px #210b05}
+.series1 .artplate{bottom:26%}
+.series1.layout1 .artplate,.series1.layout3 .artplate{top:27%;bottom:0}
+.series1.layout1 .campaign,.series1.layout3 .campaign{inset:0 0 auto;padding:7%;background:none}
+.series1.layout2 .artplate{inset:7% 6% 29%;border-radius:50% 50% 3% 3%;box-shadow:0 10px 18px #0005}
+.series1.layout4 .artplate{inset:4% 4% 28%;border:2px solid #ffe9ad}
+.series2.layout1 .campaign,.series2.layout4 .campaign{inset:0 0 auto;padding:5%;background:linear-gradient(#120404bf,transparent)}
+.series2.layout2 .artplate{inset:4% 14% 24%;border-radius:50%;box-shadow:0 6px 18px #0006}
+.series2.layout2 .campaign{padding:4%;background:none}
+.series2.layout3 .campaign{background:#fff6e9ee;color:var(--shade);text-shadow:none;padding:4%;gap:1cqw}
+.series2.layout0 .campaign{padding-bottom:4%}
+@media(prefers-reduced-motion:no-preference){.mount .artplate{transition:transform .6s}.mount:not(.zoom):hover .artplate{transform:scale(1.025)}}
