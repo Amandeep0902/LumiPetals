@@ -16,7 +16,8 @@ function edition(i){
  return '<span class="print edition series'+g+' layout'+((n+g)%5)+'" style="--ratio:'+ (g<2?2/3:1)+';--shade:'+ink+';font-family:'+family+';font-style:'+(n%4===0?'italic':'normal')+'">'+photo+(g===0?card:g===3?'':caption)+'</span>'
 }
 const motifsList=['Crescent and star','Christian cross','Khanda','Dharma wheel','Star of David','Lotus','Lord Krishna','Goddess Lakshmi','Lord Shiva','Lord Ganesha']
-function photos(host,face,wedding=true){
+function photos(host,face,wedding=true,id){
+ face.querySelector('.seal-preview')?.remove()
  const box=document.createElement('div')
  box.className='faith-picker'
  box.innerHTML='<label>Faith &amp; symbols · optional<select aria-label="Faith or symbol"><option>No symbol</option>'+motifsList.map(name=>'<option>'+name+'</option>').join('')+'</select></label><details><summary>Use your own artwork'+(wedding?' or couple photo':'')+'</summary><small>Preview only. Send your images separately after ordering.</small></details><small class="orderHint" hidden>Your choice will appear in your editable order note.</small>'
@@ -39,7 +40,7 @@ function photos(host,face,wedding=true){
   img.alt=j?'Couple photo':'Custom artwork'
   function clear(){
    img.remove();img.removeAttribute('src');remove.hidden=true;notes[j]=''
-   if(!j){badge.remove();select.selectedIndex=0}
+   if(!j){badge.remove();select.selectedIndex=0;if(Number.isInteger(id))blessingChoices.set(id,0)}
    sync()
   }
   remove.onclick=()=>{input.value='';clear()}
@@ -47,12 +48,17 @@ function photos(host,face,wedding=true){
    const n=select.selectedIndex-1
    input.value='';clear()
    if(n<0)return
+   if(Number.isInteger(id))blessingChoices.set(id,n+1)
    select.selectedIndex=n+1
    badge.style.background=n===9?'center/cover url(ganesha.jpg)':(n%3*50)+'% '+Math.floor(n/3)*50+'% / 300% 300% url(medallions.jpg)'
    badge.setAttribute('aria-label',motifsList[n])
    face.append(badge)
    notes[0]='Motif: '+motifsList[n]
    sync()
+  }
+  if(!j&&Number.isInteger(id)&&blessingFor(id)){
+   select.selectedIndex=blessingFor(id)
+   select.onchange()
   }
   input.onchange=()=>{
    const file=input.files[0];if(!file)return

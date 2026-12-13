@@ -31,13 +31,6 @@ fan.onpointermove=e=>{const box=fan.getBoundingClientRect();fan.style.transform=
 fan.onpointerleave=()=>fan.style.transform=''
 }
 function filter(k){
-const collections={0:['website-builder/templates/wedding','wedding websites'],1:['wedding-invitations/templates','wedding invitations'],2:['posters/templates','posters'],3:['instagram-posts/templates','Instagram posts'],5:['logos/templates','logos'],6:['video-editor/templates','videos']}
-const catalog=document.getElementById('canvaPublic')
-if(catalog && collections[k]){
- const [path,label]=collections[k]
- catalog.href='https://www.canva.com/'+path+'/'
- catalog.textContent='Browse public '+label+' on Canva ↗'
-}
 filters.innerHTML=['Websites','Wedding cards','Posters & flyers','Social media','Custom graphics','Videos & GIFs'].map((n,j)=>'<button aria-pressed="'+((j>=4?j+1:j)===k)+'" onclick="filter('+(j>=4?j+1:j)+')">'+n+'</button>').join('')
 if(k===6){renderClips();return}
 grid.className=k?'atelier':''
@@ -65,6 +58,7 @@ if(k===6)msg.placeholder='Your wording, event date and preferred delivery date';
 cp.onclick=async()=>{try{await navigator.clipboard.writeText(message());cp.textContent='Copied!'}catch{statusMsg.textContent=message()}}
 }
 function scene(i){
+if(i>=260)return voyage(i)
 const [a,b]=names[i].split(' & ')
 const style=i>=90?'--bg:url(new4.jpg) '+(0.5+(i%5)*24.75)+'% '+(i<95?2:98)+'% /510% 204%':i<6?'--bg:url(art.jpg) '+[0,50,100][i%3]+'% '+(i>2?100:0)+'% /304% 201%':'--bg:url(s0.jpg) '+(1+(i-10)*24.5)+'% 1% /505% 202%'
 const date=i>=90?'14 February 2027':['14 February 2027','14 · II · 27','Sunday, 14 February','', '14 / 02 / 27','February 14, 2027','','','','','14th February 2027','SUN 14 FEB 27','14.02.27','XIV · II · MMXXVII','14 February 2027'][i]
@@ -72,12 +66,12 @@ const tag=i>=90?['Winter wedding','A royal celebration','Across the sea','With o
 return '<span class="scene v'+i+'" style="'+style+'"><span class="world"><span class="land"></span><span class="accent"></span><span class="type"><span class="tag">'+tag+'</span><span class="pair"><span class="one">'+a+'</span><span class="join">'+(i===2?'weds':i===11?'+':'&')+'</span><span class="two">'+b+'</span></span><span class="date">'+date+'</span></span><span class="place">'+cities[i]+'</span></span></span>'
 }
 function openWebsite(i){
-const n=groups[0].indexOf(i)
+const position=groups[0].indexOf(i), n=i>=260?i-260+20:position-24
 const motifs=['Palace doors','Starry sky','Temple steps','Mountain layers','Wedding album','Garden locket','Beach postcard','Desert arch','Peacock medallion','Bengal scroll','Snowfall','Pink city','Island breeze','Marigold swing','Poppy garden','Backwater journey','Moonrise','Olive grove','Lavender skies','Golden reflections']
-show('<div class="experience"><div class="theatre">'+scene(i)+'<button id="again">↻ Replay opening</button></div><div class="sidebar"><small class="label">'+motifs[n]+'</small><h2>'+designs[i]+'</h2><details><summary>Preview your names</summary><div class="fields"><input id="firstName" maxlength="12" aria-label="First partner"><input id="secondName" maxlength="12" aria-label="Second partner"></div></details><details><summary>Try the RSVP</summary><form id="rsvp"><p>Sample invitation. No reply is sent.</p><select aria-label="Attendance" id="reply"><option>Joyfully attending</option><option>Unable to attend</option></select><button class="pill">Confirm RSVP</button></form></details><button class="pill" onclick="order(0,'+i+')">Order &amp; pay · ₹599</button><div class="browse"><button id="previous">Previous</button><small>'+(n+1)+' of 20</small><button id="next">Next design</button></div></div></div>')
+show('<div class="experience"><div class="theatre">'+scene(i)+'<button id="again">↻ Replay opening</button></div><div class="sidebar"><small class="label">'+(motifs[n]||cities[i]+' · Destination wedding')+'</small><h2>'+designs[i]+'</h2><details><summary>Preview your names</summary><div class="fields"><input id="firstName" maxlength="12" aria-label="First partner"><input id="secondName" maxlength="12" aria-label="Second partner"></div></details><details><summary>Try the RSVP</summary><form id="rsvp"><p>Sample invitation. No reply is sent.</p><select aria-label="Attendance" id="reply"><option>Joyfully attending</option><option>Unable to attend</option></select><button class="pill">Confirm RSVP</button></form></details><button class="pill" onclick="order(0,'+i+')">Order &amp; pay · ₹599</button><div class="browse"><button id="previous">Previous</button><small>'+(position+1)+' of '+groups[0].length+'</small><button id="next">Next design</button></div></div></div>')
 modal.classList.add('wide')
 const stage=panel.querySelector('.scene'),world=stage.firstElementChild,original=names[i].split(' & ')
-photos(panel.querySelector(".sidebar"),stage)
+photos(panel.querySelector(".sidebar"),stage,true,i)
 const fields=[firstName,secondName]
 function personalise(){
 const pair=stage.querySelector('.pair')
@@ -86,7 +80,7 @@ stage.querySelector('.one').textContent=vals[0];stage.querySelector('.two').text
 pair.style.setProperty('--fit',Math.min(1,6/Math.max(...vals.map(v=>v.length)),10/vals.join('').length))
 }
 fields.forEach((f,j)=>{f.placeholder=original[j];f.oninput=personalise})
-function change(step){openWebsite(groups[0][(n+step+20)%20])}
+function change(step){openWebsite(groups[0][(position+step+groups[0].length)%groups[0].length])}
 previous.onclick=()=>change(-1);next.onclick=()=>change(1)
 rsvp.onsubmit=e=>{e.preventDefault();e.target.textContent='Demo RSVP confirmed · '+document.getElementById('reply').value}
 const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -96,6 +90,14 @@ stage.querySelectorAll('.door').forEach(d=>d.remove())
 if(quiet)return
 const animate=(el,from,to='none',delay=0,ms=1250)=>el.animate([{transform:from,opacity:0.15},{transform:to,opacity:1}],{duration:ms,delay,fill:'backwards',easing:'cubic-bezier(.17,.75,.26,1)'})
 const land=stage.querySelector('.land'),accent=stage.querySelector('.accent'),type=stage.querySelector('.type')
+if(n>=20){
+const j=i-260
+animate(land,'translateZ(-125px) scale(1.32)','none',0,1800)
+animate(type,['rotateX(-85deg)','translateY(40%)','rotateY(88deg)','scale(.3)','rotateZ(-16deg) translateY(90%)','translateZ(150px)'][j%6],'translateZ(11px)',225)
+const badge=stage.querySelector('.emblem')
+if(badge)animate(badge,'rotateY(180deg) scale(.3)','none',150,950)
+return
+}
 if(n>=10){
 const starts=['translateY(-90%) rotateX(-30deg)','rotateY(80deg)','translateX(-90%) rotateZ(12deg)','rotateX(105deg)','scale(.15) rotate(-40deg)','translate3d(100%,20%,80px)','translateY(100%) scale(.3)','rotateY(-140deg)','translateZ(280px) rotate(-15deg)','rotateX(-95deg) translateY(75%)']
 animate(land,'translateZ(-160px) scale(1.22)','none',0,1600)
@@ -164,6 +166,7 @@ const mediums={1:'Digital wedding card',2:'Event poster',3:'Social media post',5
 for(const [j,k] of [1,2,3,5].entries())groups[k]=range(50+10*j)
 folios.forEach(([name],j)=>designs[j+50]=name)
 function artwork(i){
+if(i>=284)return showcase(i)
 if(i>=160)return edition(i)
 if(i>=100){
 const j=i%10,sheet=Math.floor((i-100)/10)
@@ -180,7 +183,7 @@ modal.classList.add('cinema')
 const zoom=document.getElementById('artZoom'),mount=zoom.parentNode,face=zoom.firstChild
 const origin=e=>{const b=zoom.getBoundingClientRect();face.style.setProperty('--origin',Math.max(0,Math.min(100,100*(e.clientX-b.left)/b.width))+'% '+Math.max(0,Math.min(100,100*(e.clientY-b.top)/b.height))+'%')}
 function toggle(e){const active=mount.classList.toggle('zoom');zoom.setAttribute('aria-pressed',active);zoomLabel.textContent=active?'Zoom out':'Zoom in';if(e.currentTarget===zoom&&e.detail)origin(e);else face.style.setProperty('--origin','50% 50%')}
-photos(panel.querySelector('.notes'),face,k===1)
+photos(panel.querySelector('.notes'),face,k===1,i)
 zoom.onclick=zoomLabel.onclick=toggle
 zoom.onpointermove=e=>{
 if(mount.classList.contains('zoom')){zoom.style.transform='';origin(e);return}
@@ -202,7 +205,7 @@ requestArt.before(film)
 }
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)zoom.animate([{transform:'rotateY(-18deg) translateY(12px)',opacity:.35},{transform:'none',opacity:1}],420)
 }
-modal.addEventListener('keydown',e=>{if(!modal.classList.contains('cinema'))return;if(e.key==='ArrowLeft')artPrev.click();if(e.key==='ArrowRight')artNext.click()})
+modal.addEventListener('keydown',e=>{if(!modal.classList.contains('cinema')||e.target.matches('input,select,textarea'))return;if(e.key==='ArrowLeft')artPrev.click();if(e.key==='ArrowRight')artNext.click()})
 
 const winterThemes=['Alpine Chalet','Pink City','Aegean Blue','Marigold Swing','Poppy Garden','Kerala Palms','Midnight Peaks','Olive Grove','Lavender Castle','Golden Reflections']
 winterThemes.forEach((title,j)=>{
@@ -220,9 +223,16 @@ const extras=[
 extras.forEach((f,j)=>{folios[50+j]=f;designs[100+j]=f[0]})
 ;[1,2,3,5].forEach((k,j)=>{const ids=range(100+10*j);groups[k]=k===2?ids.concat(groups[k]):groups[k].concat(ids)})
 filter(0)
+newCollections.forEach((list,section)=>list.forEach((title,n)=>{
+ const i=260+24*section+n
+ designs[i]=title
+ if(!section){names[i]=voyagePairs[n].replace(' ',' & ');cities[i]=voyageCities[n]}
+}))
+groups[0].unshift(...range(260,24))
+filter(0)
 const $=id=>document.getElementById(id),themes=groups[0],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const person={a:'',b:'',date:'',shade:'',lang:'English',guest:''}
-let likes=[],audioCtx,tick,timer,pictures=[],current=0,photoIndex=0
+let likes=[],audioCtx,tick,timer,pictures=[],current=260,photoIndex=0
 try{likes=JSON.parse(localStorage.lumiSaved||'[]').filter(x=>themes.includes(x))}catch{}
 const palette={'Original':'','Rose':'#ff91ae','Emerald':'#009e77','Gold':'#ffc247','Indigo':'#7767f2','Ivory':'#fff4cd'}
 const words={English:['You are invited','Celebrate with us','Wedding','Dinner'],Hindi:['सादर आमंत्रण','हमारी खुशियों में शामिल हों','विवाह','रात्रि भोज'],Telugu:['శుభ ఆహ్వానం','మాతో కలిసి జరుపుకోండి','వివాహం','విందు'],Tamil:['திருமண அழைப்பிதழ்','எங்களுடன் கொண்டாடுங்கள்','திருமணம்','விருந்து'],Kannada:['ಮದುವೆಯ ಆಹ್ವಾನ','ನಮ್ಮೊಂದಿಗೆ ಸಂಭ್ರಮಿಸಿ','ವಿವಾಹ','ಔತಣ']}
@@ -231,7 +241,7 @@ const day=()=>person.date||'2027-02-14'
 const friendly=()=>new Date(day()+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
 const pair=i=>names[i].split(' & ').map((v,j)=>person[j?'b':'a']||v).join(' & ')
 function builder(i=current){
-show('<h3>See your wedding invitation</h3><p>Try your names on any of the 20 designs.</p><form id="create"><div class="fields"><input id="a1" aria-label="First partner" maxlength="12" placeholder="First name"><input id="b1" aria-label="Second partner" maxlength="12" placeholder="Partner’s name"></div><label>Wedding date<input required type="date" id="when"></label><label>Invitation style<select id="choice">'+opts(themes.map(j=>designs[j]),designs[i])+'</select></label><label>Add a couple photo or album<input type="file" id="photo" accept="image/*" multiple></label><small>Photos stay on this device and are excluded from shared links.</small><p><button class="pill">Create my preview</button></p></form>')
+show('<h3>See your wedding invitation</h3><p>Try your names on any of the 44 designs.</p><form id="create"><div class="fields"><input id="a1" aria-label="First partner" maxlength="12" placeholder="First name"><input id="b1" aria-label="Second partner" maxlength="12" placeholder="Partner’s name"></div><label>Wedding date<input required type="date" id="when"></label><label>Invitation style<select id="choice">'+opts(themes.map(j=>designs[j]),designs[i])+'</select></label><label>Add a couple photo or album<input type="file" id="photo" accept="image/*" multiple></label><small>Photos stay on this device and are excluded from shared links.</small><p><button class="pill">Create my preview</button></p></form>')
 a1.value=person.a;b1.value=person.b;$('when').value=day()
 $('create').onsubmit=e=>{e.preventDefault();person.a=a1.value.trim();person.b=b1.value.trim();person.date=$('when').value;if(photo.files.length){pictures.forEach(url=>URL.revokeObjectURL(url));pictures=Array.from(photo.files).slice(0,8).map(file=>URL.createObjectURL(file));photoIndex=0}envelope(themes[choice.selectedIndex])}
 }
@@ -319,7 +329,7 @@ firstName.value=person.a;secondName.value=person.b;eventDate.value=day()
 function clock(){const remaining=new Date(day()+'T17:00:00+05:30')-Date.now();countdown.textContent=remaining>0?Math.floor(remaining/86400000)+' days · '+Math.floor(remaining/3600000%24)+' hours · '+Math.floor(remaining/60000%60)+' minutes':'With love and gratitude'}
 function update(){person.a=firstName.value.trim();person.b=secondName.value.trim();person.date=eventDate.value||'2027-02-14';person.shade=shade.value;personalise();paint(s,i);refreshGrid();caption.textContent=friendly()+' · '+cities[i];clock()}
 firstName.oninput=secondName.oninput=eventDate.onchange=shade.onchange=update;update();timer=setInterval(clock,30000)
-heart.onclick=()=>saveTheme(i);$('album').onclick=()=>book(i);edit.onclick=()=>builder(i);shareBtn.onclick=()=>sharing(i);tune.onclick=()=>music(n)
+heart.onclick=()=>saveTheme(i);$('album').onclick=()=>book(i);edit.onclick=()=>builder(i);shareBtn.onclick=()=>sharing(i);tune.onclick=()=>music(n%12)
 device.onclick=()=>{turner.hidden=!turner.hidden;s.classList.toggle('phone');device.textContent=turner.hidden?'Phone view':'Flat view';s.style.transform='';turner.firstChild.value=0}
 turner.firstChild.oninput=e=>s.style.transform='perspective(800px) rotateY('+e.target.value+'deg)'
 night.onclick=()=>{night.textContent=host.classList.toggle('night')?'Daylight':'Twilight'}
@@ -327,9 +337,9 @@ plain.onclick=()=>{const before=s.classList.toggle('simple');plain.textContent=b
 petals()
 }
 function sharing(i){
-show('<h3>Share your preview</h3><p>Names, date, colour and guest greeting are included in the link. Photos stay on this device.</p><input id="guest" maxlength="35" placeholder="Guest name (optional)" aria-label="Guest name"><div id="code"></div><small>Anyone with this link can see the preview. Share it only with people you trust.</small><p><button class="pill" id="copyLink">Copy link</button><a class="pill insta" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">Message on Instagram</a></p><button class="link" onclick="openWebsite(current)">Back to design</button>')
+show('<h3>Share your preview</h3><p>Names, date, colour, chosen symbol and guest greeting are included in the link. Photos stay on this device.</p><input id="guest" maxlength="35" placeholder="Guest name (optional)" aria-label="Guest name"><div id="code"></div><small>Anyone with this link can see the preview. Share it only with people you trust.</small><p><button class="pill" id="copyLink">Copy link</button><a class="pill insta" href="https://www.instagram.com/direct/inbox/" target="_blank" rel="noopener">Message on Instagram</a></p><button class="link" onclick="openWebsite(current)">Back to design</button>')
 $('guest').value=person.guest
-function make(){person.guest=$('guest').value;const url='https://lumipetals-wedding-atelier-27.graciousechidna32.chatgpt.site/#invite='+new URLSearchParams({...person,i});let qr=qrcode(0,'M');qr.addData(url);qr.make();$('code').innerHTML=qr.createSvgTag(3,12);copyLink.textContent='Copy link';copyLink.onclick=async()=>{try{await navigator.clipboard.writeText(url);copyLink.textContent='Copied'}catch{prompt('Copy your preview link',url)}}}
+function make(){person.guest=$('guest').value;const url='https://www.lumipetals.com/#invite='+new URLSearchParams({...person,i,motif:blessingFor(i)});let qr=qrcode(0,'M');qr.addData(url);qr.make();$('code').innerHTML=qr.createSvgTag(3,12);copyLink.textContent='Copy link';copyLink.onclick=async()=>{try{await navigator.clipboard.writeText(url);copyLink.textContent='Copied'}catch{prompt('Copy your preview link',url)}}}
 $('guest').oninput=make;make()
 }
 let wishes=[]
@@ -360,6 +370,7 @@ if(!reduce)body.animate([{transform:'perspective(750px) rotateY(-75deg)',opacity
 function readInvite(){
 if(!location.hash.startsWith('#invite='))return
 const q=new URLSearchParams(location.hash.slice(8));let i=Number(q.get('i'));if(!themes.includes(i))return
+if(q.has('motif')&&/^(10|[0-9])$/.test(q.get('motif')))blessingChoices.set(i,Number(q.get('motif')))
 for(let k of ['a','b','guest'])person[k]=(q.get(k)||'').slice(0,k==='guest'?35:12)
 if(Object.hasOwn(words,q.get('lang')))person.lang=q.get('lang')
 if(Object.hasOwn(palette,q.get('shade')))person.shade=q.get('shade')
@@ -376,26 +387,27 @@ grid.querySelectorAll('.scene').forEach((s,j)=>paint(s,themes[j]))
 modal.addEventListener('close',refreshGrid)
 filters.addEventListener('click',()=>queueMicrotask(refreshGrid))
 const clips=['Palace Petals','Jaipur Starlight','Temple Vows','Marigold Morning','Alpine Promise','Rose Engagement','Royal Jaipur','Island Escape','Kerala Palms','Lavender Romance','Sangeet Lights','Dandiya Fever','Beach Sunset','Poolside Party','Little Balloon','Diwali Glow','Birthday Gold','Winter Wishes','Midnight 2027','Just Married']
-groups[6]=range(140,20)
+groups[6]=range(380,24).concat(range(140,20))
 clips.forEach((title,j)=>designs[140+j]=title)
+clips.push(...newCollections[5])
 function still(j){return '<span class="cinestill"><img width="432" height="768" loading="lazy" src="motion/'+j+'.jpg?v=holiday" alt=""><span class="play" aria-hidden="true">▶</span></span>'}
 function renderClips(){
  grid.className='atelier motiongrid'
- grid.innerHTML=clips.map((name,j)=>'<button onclick="watchClip('+j+')">'+still(j)+'<h3>'+name+'</h3><span class="meta"><span>From ₹79</span><span>Play 0:06</span></span></button>').join('')
+ grid.innerHTML=groups[6].map(id=>id>=380?id-360:id-140).map(j=>'<button onclick="watchClip('+j+')">'+still(j)+'<h3>'+clips[j]+'</h3><span class="meta"><span>From ₹79</span><span>Play 0:06</span></span></button>').join('')
 }
 function allClips(){filter(6);filters.scrollIntoView({block:'start'})}
 function watchClip(j){
  show('<div class="exhibit"><div class="screen"><video id="player" autoplay muted loop playsinline controls poster="motion/'+j+'.jpg?v=holiday" src="motion/'+j+'.mp4?v=holiday" aria-label="'+clips[j]+' animation"></video></div><div class="notes"><div class="label">Videos &amp; GIFs</div><h2>'+clips[j]+'</h2><p>6 seconds · Vertical · Silent loop</p><label>Choose a format<select id="filetype"><option>MP4 video</option><option>Looping GIF</option></select></label><button id="clipOrder" class="pill">Order &amp; pay · ₹79</button><p><button class="link" id="viewAll">All 20 animations</button></p><div class="browse"><button id="prevClip">Previous</button><small>'+(j+1)+' of 20</small><button id="nextClip">Next video</button></div></div></div>')
  modal.classList.add('cinema','screening')
  photos(panel.querySelector('.notes'),panel.querySelector('.screen'),false)
- $('clipOrder').onclick=()=>{let f=$('filetype').selectedIndex;order(6,140+j);$('medium').selectedIndex=f;$('medium').onchange()}
- $('prevClip').onclick=()=>watchClip((j+19)%20)
- $('nextClip').onclick=()=>watchClip((j+1)%20)
+ $('clipOrder').onclick=()=>{let f=$('filetype').selectedIndex;order(6,j>=20?360+j:140+j);$('medium').selectedIndex=f;$('medium').onchange()}
+ $('prevClip').onclick=()=>watchClip((j+clips.length-1)%clips.length)
+ $('nextClip').onclick=()=>watchClip((j+1)%clips.length)
  $('viewAll').onclick=()=>{modal.close();allClips()}
 }
 modal.addEventListener('close',()=>modal.querySelector('video')?.pause())
 modal.addEventListener('keydown',e=>{if(!modal.classList.contains('screening')||!e.key.startsWith('Arrow'))return;e.stopImmediatePropagation();if(e.target.matches('video,select'))return;if(e.key==='ArrowLeft')$('prevClip').click();if(e.key==='ArrowRight')$('nextClip').click()},true)
-$('reels').innerHTML=[1,17,18].map(j=>'<button aria-label="Play '+clips[j]+'" onclick="watchClip('+j+')">'+still(j)+'<span>'+clips[j]+'</span></button>').join('')
+$('reels').innerHTML=[20,17,18].map(j=>'<button aria-label="Play '+clips[j]+'" onclick="watchClip('+j+')">'+still(j)+'<span>'+clips[j]+'</span></button>').join('')
 const centre=fan.lastElementChild
 centre.innerHTML='<video aria-hidden="true" poster="motion/0.jpg" src="motion/0.mp4" loop muted playsinline></video>'
 const heroMovie=centre.firstChild
@@ -416,5 +428,5 @@ const i=160+j*25+n
 designs[i]=name+' · '+[couples[n],topics[n],topics[n]+' Edit','Crest'][j]
 return i
 })
-groups[k].unshift(...ids)
+groups[k].unshift(...range(284+24*j,24),...ids)
 })
