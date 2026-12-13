@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#491220">
+<title>Mira &amp; Ishaan · The Wedding Express | LumiPetals LP-31</title>
+<meta name="description" content="Board the Wedding Express for Mira and Ishaan’s Shimla wedding. A sample interactive invitation by LumiPetals.">
+<meta property="og:image" content="https://www.lumipetals.com/lp-31/pair.webp">
+<link rel="icon" href="/lp.svg">
+<link rel="preload" as="image" href="/lp-31/train.webp">
+<link rel="stylesheet" href="/lp-31/tide.css">
+<script src="/lp-31/tide.js" defer></script>
+</head>
+<body>
+<button id="sound" aria-label="Play music" aria-pressed="false">♫</button>
+<main>
+<div id="arrival">
+<button id="open">
+<span class="pass"><small>First class · Shimla</small><strong>The Wedding<br>Express</strong><em>Mira &amp; Ishaan</em></span>
+<span class="stub"><small>№ 031 · Admit one</small>Pull down or tap to board ↓</span>
+</button>
+</div>
+<div id="journey" hidden>
+<section class="hero"><img src="/lp-02/blessing.jpg" alt="Lord Ganesha"><small>With our families</small><h1>Mira &amp; Ishaan</h1><p>Join us for our wedding<br>in the hills of Shimla.</p><a class="gold" href="#date">Save the date ↓</a></section>
+<nav><a href="#date">Date</a><a href="#events">Events</a><a href="#story">Story</a><a href="#travel">Venue</a><a href="#reply">RSVP</a></nav>
+<section id="date" class="green"><small>Destination · Shimla</small><h2>Save the date</h2>
+<button id="board" aria-label="Reveal wedding date"><span id="tiles" aria-hidden="true"></span><small>Tap the departure board</small></button>
+<div id="details" hidden><time datetime="2027-10-23T16:00:00+05:30">Saturday, 23 October 2027</time><p>4 PM IST · The Oberoi Cecil</p><div id="clock"></div><button class="gold" id="calendar">Add to calendar</button></div></section>
+<section id="events"><small>22 – 23 October · IST</small><h2>Wedding timetable</h2>
+<details open><summary>22 Oct · 3 PM — Mehndi</summary>Join us for henna and mountain chai in the garden. Wear your brightest colours.</details>
+<details><summary>22 Oct · 7 PM — Sangeet</summary>Meet in the ballroom for music, dinner and a friendly dance battle between families.</details>
+<details><summary>23 Oct · 4 PM — Wedding</summary>Please take your seats by 3:45 PM for our pheras beneath the rose canopy.</details>
+<details><summary>23 Oct · 8 PM — Reception</summary>Return to the ballroom for a candlelit supper and the first dance.</details></section>
+<section id="story" class="green"><small>Three stops along the way</small><h2>Our story</h2>
+<div class="window"><div id="film"><span></span><span></span><span></span></div></div>
+<div class="switch"><button id="prev" aria-label="Previous memory">‹</button><small id="station"></small><button id="next" aria-label="Next memory">›</button></div>
+<p id="note" aria-live="polite"></p></section>
+<section id="travel">
+<small>Getting here</small>
+<h2>Shimla</h2>
+<div class="panorama"><div class="scene"></div></div>
+<h3>The Oberoi Cecil</h3>
+<p>Chaura Maidan<br>Shimla, India</p>
+<a class="gold" href="https://www.google.com/maps/search/?api=1&amp;query=The+Oberoi+Cecil+Shimla+India" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a>
+<button id="copy">Copy venue address</button>
+</section>
+<section id="reply" class="green">
+<small>Kindly reply by 1 October</small>
+<h2>Will you be there?</h2>
+<p>It would mean so much to start our marriage surrounded by the people who brought us here.</p>
+<p class="sign">With love, Mira &amp; Ishaan</p>
+<button id="respond" class="gold">RSVP</button>
+<p class="sample">Sample invitation · No replies are sent.</p>
+<button id="replay">↻ Replay the opening</button>
+</section>
+<footer><small>LumiPetals Studio · LP-31</small><h3>The Wedding Express</h3>
+<a class="gold" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-31.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a><a href="/#portfolio">All invitations</a></footer>
+</div>
+</main>
+<dialog id="save" aria-label="Calendar options">
+<form method="dialog"><button aria-label="Close calendar">×</button></form>
+<small>Sample invitation</small><h3>Mira &amp; Ishaan</h3>
+<p>23 October 2027 · 4–6 PM IST<br>The Oberoi Cecil</p>
+<a class="gold" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mira+%26+Ishaan+Wedding&amp;dates=20271023T103000Z%2F20271023T123000Z&amp;ctz=Asia%2FKolkata&amp;location=The+Oberoi+Cecil%2C+Shimla%2C+India" target="_blank" rel="noopener noreferrer">Google Calendar ↗</a>
+<a href="/lp-31/mira-ishaan.ics" download>Apple Calendar / Outlook (.ics)</a>
+</dialog>
+<dialog id="rsvp" aria-label="Sample RSVP">
+<form method="dialog"><button aria-label="Close RSVP">×</button></form>
+<small>Sample RSVP</small><h3>Will you join us?</h3>
+<form id="response">
+<label>Attendance<select name="plan"><option>Wedding and reception</option><option>Wedding only</option><option>Reception only</option><option>Unable to attend</option></select></label>
+<label>Guests including you<input type="number" value="2" required min="1" max="15"></label>
+<button class="gold">Preview reply</button><p role="status">Your reply stays on this page.</p>
+</form>
+</dialog>
+</body></html>
