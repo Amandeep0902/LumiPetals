@@ -1,10 +1,59 @@
 (()=>{
-  const $=s=>document.querySelector(s);
-  const categories=document.querySelectorAll('#categories button');
-  const rows=designs.map(d=>{
+  const $=q=>document.querySelector(q), shelf=$('#shelf'), input=$('#lookup'), sort=$('#sort');
+  const menu=$('#menu-toggle');
+  function showMenu(open){
+    $('header').classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',String(open));
+  }
+  menu.onclick=()=>showMenu(menu.getAttribute('aria-expanded')!=='true');
+  document.addEventListener('click',e=>{if(!menu.contains(e.target))showMenu(false)});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){showMenu(false);menu.focus()}
+  });
+  const groups={Original:'Originals',Regional:'Regional',Faith:'Faith & interfaith',Home:'Family & civil'};
+  const palettes={
+    'Rose & ruby':['#a13c54',1,3,4,6,9,13,22,24,28,31],
+    'Green & jade':['#24634d',2,7,14,23,27,30],
+    'Blue & teal':['#326389',8,11,15,17,20,29],
+    'Gold & earth':['#be7c30',5,10,12,18,19,26],
+    'Violet & plum':['#704180',16,21,25]
+  };
+  const formats={1:'Book',2:'Palace doors',3:'Golden dice',4:'Book',29:'Jewel box',30:'Lamp',31:'Train ticket'};
+  const extra={5:'simple home intimate',8:'west India',11:'beach western',14:'islam islamic nikkah',19:'zoroastrianism',20:'judaism',21:'bahai',30:'south india kerala',31:'north india shimla'};
+  const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/indian/g,'india').replace(/lp[ -]*0*(\d+)/g,'lp$1').replace(/[^a-z0-9]+/g,' ').trim();
+  const storage='lp-shortlist';
+  let saved=new Set(),limit=9;
+  try{saved=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
+  function button(text,fn){
+    const b=document.createElement('button');
+    b.type='button';b.textContent=text;b.onclick=fn;return b;
+  }
+  function make(el,code,title,group,description){
+    const num=Number(code.slice(3)), palette=Object.keys(palettes).find(k=>palettes[k].includes(num));
+    const format=formats[num]||'Scroll';
+    const heart=button('♡',()=>{
+      if(saved.has(code))saved.delete(code);else saved.add(code);
+      try{localStorage.setItem(storage,JSON.stringify([...saved]))}catch{}
+      render();
+    });
+    heart.className='save-design';
+    heart.setAttribute('aria-label','Save '+title+' '+code);
+    el.prepend(heart);
+    return {el,code,title,group,palette,format,heart,words:clean([code,title,groups[group],description,extra[num],palette,format,'wedding invitation 3D'].join(' '))};
+  }
+  const rows=Array.from(document.querySelectorAll('#portfolio > article'),el=>{
+    const code=el.querySelector('.code').textContent, title=el.querySelector('h2').textContent;
+    const info=el.querySelector('.info'),details=document.createElement('details');
+    details.innerHTML='<summary>Design details</summary>';
+    const copy=Array.from(info.querySelectorAll('p,strong,small'));
+    const description=copy.slice(0,2).map(p=>p.textContent).join(' ');
+    details.append(...copy);info.append(details);
+    el.querySelector('.code').textContent+=' · '+formats[Number(code.slice(3))];
+    return make(el,code,title,'Original',description);
+  });
+  for(const d of designs){
     const el=document.createElement('div');
-    el.className='edition';
-    el.style.cssText=d.theme;
+    el.className='edition';el.style.cssText=d.theme;
     el.innerHTML=`
       <a class="sample" href="${d.link}" target="_blank" rel="noopener noreferrer" aria-label="Open ${d.title} live demo">
         <div class="mini ${d.frame}"><div></div><em>${d.a} &amp; ${d.b}</em></div>
@@ -14,29 +63,92 @@
         <h3>${d.title}</h3>
         <div class="buy"><a href="${d.link}" target="_blank" rel="noopener noreferrer">Try live demo ↗</a>
         <a href="${d.order}" target="_blank" rel="noopener noreferrer">Order this design</a></div>
+        <details><summary>Design details</summary><p>${d.city} · Five-page scroll with ceremony details, venue and RSVP.</p><small>Message for a quote on WhatsApp.</small></details>
       </div>`;
-    $('#shelf').append(el);
-    return {el,group:d.group,words:[d.title,d.code,d.city,d.style,d.ceremony,d.group,d.code==="LP-05"?"simple home normal middle class intimate Indian wedding":"",d.code==="LP-08"?"west India":"",d.code==="LP-11"?"beach Western":"",d.code==="LP-14"?"Islam Islamic":"",d.code==="LP-19"?"Zoroastrianism":"",d.code==="LP-20"?"Judaism":""].join(' ')};
-  });
-  document.querySelectorAll('#portfolio > article').forEach(el=>rows.push({el,group:'Original',words:el.textContent}));
-  let active='';
-  const simplify=s=>s.toLowerCase().normalize('NFD').replace(/indian/g,'india').replace(/[^a-z0-9]/g,'');
-  function filter(){
-    const words=$('#lookup').value.trim().split(/\s+/).map(simplify);
-    let total=0;
-    for(const row of rows){
-      row.el.hidden=!!active && row.group!==active || !words.every(w=>simplify(row.words).includes(w));
-      if(!row.el.hidden) total++;
-    }
-    $('#matches').textContent=total?total+' design'+(total===1?'':'s')+' · Message for a quote':'No matches. Try another category or search.';
+    rows.push(make(el,d.code,d.title,d.group,[d.city,d.style,d.ceremony,d.motif,d.venue].join(' ')));
   }
-  for(const b of categories) b.onclick=()=>{
-    active=b.value;
-    for(const other of categories) other.setAttribute('aria-pressed',other===b);
-    $('#lookup').value='';
-    filter();
+  const params=new URLSearchParams(location.search);
+  const choices={group:new Set(),palette:new Set(),format:new Set()};
+  const controls=[];
+  function addChoice(parent,field,key,label){
+    const set=choices[field];
+    if(key&&params.getAll(field).includes(key))set.add(key);
+    const b=button(label,()=>{
+      if(!key)set.clear();else if(set.has(key))set.delete(key);else set.add(key);
+      refresh();
+    });
+    if(field==='palette')b.style.setProperty('--swatch',palettes[key][0]);
+    parent.append(b);controls.push({field,key,label,b,set});
+  }
+  addChoice($('#categories'),'group','','All collections');
+  for(const [key,label] of Object.entries(groups))addChoice($('#categories'),'group',key,label);
+  for(const [field,name,keys] of [['palette','Colour palette',Object.keys(palettes)],['format','Opening style',[...new Set(rows.map(r=>r.format))]]]){
+    const set=document.createElement('fieldset');
+    set.innerHTML='<legend>'+name+'</legend>';
+    for(const key of keys)addChoice(set,field,key,key);
+    $('#facets').append(set);
+  }
+  input.value=params.get('q')||'';
+  if([...sort.options].some(o=>o.value===params.get('sort')))sort.value=params.get('sort');
+  let onlySaved=false;
+  const filter=$('#filters'),panel=$('#facets'),more=$('#more'),reset=$('#reset');
+  filter.onclick=()=>{panel.hidden=!panel.hidden;filter.setAttribute('aria-expanded',String(!panel.hidden));render()};
+  $('#saved').onclick=()=>{onlySaved=!onlySaved;refresh()};
+  input.oninput=sort.onchange=refresh;
+  reset.onclick=$('#empty button').onclick=()=>{
+    Object.values(choices).forEach(set=>set.clear());
+    input.value='';sort.value='featured';onlySaved=false;refresh();input.focus();
   };
-  $('#lookup').oninput=filter;
-  $('#library').hidden=false;
-  filter();
+  more.onclick=()=>{
+    const first=limit;limit+=9;render();
+    shelf.querySelectorAll(':scope > :not([hidden])')[first]?.querySelector('a').focus({preventScroll:true});
+  };
+  function refresh(){limit=9;render()}
+  let lastSort;
+  function render(){
+    const words=clean(input.value).split(' ');
+    const matches=(r,except)=> (!onlySaved||saved.has(r.code))&&words.every(w=>/^lp\d+$/.test(w)?clean(r.code)===w:r.words.includes(w))&&
+      Object.entries(choices).every(([field,set])=>field===except||!set.size||set.has(r[field]));
+    const list=rows.filter(r=>matches(r));
+    const url=new URL(location.href);
+    for(const k of ['group','format','palette','sort','q'])url.searchParams.delete(k);
+    if(input.value.trim())url.searchParams.set('q',input.value.trim());
+    if(sort.value!=='featured')url.searchParams.set('sort',sort.value);
+    const applied=$('#applied');applied.replaceChildren();
+    for(const {field,key,label,b,set} of controls){
+      const on=key?set.has(key):!set.size;
+      b.setAttribute('aria-pressed',String(on));
+      const count=rows.filter(r=>(!key||r[field]===key)&&matches(r,field)).length;
+      b.textContent=label+' ('+count+')';
+      if(on&&key){
+        url.searchParams.append(field,key);
+        if(panel.hidden&&field!=='group')applied.append(button(label+' ×',()=>{b.click();filter.focus()}));
+      }
+    }
+    if(url.href!==location.href)history.replaceState(null,'',url);
+    const n=choices.palette.size+choices.format.size;
+    filter.lastChild.textContent=n?'Filters ('+n+')':'Filters';
+    $('#saved').textContent='♡ Saved ('+rows.filter(r=>saved.has(r.code)).length+')';
+    $('#saved').setAttribute('aria-pressed',String(onlySaved));
+    reset.hidden=!(onlySaved||n||choices.group.size||input.value||sort.value!=='featured');
+    if(lastSort!==sort.value){
+      const sorted=rows.slice();
+      if(sort.value==='name')sorted.sort((a,b)=>a.title.localeCompare(b.title));
+      if(['new','code'].includes(sort.value))sorted.sort((a,b)=>(sort.value==='new'?-1:1)*a.code.localeCompare(b.code));
+      shelf.append(...sorted.map(r=>r.el));lastSort=sort.value;
+    }
+    let shown=0;
+    for(const el of shelf.children){
+      const r=rows.find(item=>item.el===el);
+      el.hidden=!list.includes(r)||shown>=limit;
+      if(!el.hidden)shown++;
+      r.heart.setAttribute('aria-pressed',String(saved.has(r.code)));
+      r.heart.textContent=saved.has(r.code)?'♥':'♡';
+    }
+    $('#matches').textContent=list.length+' design'+(list.length===1?'':'s')+' · ₹199–₹1,999';
+    $('#empty').hidden=!!list.length;
+    $('#empty p').textContent=onlySaved?'Save designs with the heart button or clear your filters.':'Try another search or clear your filters.';
+    more.hidden=shown===list.length;more.textContent='Show more designs ('+shown+' of '+list.length+')';
+  }
+  $('#library').hidden=false;render();
 })();
