@@ -13,6 +13,8 @@
 <script src="/keepsakes/polls.js" defer></script>
 <script src="/keepsakes/gallery.js?v=6" defer></script>
 <link rel="stylesheet" href="/love-notes.css?v=2">
+<link rel="stylesheet" href="/reviews.css">
+<script defer src="/reviews.js"></script>
 <link rel="stylesheet" href="/portfolio.css?v=6">
 </head><body>
 <header><a href="#" class="brand"><span class="signature" aria-hidden="true"><img src="lp-petals.png" width="384" height="256" alt=""><svg viewBox="0 0 384 256"><defs><linearGradient id="petal-gold" x2="100%" y2="20%"><stop offset="0" stop-color="#b26b19" style="--tone:#b26b19"/><stop offset="0.25" stop-color="#ffe097" style="--tone:#ffe097"/><stop offset="0.5" stop-color="#ce8628" style="--tone:#ce8628"/><stop offset="0.75" stop-color="#fff2b7" style="--tone:#fff2b7"/><stop offset="1" stop-color="#ae6012" style="--tone:#ae6012"/></linearGradient></defs><path class="middle" d="M284 80C282 66 269 64 285 40C285 54 299 55 284 80Z"/><path class="west" d="M284 80C269 75 263 80 255 57C264 65 275 55 284 80Z"/><path class="east" d="M284 80C294 57 301 67 314 60C305 78 300 74 284 80Z"/></svg></span><img src="lumipetals.svg" alt="Lumipetals Studio" width="464" height="114"></a>
@@ -258,6 +260,29 @@
 <div class="note-ornament" aria-hidden="true">✦</div>
 <h2 id="notes-heading">Love notes <i>for the studio</i></h2>
 <p>What stayed with you after you shared your invitation?</p>
+<button id="write-review" class="review-btn">Write a review</button>
+<dialog id="review-dialog" aria-labelledby="review-heading">
+<form id="review-form">
+<button type="button" id="close-review" aria-label="Close">×</button>
+<h2 id="review-heading">Your review</h2>
+<label>Purchased design<select name="design" required><option value="">Choose your invitation</option></select></label>
+<fieldset><legend>Your rating</legend>
+<div class="stars"><label><input type="radio" required name="stars" value="1" aria-label="1 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="2" aria-label="2 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="3" aria-label="3 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="4" aria-label="4 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="5" aria-label="5 out of 5"><span aria-hidden="true">★</span></label><output id="score"></output></div>
+</fieldset>
+<label>Public display name<input name="display" maxlength="50" required placeholder="First name or nickname"></label>
+<label>Review<textarea name="note" rows="4" minlength="10" maxlength="800" required placeholder="What did you like? What could we improve?"></textarea></label>
+<label>Private order reference (optional)<input name="ref" maxlength="60" placeholder="Order code only"></label>
+<small>Leave out phone numbers, payment details and private links.</small>
+<label class="permission"><input type="checkbox" name="consent" required><span>I purchased this design and agree to publish my display name, rating and review after studio approval.</span></label>
+<button class="review-btn" type="submit">Submit for approval</button>
+<a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
+<p id="review-error" role="alert"></p>
+</form></dialog>
+<p role="status" id="receipt"></p>
+<div id="customer-notes" class="note-grid" hidden></div>
+<button id="load-reviews" hidden>Show more reviews</button>
+<p id="load-error" role="status"></p>
+<details id="examples"><summary>See fictional writing examples</summary>
 <p class="note-disclosure">These fictional examples show how to share feedback. The names, stories and star ratings are illustrative.</p>
 <div class="note-grid">
 <div class="note-card">
@@ -329,11 +354,12 @@
 </div>
 </div>
 </details>
+</details>
 <div class="note-contact">
 <a href="https://wa.me/918722890691?text=Hi%20LumiPetals%21%20I%27d%20like%20to%20share%20feedback%20about%20my%20invitation.%0A%0ADesign%20code%3A%20%0AMy%20experience%3A%20" target="_blank" rel="noopener noreferrer">Share your experience on WhatsApp</a>
 <a href="https://www.instagram.com/lumipetals.studio/" target="_blank" rel="noopener noreferrer">Message us on Instagram ↗</a>
 </div>
-<small>We’ll ask your permission before publishing your feedback.</small>
+<small>Reviews appear here after studio approval.</small>
 </section>
 </main>
 <footer><a href="#love-notes">Love notes</a> &nbsp; · &nbsp; Lumipetals Studio &nbsp; ✧ &nbsp; <a href="https://www.instagram.com/lumipetals.studio/">@lumipetals.studio</a><div style="margin-top:14px"><a href="/privacy.html">Privacy Policy</a> &nbsp; · &nbsp; <a href="/terms.html">Terms &amp; Conditions</a></div></footer>
