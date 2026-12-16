@@ -22,7 +22,7 @@
   const extra={5:'simple home intimate',8:'west India',11:'beach western',14:'islam islamic nikkah',19:'zoroastrianism',20:'judaism',21:'bahai',30:'south india kerala',31:'north india shimla'};
   const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/indian/g,'india').replace(/lp[ -]*0*(\d+)/g,'lp$1').replace(/[^a-z0-9]+/g,' ').trim();
   let storage='lp-shortlist';
-  let saved=new Set(),limit=9;
+  let saved=new Set(),limit=12;
 
   function button(text,fn){
     const b=document.createElement('button');
@@ -120,10 +120,10 @@
     input.value='';sort.value='featured';onlySaved=false;refresh();input.focus();
   };
   more.onclick=()=>{
-    const first=limit;limit+=9;render();
+    const first=limit;limit+=12;render();
     shelf.querySelectorAll(':scope > :not([hidden])')[first]?.querySelector('a').focus({preventScroll:true});
   };
-  function refresh(){limit=9;render()}
+  function refresh(){limit=12;render()}
   let lastSort;
   function render(){
     const words=clean(input.value).split(' ');
