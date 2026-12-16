@@ -119,3 +119,20 @@ h1{font-size:clamp(44px,10vw,64px);text-align:center;margin:14px 0}.lead p{font-
 #share-saved{padding:13px 11px;font-size:13px}
 }
 @media(max-width:350px){#share-saved,#shortlist{font-size:12px}}
+#shortlist-count{margin-right:auto}
+#share-family{border-radius:30px;background:var(--wine);color:white;text-align:center;text-decoration:none;font-size:14px;padding:12px 18px}
+#share-family:hover{background:#50182a}
+.family-view :is(.showcase,.collection-head,.toolbar,#categories,.result-bar,#process,#love-notes,#share-saved){display:none}
+header #site-nav[hidden],header #menu-toggle[hidden]{display:none}
+#family-intro{margin-bottom:28px;text-align:center}
+#family-intro .eyebrow{justify-content:center}
+#family-intro h2{margin:10px 0 16px}
+#library #family-intro p{max-width:510px;margin-bottom:14px}
+#family-intro a{font-size:14px}
+@media(max-width:640px){
+#shortlist{display:grid;grid-template-columns:1fr 1fr;padding:8px;gap:7px}
+#shortlist-count{grid-column:1/-1;margin:auto}
+#share-family,#share-saved{padding:12px 3px;font-size:clamp(11px,3.15vw,14px)}
+.family-view #share-family{grid-column:1/-1;font-size:14px}
+#shortlist:not([hidden]) ~ #shelf :is(button,a,summary){scroll-margin-top:116px}
+}

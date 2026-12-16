@@ -21,9 +21,9 @@
   const formats={1:'Book',2:'Palace doors',3:'Golden dice',4:'Book',29:'Jewel box',30:'Lamp',31:'Train ticket'};
   const extra={5:'simple home intimate',8:'west India',11:'beach western',14:'islam islamic nikkah',19:'zoroastrianism',20:'judaism',21:'bahai',30:'south india kerala',31:'north india shimla'};
   const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'').replace(/indian/g,'india').replace(/lp[ -]*0*(\d+)/g,'lp$1').replace(/[^a-z0-9]+/g,' ').trim();
-  const storage='lp-shortlist';
+  let storage='lp-shortlist';
   let saved=new Set(),limit=9;
-  try{saved=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
+
   function button(text,fn){
     const b=document.createElement('button');
     b.type='button';b.textContent=text;b.onclick=fn;return b;
@@ -67,7 +67,26 @@
       </div>`;
     rows.push(make(el,d.code,d.title,d.group,[d.city,d.style,d.ceremony,d.motif,d.venue].join(' ')));
   }
-  const params=new URLSearchParams(location.search);
+  const query=new URLSearchParams(location.search);
+  const requested=new Set((query.get('picks')||'').split('-'));
+  const shared=rows.filter(r=>requested.has(r.code.slice(3)));
+  const family=query.has('picks');
+  const params=family?new URLSearchParams():query;
+  if(family){
+    storage='lp-vote-'+shared.map(r=>r.code).join('-');
+    limit=rows.length;
+    $('header .brand').href='/';
+    $('footer>a').href='/#love-notes';
+    $('#site-nav').hidden=true;
+    $('#menu-toggle').hidden=true;
+    $('#portfolio').classList.add('family-view');
+    $('#family-intro').hidden=false;
+    if(!shared.length){
+      $('#family-intro h2').textContent='This shortlist is unavailable';
+      $('#family-intro p').textContent='Ask for a new link or browse all the invitations below.';
+    }
+  }
+  try{saved=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
   const choices={group:new Set(),palette:new Set(),format:new Set()};
   const controls=[];
   function addChoice(parent,field,key,label){
@@ -107,7 +126,7 @@
   let lastSort;
   function render(){
     const words=clean(input.value).split(' ');
-    const matches=(r,except)=> (!onlySaved||saved.has(r.code))&&words.every(w=>/^lp\d+$/.test(w)?clean(r.code)===w:r.words.includes(w))&&
+    const matches=(r,except)=> (!family||shared.includes(r))&&(!onlySaved||saved.has(r.code))&&words.every(w=>/^lp\d+$/.test(w)?clean(r.code)===w:r.words.includes(w))&&
       Object.entries(choices).every(([field,set])=>field===except||!set.size||set.has(r[field]));
     const list=rows.filter(r=>matches(r));
     const url=new URL(location.href);
@@ -128,23 +147,30 @@
     if(url.href!==location.href)history.replaceState(null,'',url);
     const n=choices.palette.size+choices.format.size;
     filter.lastChild.textContent=n?'Filters ('+n+')':'Filters';
-    const favourites=rows.filter(r=>saved.has(r.code));
+    const favourites=(family?shared:rows).filter(r=>saved.has(r.code));
     const count=favourites.length;
     $('#saved').textContent='♡ Saved ('+count+')';
     $('#shortlist').hidden=!count;
-    const link=$('#share-saved');
+    const link=$('#share-saved'),friends=$('#share-family');
     if(count){
       $('#shortlist-count').textContent='♥ '+count+' saved';
       const items=favourites.map(r=>r.code+' – '+r.title).join('\n');
+      const shortlist=new URL('/',location.origin);
+      shortlist.searchParams.set('picks',favourites.map(r=>r.code.slice(3)).join('-'));
+      shortlist.hash='collection';
+      const invite=family?'My favourite wedding invitations 💛\n'+items:'Help me choose a wedding invitation 💛 Tap the hearts and send me your picks!';
+      friends.href='https://wa.me/?text='+encodeURIComponent(invite+'\n\n'+shortlist.href);
+      friends.textContent=family?'Send my picks on WhatsApp ↗':'Share with family ↗';
+      if(family)$('#shortlist-count').textContent='♥ '+count+' picked';
       const message=[
         count===1?'Hi LumiPetals! I’d like to order this invitation:':'Hi LumiPetals! I’ve shortlisted these invitations and would like to choose one:',
         items,
         'My wedding date is ___. Could you please share pricing, customisation options and delivery time?'
       ].join('\n\n');
       link.href='https://wa.me/918722890691?text='+encodeURIComponent(message);
-      link.textContent=count===1?'Share on WhatsApp ↗':'Share all on WhatsApp ↗';
+      link.textContent='Order via WhatsApp ↗';
     }else{
-      link.removeAttribute('href');
+      link.removeAttribute('href');friends.removeAttribute('href');
       $('#shortlist-count').textContent='';
     }
     $('#saved').setAttribute('aria-pressed',String(onlySaved));
@@ -164,7 +190,7 @@
       r.heart.textContent=saved.has(r.code)?'♥':'♡';
     }
     $('#matches').textContent=list.length+' design'+(list.length===1?'':'s')+' · ₹199–₹1,999';
-    $('#empty').hidden=!!list.length;
+    $('#empty').hidden=family||!!list.length;
     $('#empty p').textContent=onlySaved?'Save designs with the heart button or clear your filters.':'Try another search or clear your filters.';
     more.hidden=shown===list.length;more.textContent='Show more designs ('+shown+' of '+list.length+')';
   }
