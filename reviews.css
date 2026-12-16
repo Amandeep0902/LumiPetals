@@ -15,8 +15,6 @@
 .permission input{flex:none;width:18px;height:18px;accent-color:#70203f}
 .review-btn,#moderation button,#load-reviews{margin:16px 0;border-radius:30px;background:#70203f;color:white;border:none;padding:14px 22px;font:500 15px system-ui;cursor:pointer}
 #review-form a{margin-left:10px;font-size:13px}
-#examples{margin:12px auto 30px}
-#examples>summary{padding:10px;font-size:14px}
 #customer-notes .note-card,#queue .note-card{overflow-wrap:anywhere;min-width:0}
 #customer-notes p,#queue p{white-space:pre-line}
 #moderation{padding-bottom:40px}
@@ -28,3 +26,5 @@
 #moderation button:disabled{opacity:.45}
 #login input{margin-bottom:14px}
 #library .review-design{font-size:13px;padding:10px;margin:10px 0}
+@media(min-width:960px){#sample-notes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:741px) and (max-width:959px){#sample-notes .note-card:last-child{grid-column:1/-1;width:calc(50% - 10px);justify-self:center}}
