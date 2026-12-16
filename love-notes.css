@@ -31,3 +31,5 @@
 .more-notes summary{cursor:pointer;width:fit-content;margin:auto;padding:10px 20px;border:1px solid #bc9066;border-radius:30px;font-size:15px}
 .more-notes summary:hover{background:#ffeddd}
 .more-notes[open] summary span:first-child,.more-notes:not([open]) summary span:last-child{display:none}
+.note-rating{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;margin-top:10px;color:#704451;font:500 13px/1.4 system-ui}
+.note-rating span{color:#a46212;font:20px/1.2 Georgia,serif;letter-spacing:2px}
