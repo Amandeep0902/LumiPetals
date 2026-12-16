@@ -128,7 +128,25 @@
     if(url.href!==location.href)history.replaceState(null,'',url);
     const n=choices.palette.size+choices.format.size;
     filter.lastChild.textContent=n?'Filters ('+n+')':'Filters';
-    $('#saved').textContent='♡ Saved ('+rows.filter(r=>saved.has(r.code)).length+')';
+    const favourites=rows.filter(r=>saved.has(r.code));
+    const count=favourites.length;
+    $('#saved').textContent='♡ Saved ('+count+')';
+    $('#shortlist').hidden=!count;
+    const link=$('#share-saved');
+    if(count){
+      $('#shortlist-count').textContent='♥ '+count+' saved';
+      const items=favourites.map(r=>r.code+' – '+r.title).join('\n');
+      const message=[
+        count===1?'Hi LumiPetals! I’d like to order this invitation:':'Hi LumiPetals! I’ve shortlisted these invitations and would like to choose one:',
+        items,
+        'My wedding date is ___. Could you please share pricing, customisation options and delivery time?'
+      ].join('\n\n');
+      link.href='https://wa.me/918722890691?text='+encodeURIComponent(message);
+      link.textContent=count===1?'Share on WhatsApp ↗':'Share all on WhatsApp ↗';
+    }else{
+      link.removeAttribute('href');
+      $('#shortlist-count').textContent='';
+    }
     $('#saved').setAttribute('aria-pressed',String(onlySaved));
     reset.hidden=!(onlySaved||n||choices.group.size||input.value||sort.value!=='featured');
     if(lastSort!==sort.value){

@@ -110,3 +110,12 @@ h1{font-size:clamp(44px,10vw,64px);text-align:center;margin:14px 0}.lead p{font-
 #matches{font-size:13px}#library #facets{padding:12px}
 }
 @media(max-width:370px){.hero-links{gap:12px}.hero-links a{font-size:13px}.hero-links a:first-child{padding:12px}.collection-head h2{font-size:25px}.search svg{display:none}}
+#shortlist{position:sticky;top:8px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff9f1;border:1px solid #e5cdb5;border-radius:16px;padding:9px 10px 9px 18px;margin:0 0 20px;box-shadow:0 5px 18px #53102f14;color:var(--wine);font:600 15px/1.4 system-ui}
+#share-saved{background:#116449;color:#fff;text-decoration:none;border-radius:30px;padding:12px 20px;font-size:14px;text-align:center}
+#share-saved:hover{background:#084833}
+#shortlist:not([hidden]) ~ #shelf :is(button,a,summary){scroll-margin-top:94px}
+@media(max-width:480px){
+#shortlist{font-size:13px;padding:6px 6px 6px 12px}
+#share-saved{padding:13px 11px;font-size:13px}
+}
+@media(max-width:350px){#share-saved,#shortlist{font-size:12px}}
