@@ -71,6 +71,7 @@
   const requested=new Set((query.get('picks')||'').split('-'));
   const shared=rows.filter(r=>requested.has(r.code.slice(3)));
   const family=query.has('picks');
+  const poll=family&&shared.length&&familyPolls.valid(query.get('poll'))?query.get('poll'):null;
   const params=family?new URLSearchParams():query;
   if(family){
     storage='lp-vote-'+shared.map(r=>r.code).join('-');
@@ -86,7 +87,7 @@
       $('#family-intro p').textContent='Ask for a new link or browse all the invitations below.';
     }
   }
-  try{saved=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
+  if(!poll)try{saved=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
   const choices={group:new Set(),palette:new Set(),format:new Set()};
   const controls=[];
   function addChoice(parent,field,key,label){
@@ -151,6 +152,7 @@
     const count=favourites.length;
     $('#saved').textContent='♡ Saved ('+count+')';
     $('#shortlist').hidden=!count;
+    $('#view-poll').hidden=family||!count;
     const link=$('#share-saved'),friends=$('#share-family');
     if(count){
       $('#shortlist-count').textContent='♥ '+count+' saved';
@@ -158,7 +160,11 @@
       const shortlist=new URL('/',location.origin);
       shortlist.searchParams.set('picks',favourites.map(r=>r.code.slice(3)).join('-'));
       shortlist.hash='collection';
-      const invite=family?'My favourite wedding invitations 💛\n'+items:'Help me choose a wedding invitation 💛 Tap the hearts and send me your picks!';
+      if(!family){
+        shortlist.href=familyPolls.link(shortlist.searchParams.get('picks'));
+        $('#view-poll').href=shortlist.href;
+      }
+      const invite=family?'My favourite wedding invitations 💛\n'+items:'Help me choose a wedding invitation 💛 Open the link and tap the hearts to vote!';
       friends.href='https://wa.me/?text='+encodeURIComponent(invite+'\n\n'+shortlist.href);
       friends.textContent=family?'Send my picks on WhatsApp ↗':'Share with family ↗';
       if(family)$('#shortlist-count').textContent='♥ '+count+' picked';
@@ -195,4 +201,5 @@
     more.hidden=shown===list.length;more.textContent='Show more designs ('+shown+' of '+list.length+')';
   }
   $('#library').hidden=false;render();
+  if(poll)familyPolls.mount(poll,shared,codes=>{saved=new Set(codes);render()});
 })();

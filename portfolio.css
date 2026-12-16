@@ -136,3 +136,21 @@ header #site-nav[hidden],header #menu-toggle[hidden]{display:none}
 .family-view #share-family{grid-column:1/-1;font-size:14px}
 #shortlist:not([hidden]) ~ #shelf :is(button,a,summary){scroll-margin-top:116px}
 }
+#view-poll{padding:10px 6px;font-size:14px}
+#poll-panel{border:1px solid #dfc2a1;background:linear-gradient(115deg,#fff7ea,#fbede6);padding:22px;border-radius:18px;margin:0 0 24px}
+#leaders{font-size:clamp(24px,3vw,34px);margin:12px 0}
+.poll-line{display:flex;align-items:center;gap:14px;justify-content:space-between;font-size:14px}
+#poll-panel small{margin:8px 0 0}
+.vote-count{color:#704256;font:600 14px system-ui;padding-bottom:10px}
+.vote-count.leader{color:#87501a}
+#library button:disabled{opacity:.65;cursor:wait}
+@media(max-width:780px){
+#shortlist{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
+#shortlist-count{grid-column:1;margin:0 0 0 8px}
+#view-poll{justify-self:end;padding:6px 10px}
+#share-family,#share-saved{padding:13px 3px;font-size:clamp(11px,3.15vw,14px)}
+#shortlist:not([hidden]) ~ #shelf :is(button,a,summary){scroll-margin-top:126px}
+.family-view #shortlist-count{grid-column:auto;margin:auto}
+.family-view #share-family{grid-column:auto}
+#poll-panel{padding:16px}
+}
