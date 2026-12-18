@@ -8,7 +8,7 @@ function save(path, data) {
   writeFileSync(path, data.trim()+'\n')
 }
 const origin = 'https://www.lumipetals.com'
-const publisher = (process.env.ADSENSE_PUBLISHER || '').trim().replace(/^ca-/, '')
+const publisher = (process.env.ADSENSE_PUBLISHER ?? 'pub-5685700209673337').trim().replace(/^ca-/, '')
 const slot = (process.env.ADSENSE_SLOT || '').trim()
 if (publisher && !/^pub-\d{16}$/.test(publisher)) throw Error('Invalid ADSENSE_PUBLISHER')
 if (slot && (!publisher || !/^\d{10}$/.test(slot))) throw Error('Check publisher and 10-digit display slot')

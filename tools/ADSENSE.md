@@ -19,7 +19,7 @@ node tools/build.mjs
 node tools/check.mjs
 ```
 
-Deploy the generated homepage and ads.txt with the site. Alternatively use the same environment variables and node tools/build.mjs in your production build before publishing the static root. Keep the publisher variable set on every subsequent build. A build without it removes the generated verification and seller entry. The generator manages the Google DIRECT entry for this single publisher.
+Deploy the generated homepage and ads.txt with the site. Alternatively use the same environment variables and node tools/build.mjs in your production build before publishing the static root. By default the build uses the public LumiPetals publisher ID pub-5685700209673337. Set ADSENSE_PUBLISHER to override it. An explicitly empty value removes the verification and seller entry. The generator manages the Google DIRECT entry for this single publisher.
 
 View the live homepage source and confirm google-adsense-account contains your ca-pub number. Check [ads.txt](https://lumipetals.com/ads.txt) against your account’s seller line. In [Google’s connection flow](https://support.google.com/adsense/answer/7584263?hl=en), choose meta tag verification, verify and request review. Approval and revenue are not guaranteed.
 
