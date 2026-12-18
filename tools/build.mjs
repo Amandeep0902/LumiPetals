@@ -8,7 +8,7 @@ function save(path, data) {
   writeFileSync(path, data.trim()+'\n')
 }
 const origin = 'https://www.lumipetals.com'
-const publisher = (process.env.ADSENSE_PUBLISHER || '').trim().replace(/^ca-/, '')
+const publisher = (process.env.ADSENSE_PUBLISHER ?? 'pub-5685700209673337').trim().replace(/^ca-/, '')
 const slot = (process.env.ADSENSE_SLOT || '').trim()
 if (publisher && !/^pub-\d{16}$/.test(publisher)) throw Error('Invalid ADSENSE_PUBLISHER')
 if (slot && (!publisher || !/^\d{10}$/.test(slot))) throw Error('Check publisher and 10-digit display slot')
@@ -25,8 +25,10 @@ if (publisher) existing.push('google.com, '+publisher+', DIRECT, f08c47fec0942fa
 if (existing.join('').trim()) save('ads.txt',existing.join('\n'))
 else if (existsSync('ads.txt')) unlinkSync('ads.txt')
 
+const loader = publisher && process.env.ADSENSE_ENABLED !== 'false'
+  ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}" crossorigin="anonymous"></script>\n`
+  : ''
 const ad = active ? `<aside aria-label="Advertisement"><small>Advertisement</small>
-<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}"></script>
 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-${publisher}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>
 <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>` : ''
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -50,7 +52,7 @@ function publish(path,title,description,content) {
 <meta name="description" content="${description}">
 <link rel="canonical" href="${origin+path}">
 <link rel="stylesheet" href="/blog/journal.css"><link rel="icon" href="/lp.svg">
-</head><body>
+${guides.some(g=>g.path===path) ? loader : ''}</head><body>
 <header><a href="/"><img width="174" height="43" src="/lumipetals.svg" alt="LumiPetals Studio"></a>
 <nav><a href="/#collection">Collection</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></header>
 <main>${content}</main>
@@ -91,4 +93,4 @@ publish('/contact/','Contact LumiPetals','Contact LumiPetals Studio on WhatsApp 
 <h2>Changes and privacy</h2><p>For a correction, send your order reference and the exact change privately. For a blog correction, include the guide title. Please keep personal details out of public comments and never send passwords, one-time codes or card details.</p>
 <a href="/privacy.html#deletion">Request data deletion →</a></article>`)
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>')
-console.log(guides.length,'articles built. Verification:',Boolean(publisher),'Ads:',active)
+console.log(guides.length,'articles built. Verification:',Boolean(publisher),'Article script:',Boolean(loader),'Manual ad units:',active)

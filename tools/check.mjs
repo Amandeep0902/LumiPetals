@@ -29,20 +29,29 @@ for (const d of designs) assert(!read(d+'/index.html').includes('adsbygoogle'))
 const dir = mkdtempSync(join(tmpdir(),'lumi-check-'))
 try {
   for (const name of ['tools','index.html']) cpSync(name,join(dir,name),{recursive:true})
-  const build = (publisher='',slot='',enabled=false)=>execFileSync(process.execPath,['--preserve-symlinks-main','tools/build.mjs'],{
-    cwd:dir,env:{...process.env,ADSENSE_PUBLISHER:publisher,ADSENSE_SLOT:slot,ADSENSE_ENABLED:String(enabled)},stdio:'pipe'
+  const build = (publisher='',slot='',enabled)=>execFileSync(process.execPath,['--preserve-symlinks-main','tools/build.mjs'],{
+    cwd:dir,env:{...process.env,ADSENSE_PUBLISHER:publisher,ADSENSE_SLOT:slot,ADSENSE_ENABLED:enabled===undefined ? undefined : String(enabled)},stdio:'pipe'
   })
   const id = 'pub-0000000000000000'
   const output = p=>read(join(dir,file(p)))
   assert.throws(()=>build('invalid'))
   assert.throws(()=>build(id,'',true))
-  build(id)
+  build(id,'',false)
   assert(output('/').includes('content="ca-'+id+'"'))
   assert(read(join(dir,'ads.txt')).includes(id))
   for(const path of pages.filter(p=>!p.endsWith('.html'))) assert(!output(path).includes('adsbygoogle'))
+  build(id)
+  assert.equal(read(join(dir,'ads.txt')).trim(),'google.com, '+id+', DIRECT, f08c47fec0942fa0')
+  for(const path of pages.filter(p=>!p.endsWith('.html'))) {
+    const html=output(path)
+    assert.equal(html.split('adsbygoogle.js').length-1,Number(articles.includes(path)))
+    if(articles.includes(path)) assert(html.split('</head>')[0].includes('adsbygoogle.js?client=ca-'+id+'" crossorigin="anonymous"'))
+    assert(!html.includes('data-ad-slot'))
+  }
   build(id,'0000000000',true)
   for(const path of pages.filter(p=>!p.endsWith('.html'))) {
     assert.equal(output(path).split('adsbygoogle.js').length-1,Number(articles.includes(path)))
+    assert.equal(output(path).includes('data-ad-slot="0000000000"'),articles.includes(path))
   }
   build()
   assert(!existsSync(join(dir,'ads.txt')))
