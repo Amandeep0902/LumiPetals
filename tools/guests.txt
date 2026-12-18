@@ -1,0 +1,39 @@
+save-the-date|Wording|Save-the-date wording when plans are still moving
+A save-the-date lets someone protect a weekend. Only ask them to spend money on travel once you can explain which parts of the weekend they need to attend.
+
+# When the city is confirmed
+> Please save Saturday, 20 February 2027 for Kavya and Arjun’s wedding in Jaipur. We’re planning an afternoon ceremony and dinner. We’ll send the venue and transport details in November.
+The city and broad time window let guests assess leave and travel. If the venue may be far from the city centre, ask guests to wait for the accommodation note before choosing a hotel.
+
+# When several dates are involved
+Send different messages to different guest groups. A person invited only to the reception needs the reception date. A family member helping with preparations may need a much earlier arrival.
+> Could you keep 19–21 February free? We’d love you with us from Friday lunch until Sunday breakfast. Please wait for our station pickup details before booking trains.
+
+# Keep the promise to update
+Put the promised month on your own calendar. If the shuttle is still undecided, send a short progress message with the confirmed venue and the next update date. Keep a record of who received each version so an early save-the-date never becomes someone’s only invitation.
+
+accessibility|Design|A wedding invitation older relatives can read easily
+Imagine an uncle at a station trying to find the hall name in bright sunlight. Give him a way to get that answer without replaying the opening sequence.
+
+# Make a plain details card
+Place the key facts together in actual selectable text. Use a plain background and dark lettering. Save decorative script for a short heading. Keep times next to their events so a screenshot makes sense outside the website.
+> Kavya and Arjun · Saturday, 20 February 2027 · Ceremony at 4 pm · Garden Court, east gate, Lake Road, Jaipur · Dinner in the same hall at 7 pm.
+
+# Give each action a name
+Two buttons labelled “Open” become confusing when read aloud. Try “Directions to Garden Court” and “Reply to Kavya” instead. Leave enough space between them to tap one without hitting the other. Provide a visible pause control for movement and make audio optional.
+
+# Invite a real rehearsal
+Ask a relative to find the date, enlarge the page and return from the map without coaching. Notice where they hesitate. If they look for a phone number before a form, offer a call option with the host’s permission. Send a text summary alongside the link for anyone who prefers to use their usual messaging app.
+
+change-of-plans|Sharing|What to send when a wedding venue changes
+An edited website cannot update a screenshot saved last week. Treat the correction as a second delivery and keep a record of who has seen it.
+
+# Lead with the affected function
+> Venue change for Saturday dinner, 20 February — please come to Orchid Hall, Park Road, at 7 pm. We’re no longer meeting at Garden Court for dinner. The afternoon ceremony is unchanged. New entrance pin — [link]. Please reply “seen” so we know you have this.
+For a time change, give the new arrival time and the new start time separately. Avoid “an hour earlier” because guests may be looking at different versions.
+
+# Update every place a guest could check
+Change the event block, map, travel notes and downloadable schedule. Open the shared link from an old chat. If guests previously saved a calendar entry, ask them to edit the saved location too. Check that a cached cover image does not still advertise the old hall.
+
+# Split the follow-up
+Ask one person to contact drivers and hotel desks, another to check in with households that received paper cards and a third to track replies. Call anyone travelling that day who has not acknowledged the update. If possible, arrange a sign or a greeter at the original entrance to redirect late arrivals.

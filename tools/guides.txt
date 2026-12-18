@@ -1,0 +1,93 @@
+ideas-2027|Design|Five digital wedding invitation ideas for 2027
+Start with a detail your guests would recognise even if you took your names off the cover. Here are five ways to turn that detail into a working invitation.
+
+# A railway ticket for two cities
+If your families live at opposite ends of a train line, draw the route between them. Put your first meeting at the first stop and the wedding at the last. Borrow the ticket layout for the schedule, with a large date and a clearly labelled venue. Keep fictional train times off the ticket. A cousin looking for the pickup time might take them literally.
+
+# A flower that marks each day
+Give the Friday mehendi a marigold and Saturday’s ceremony a jasmine strand. Repeat the flowers on welcome signs so guests recognise their day at a glance. Pair each with a written day and event name so the distinction survives a black-and-white printout.
+
+# A voice note from home
+Ask a grandparent to record a single welcome in the language they speak at home. Let guests press play, and print the greeting with a translation beneath it. Ask permission before putting a family recording on a shareable link.
+
+# A sketch of the last hundred metres
+Illustrate the old banyan tree, the courtyard arch and the entrance to the hall. Keep a real map pin alongside the drawing. Ask someone who has never visited to follow the sketch from the drop-off point.
+
+# A postcard in two halves
+Use a coastal landscape on the front and a two-line handwritten memory on the reverse. Leave the venue and reply button outside the flip interaction. Try a still screenshot first. If it works as a save-the-date, the animation can be a pleasant surprise.
+
+make-a-wedding-website|Planning|How to create a wedding invitation website
+Build the first version in a phone note. If a guest can plan the day from that note, you have a useful brief for a designer or a website builder.
+
+# Separate confirmed details from decisions
+Make three columns on paper for the detail, its source and the person who can approve a change. Put the venue booking beside the hall name and the ceremony organiser beside the start time. A tentative room allocation belongs on this sheet, away from the public page.
+
+# Build a short path through the page
+Lead with the couple, full date and city. Give each event its own block. Follow with travel, a reply method and a contact for questions. Here is a compact block you can adapt.
+> Saturday, 20 February 2027 · Jaipur — Welcome tea at 3 pm. Please be seated by 3:45 pm for the 4 pm ceremony. Garden Court, east entrance. Show the driver the east gate pin below.
+Place the directions link immediately under that block. Guests should never have to guess which function a map belongs to.
+
+# Agree on the handover
+For a custom site, confirm who controls the address, how long it stays online and how to request a same-day correction. For a self-built site, give one trusted person edit access and practise publishing a small change together.
+
+# Run a rehearsal
+Send the link to one traveller and one local guest. Ask the traveller when to book a return train and the local guest where to park. Add whatever they needed to ask you. Save a plain text version with the final date and pin for anyone who cannot open the site.
+
+indian-wedding-wording|Wording|Indian wedding invitation wording for different hosts
+The order of names can carry as much meaning as the greeting. Choose who is speaking first, then read the invitation aloud in that person’s voice.
+
+# When both families host
+> With the blessings of their elders, the Rao and Mehta families warmly invite you to the wedding of Kavya and Arjun on Saturday, 20 February 2027 at Garden Court, Jaipur. Please join us for the ceremony at 4 pm and dinner from 7 pm.
+If you want to list parents, replace the family names with two lines of equal size. Ask each family how they spell names and which honorifics they use. Try the longest line on the smallest screen before deciding on the type size.
+
+# When one household sends the card
+> Meena and Ravi invite you to bless their daughter Anika as she marries Dev, son of Leela and Hari. We look forward to welcoming you for lunch after the ceremony.
+A family sending its own version may prefer to introduce its child first. Keep one shared schedule underneath both versions so a change of voice never changes the arrival time.
+
+# When the couple writes
+> We grew up celebrating with you. Now we would love to have you beside us as we marry. With love, Noor and Aman.
+Add the ceremony name your family uses, followed by a short explanation for guests unfamiliar with it. Confirm any religious invocation with the people leading the ceremony. For a remembrance line, agree on the exact wording privately before circulating a proof. Give that line its own space so readers can distinguish the tribute from the list of hosts.
+
+digital-or-print|Planning|Digital or printed invitations? Count households first
+A family of five might need one envelope, three separate travel updates and five dinner seats. Each number matters for a different part of your budget.
+
+# Price the same guest list twice
+Imagine 80 households. At an illustrative ₹90 per card and ₹40 for delivery, sending one to every household costs ₹10,400 before design fees. A hypothetical ₹4,000 website plus 20 posted cards at the same unit cost comes to ₹6,600. These are practice figures, not studio quotes. A short print run may have a higher unit price.
+Ask the printer for the total at both quantities, including proofs, envelopes and tax. Ask the website designer about hosting duration, revisions and extra languages. Compare the totals with those items included.
+
+# Decide what belongs on paper
+For households that treasure a keepsake, print the couple’s names, confirmed date, city and a contact number. If the shuttle timetable is still moving, keep it online. For guests who rely entirely on paper, include a separate final schedule and arrange a phone call if it changes.
+
+# Track delivery separately from attendance
+Give each household a row with columns for paper delivered, link sent, reply received and confirmed seats. A relative who hand-delivers cards can update the first column without accidentally confirming every guest. Before posting, open the site from a printed proof and read the short address aloud to someone typing it into a phone.
+
+rsvp-etiquette|Wording|How to ask for an RSVP and get a usable count
+“We’re coming!” is a lovely reply until you have to tell the caterer whether it means two people or six. Start with a question that makes the answer easy.
+
+# Work backwards from the first deadline
+Suppose the hotel needs names on 10 February and the kitchen needs numbers on 14 February. Choose a reply date before the 10th, allowing time to call anyone you missed. Explain the earlier deadline so the request makes sense.
+> Priya and Sam, we’ve saved two places for you. Could you reply by 5 February with the names joining us for Friday dinner and Saturday lunch? We’re finalising rooms that week.
+
+# Allow different answers for each event
+A single yes box hides late arrivals. Offer a simple reply format that a guest can return in a message.
+> Friday dinner — Priya only. Saturday lunch — Priya and Sam. No room needed. We’ll arrange our own transport.
+Ask about dietary or access needs privately. Share the relevant detail only with the person arranging it.
+
+# Follow up without pressure
+> Hi Sam, we’re sending the room list tomorrow. Would you like us to include you? It’s fine if you can only make lunch.
+If an extra guest is mentioned, check capacity before making a promise. Reply with the names and events you have recorded. Keep unanswered invitations in a separate column from declines until the host has made a decision about spare seats.
+
+whatsapp-invitations|Sharing|How to send a wedding invitation on WhatsApp
+Write a message that still makes sense when the link preview is missing. Put the personal invitation first and give the reader one clear way to reply.
+
+# Start with a private test
+Send the finished link to yourself. Open it from inside the chat and check the preview names, date and cover image. Forward that test to a trusted family member on another phone. Ask them to open the map and tell you where it lands.
+
+# Match the message to the guest
+For relatives who expect a personal call, ring first and follow up with the details they can save.
+> Aunty, it was lovely speaking with you. Please join us for our wedding on 20 February in Jaipur. Here’s the schedule and map — [link]. Could you let me know by 5 February if you’ll need a room?
+For friends travelling together, spell out which arrangements are shared.
+> We’d love to see you in Jaipur on 20 February! The coach leaves Central Hotel at 2 pm. Details — [link]. Please message me privately with your name if you’d like a seat.
+
+# Plan for forwards
+Use individual chats when the guest lists differ. A private message can still be forwarded, so leave room numbers and personal documents out of the invitation. If the greeting or preview is stale after a change, write the correction in the message itself. Send it to the same households and ask anyone who helped distribute the original to pass it along.
