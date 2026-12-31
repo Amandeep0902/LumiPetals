@@ -89,12 +89,20 @@
   }
   if(!poll)try{saved=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
   const choices={group:new Set(),palette:new Set(),format:new Set()};
+  // Older shared links may contain several collections. Keep the first valid one.
+  const initialGroup=params.getAll('group').find(key=>Object.hasOwn(groups,key));
+  if(initialGroup)choices.group.add(initialGroup);
   const controls=[];
   function addChoice(parent,field,key,label){
     const set=choices[field];
-    if(key&&params.getAll(field).includes(key))set.add(key);
+    if(field!=='group'&&params.getAll(field).includes(key))set.add(key);
     const b=button(label,()=>{
-      if(!key)set.clear();else if(set.has(key))set.delete(key);else set.add(key);
+      if(field==='group'){
+        const selected=set.has(key);
+        set.clear();
+        if(key&&!selected)set.add(key);
+      }else if(set.has(key))set.delete(key);
+      else set.add(key);
       refresh();
     });
     if(field==='palette')b.style.setProperty('--swatch',palettes[key][0]);
