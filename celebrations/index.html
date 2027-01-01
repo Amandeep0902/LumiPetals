@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Birthday &amp; Baby Shower Invitations | LumiPetals Studio</title>
+  <meta name="description" content="Personalise an interactive 3D birthday or baby shower card. Open a sample invitation, make a wish, share a preview and order on WhatsApp.">
+  <link rel="canonical" href="https://www.lumipetals.com/celebrations/">
+  <link rel="icon" href="/lp.svg">
+  <link rel="stylesheet" href="/celebrations/occasions.css">
+  <link rel="stylesheet" href="/celebrations/studio.css">
+  <script defer src="/celebrations/studio.js"></script>
+  <script defer src="/studio-contact.js"></script>
+</head>
+<body data-design="carousel">
+<header>
+  <a class="brand" href="/"><img src="/lp-petals.png" alt=""><img src="/lumipetals.svg" alt="LumiPetals Studio"></a>
+  <nav class="occasions" aria-label="Invitation occasion">
+    <a href="/#collection"><svg aria-hidden="true"><use href="/celebrations/icons.svg#rings"/></svg>Weddings</a>
+    <a id="birthdays" href="/celebrations/" aria-current="page"><svg aria-hidden="true"><use href="/celebrations/icons.svg#cake"/></svg>Birthdays</a>
+    <a id="showers" href="/celebrations/?design=moon"><svg aria-hidden="true"><use href="/celebrations/icons.svg#moon"/></svg>Baby showers</a>
+  </nav>
+  <a class="back" href="/">← &nbsp; Studio home</a>
+</header>
+<noscript>Please enable JavaScript to open and personalise your invitation.</noscript>
+<main>
+  <div class="intro">
+    <h1><span id="occasion">Birthday</span> <i>invitations</i></h1>
+    <p>Choose a design and try it with your own details.</p>
+    <div id="designs" role="group" aria-label="Choose a design"></div>
+  </div>
+  <section id="stage" aria-label="Interactive 3D invitation">
+    <div class="decor" aria-hidden="true"></div>
+    <span class="edition">✦ &nbsp; 3D preview</span>
+    <button id="expand" aria-label="View as guest" title="View as guest"><svg aria-hidden="true"><use href="/celebrations/icons.svg#expand"/></svg></button>
+    <div class="space">
+      <div class="book">
+        <div class="inside">
+          <img class="portrait" alt="">
+          <div class="small salutation"></div>
+          <strong class="name"></strong>
+          <i class="subtitle"></i>
+          <div class="rule">✦</div>
+          <time></time>
+          <span class="venue"></span>
+          <button id="wish"></button>
+          <button id="calendar">+ Add to calendar</button>
+        </div>
+        <div class="door left" aria-hidden="true"><div class="outside">
+          <div class="print">
+            <img alt="" class="art">
+            <div class="title">
+              <div class="small salutation"></div>
+              <strong class="name"></strong>
+              <i class="subtitle"></i>
+            </div>
+          </div>
+        </div><div class="lining"></div></div>
+      </div>
+      <button id="cover" aria-label="Open invitation"></button>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <button id="toggle" aria-expanded="false">Open invitation</button>
+    <span class="sr" role="status" id="announcement"></span>
+  </section>
+  <form id="editor" autocomplete="off">
+    <h2>Personalise your card</h2>
+    <div class="who">
+      <label><span id="label">Birthday name</span><input name="person" maxlength="36" required dir="auto"></label>
+      <label id="age">Turning<input name="years" type="number" min="1" max="125" required></label>
+    </div>
+    <div class="when">
+      <label>Event date<input name="day" type="date" required min="1900-01-01" max="9999-12-31"></label>
+      <label>Time (IST)<input name="hour" type="time" required></label>
+    </div>
+    <label>Venue<input name="venue" required maxlength="85" dir="auto"></label>
+    <div class="actions">
+      <a id="order" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="/celebrations/icons.svg#whatsapp"/></svg>Order on WhatsApp</a>
+      <button type="submit"><svg aria-hidden="true"><use href="/celebrations/icons.svg#share"/></svg>Share preview</button>
+    </div>
+    <p class="info">Ask the studio for pricing and availability on WhatsApp.</p>
+  </form>
+</main>
+<dialog aria-labelledby="share-heading">
+  <button id="close" aria-label="Close">×</button>
+  <h2 id="share-heading">Share a guest preview</h2>
+  <p>Anyone with this link can see the name, date, time and venue on the card. Share it privately.</p>
+  <input id="url" readonly aria-label="Guest link">
+  <button id="copy">Copy link</button>
+  <a id="visit" target="_blank" rel="noopener noreferrer">View as guest ↗</a>
+  <p role="status" id="status"></p>
+</dialog>
+</body>
+</html>

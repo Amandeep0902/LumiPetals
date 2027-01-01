@@ -42,7 +42,7 @@ const guides = ['guides','details','guests'].flatMap(file =>
     }).join('\n')
     return {path:'/blog/'+slug+'/',category,title:escape(title),intro:escape(intro),body}
   }))
-const paths = ['/','/terms.html','/privacy.html']
+const paths = ['/','/terms.html','/privacy.html','/celebrations/']
 function publish(path,title,description,content) {
   paths.push(path)
   save(path.slice(1)+'index.html', `<!doctype html>

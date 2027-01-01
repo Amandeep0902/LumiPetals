@@ -19,16 +19,23 @@ for (const path of pages) {
   for(const [,link] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     if (link.startsWith('https://')) continue
     const [target,fragment] = link.split('#')
-    const name = file(target || path)
+    const name = file(target.split('?')[0] || path)
     assert(existsSync(name),link)
     if (fragment) assert(read(name).includes('id="'+fragment+'"'),link)
   }
 }
 const designs = readdirSync('.').filter(x=>/^lp-\d+$/.test(x))
 for (const d of designs) assert(!read(d+'/index.html').includes('adsbygoogle'))
+assert(pages.includes('/celebrations/'))
+const studio = read('celebrations/studio.js')
+for (const design of ['carousel','disco','moon','garden']) {
+  assert(studio.includes(design+': {code:'),design)
+  assert(existsSync('celebrations/'+design+'.webp'),design)
+}
+assert(!studio.includes('adsbygoogle'))
 const dir = mkdtempSync(join(tmpdir(),'lumi-check-'))
 try {
-  for (const name of ['tools','index.html']) cpSync(name,join(dir,name),{recursive:true})
+  for (const name of ['tools','index.html','celebrations']) cpSync(name,join(dir,name),{recursive:true})
   const build = (publisher='',slot='',enabled)=>execFileSync(process.execPath,['--preserve-symlinks-main','tools/build.mjs'],{
     cwd:dir,env:{...process.env,ADSENSE_PUBLISHER:publisher,ADSENSE_SLOT:slot,ADSENSE_ENABLED:enabled===undefined ? undefined : String(enabled)},stdio:'pipe'
   })

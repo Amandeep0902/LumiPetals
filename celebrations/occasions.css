@@ -1,0 +1,41 @@
+.family-view .occasions {display:none}
+.occasions {
+  display:flex;
+  justify-content:center;
+  align-items:stretch;
+  gap:clamp(14px,4vw,54px);
+  font:500 clamp(12px,1.18vw,15px)/1.3 system-ui,sans-serif;
+  color:#78545b;
+}
+.occasions a {
+  display:flex;
+  align-items:center;
+  gap:.55em;
+  padding:15px 0;
+  text-decoration:none;
+  color:inherit;
+  position:relative;
+  white-space:nowrap;
+}
+.occasions a:hover,.occasions [aria-current] {color:#761936;text-decoration:none}
+.occasions [aria-current]::after,.occasions a:hover::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:2px;
+  background:currentColor;
+}
+.occasions svg {
+  width:1.35em;
+  height:1.35em;
+  stroke:currentColor;
+  stroke-width:1.55;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+@media(max-width:380px){
+  .occasions {gap:12px}
+  .occasions a {gap:4px}
+  .occasions svg {width:14px}
+}

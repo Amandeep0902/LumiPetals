@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<defs>
+  <linearGradient id="foil" x1="0" y1="0" x2=".7" y2=".7">
+    <stop stop-color="#954822"/><stop offset=".3" stop-color="#f9c579"/><stop offset=".49" stop-color="#fff8dd"/>
+    <stop offset=".55" stop-color="#ffda9b"/><stop offset=".75" stop-color="#aa561b"/><stop offset="1" stop-color="#ffe29d"/>
+  </linearGradient>
+  <path id="spark" d="M0-14Q1 0 11 0Q1 0 0 14Q-1 0-11 0Q-1 0 0-14"/>
+</defs>
+<g fill="url(#foil)">
+  <path d="M87-5Q260 20 128 86C44 128 68 214 114 198S84 137 36 202Q20 224-2 253v-24Q59 147 103 163Q146 179 119 202C61 247 28 123 115 78Q255 18 87-5"/>
+  <path d="M217 18q-11 10-14 21l9 5 12-18zM134 208l10 5-7 17-9-6zM85 260l-15-13 6-5 12 13z"/>
+  <use href="#spark" x="154" y="120"/><use href="#spark" transform="translate(103 145) scale(.6)"/>
+  <use href="#spark" x="232" y="68"/><use href="#spark" x="105" y="230"/>
+</g></svg>
