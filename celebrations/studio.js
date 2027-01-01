@@ -1,6 +1,6 @@
-import {drawAccent} from './accents.js';
-import {languages} from './languages.js';
-import {designs, collection} from './catalog.js';
+import {drawAccent} from './accents.js?v=2';
+import {languages} from './languages.js?v=2';
+import {designs, collection} from './catalog.js?v=2';
 
 (() => {
   'use strict';
