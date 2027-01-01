@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Order a wedding website | LumiPetals</title>
+  <script>
+    const code = new URLSearchParams(location.search).get('template')?.toUpperCase();
+    location.replace(/^LP-(0[1-9]|[12][0-9]|3[01])$/.test(code) ? '/?q='+code+'#library' : '/#collection');
+  </script>
+</head>
+<body><p><a href="/#collection">Browse and order a LumiPetals wedding website</a></p></body>
+</html>
