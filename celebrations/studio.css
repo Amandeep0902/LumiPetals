@@ -117,7 +117,8 @@ dialog::backdrop{background:#30141ac2}
   inset:2% 1% 0;background:var(--shade);filter:blur(23px);opacity:.43;transform:translate(3%,5%) rotate(-3deg);border-radius:6%;
 }
 .book,.door,.outside,.lining,.inside,#cover{position:absolute;inset:0}
-.book,.door{transform-style:preserve-3d}
+.book,.door{transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.inside{transform:translateZ(0);-webkit-transform:translateZ(0)}
 .book{
   transform:rotateX(var(--rx,5deg)) rotateY(var(--ry,-9deg)) rotateZ(-4deg);
   transition:transform 1s cubic-bezier(.25,.8,.22,1);
@@ -131,11 +132,11 @@ dialog::backdrop{background:#30141ac2}
   outline:1px solid #fff4d688;outline-offset:3px;
 }
 .door{
-  width:50%;transform-origin:left;transform:translateZ(2px);pointer-events:none;
+  width:50%;transform-origin:left;transform:translateZ(4px);pointer-events:none;
   transition:transform 1.2s cubic-bezier(.55,.04,.19,1);
 }
 .right{left:50%;transform-origin:right}
-.outside,.lining{backface-visibility:hidden;overflow:hidden}
+.outside,.lining{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .print{position:absolute;inset:0 auto 0 0;width:200%;text-align:center}
 .right .print{left:-100%}
 .left .outside:after,.right .outside:after{
@@ -154,8 +155,8 @@ dialog::backdrop{background:#30141ac2}
 }
 .tracking .book{transition-duration:.32s}
 .opened .book{transform:rotateX(0) scale3d(.95,.95,.95)}
-.opened .left{transform:translateZ(2px) rotateY(-112deg)}
-.opened .right{transform:translateZ(2px) rotateY(112deg)}
+.opened .left{transform:translateZ(4px) rotateY(-112deg)}
+.opened .right{transform:translateZ(4px) rotateY(112deg)}
 #cover{border-radius:4cqw;transform:rotate(-4deg)}
 .art{
   width:100%;height:auto;display:block;
