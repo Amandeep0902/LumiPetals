@@ -102,7 +102,7 @@ dialog::backdrop{background:#30141ac2}
 .language,#expand{position:absolute;top:18px;z-index:2}
 .language{left:16px;display:flex;align-items:center;background:var(--card);border-radius:30px}
 .language svg{width:17px;position:absolute;left:13px;pointer-events:none}
-.language select{appearance:none;cursor:pointer;font:500 14px/1.4 LumiHindi,LumiKannada,system-ui;background:transparent;color:inherit;border:0;padding:0 27px 0 37px;border-radius:30px;height:40px}
+.language select{-webkit-appearance:none;appearance:none;cursor:pointer;font:500 14px/1.4 LumiHindi,LumiKannada,system-ui;background:transparent;color:inherit;border:0;padding:0 28px 0 37px;border-radius:30px;height:40px}
 .language option{color:#421d2a;background:white}
 .language:after{content:'';position:absolute;right:14px;width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;pointer-events:none;margin-top:-4px}
 #expand{
@@ -289,7 +289,7 @@ canvas{width:100%;height:100%}
 .edit-tools button{border:1px solid var(--border);border-radius:50%;width:34px;height:34px;font-size:20px}
 .edit-tools button:disabled{opacity:.35;cursor:default}
 .edit-tools #restore{border:0;font-size:13px;width:44px}
-.styling select{display:block;width:100%;background:#fffdfa;color:#482532;border:1px solid #decec2;height:45px;border-radius:10px;font:16px system-ui;padding:0 10px}
+.styling select{display:block;width:100%;-webkit-appearance:none;appearance:none;background:#fffdfa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c1b36' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;color:#482532;border:1px solid #decec2;height:45px;border-radius:10px;font:15px system-ui;padding:0 32px 0 12px;white-space:nowrap}
 #preview-edits{border-radius:23px;border:1px solid #ddbdae;padding:11px 16px;font-size:14px;font-weight:600;color:var(--wine);background:#fff5ed}
 #preview-edits:hover{background:#f8e7dc}
 .line{overflow-wrap:anywhere}
