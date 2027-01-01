@@ -22,9 +22,9 @@
       <button type="button" aria-label="Close">×</button>
       <h2 id="wa-title">WhatsApp the studio</h2>
       <label>Your message<textarea rows="5" maxlength="2400"></textarea></label>
-      <p>To contact both numbers, send in the first chat, then return here and open the second. Edit your details above to use the same message in both.</p>
-      <a target="_blank" rel="noopener noreferrer"><strong>+91 87228 90691</strong><span>Open chat 1 ↗</span></a>
-      <a target="_blank" rel="noopener noreferrer"><strong>+91 99720 51911</strong><span>Open chat 2 ↗</span></a>
+      <p>Fill in any details you know, then open WhatsApp and tap Send. Use the backup number if you have trouble reaching the studio.</p>
+      <a target="_blank" rel="noopener noreferrer"><strong>Open WhatsApp ↗</strong><span>+91 87228 90691</span></a>
+      <a target="_blank" rel="noopener noreferrer"><strong>Backup number ↗</strong><span>+91 99720 51911</span></a>
       <p role="status"></p>
     </dialog>`;
   document.body.append(host);
@@ -39,17 +39,21 @@
     root.querySelector('[role=status]').textContent='';
   };
   text.oninput=sync;
-  links.forEach((a,i)=>a.onclick=()=>{
-    root.querySelector('[role=status]').textContent='Opening chat '+(i+1)+'. Tap Send in WhatsApp to deliver your message.';
+  links.forEach(a=>a.onclick=()=>{
+    root.querySelector('[role=status]').textContent='Tap Send in WhatsApp to deliver your message.';
   });
   modal.onclose=()=>{text.value='';sync()};
   document.addEventListener('click',e=>{
     const a=e.target.closest?.('a[href^="https://wa.me/918722890691"]');
-    if(!a||a.closest("footer")||e.defaultPrevented||typeof modal.showModal!=='function')return;
+    if(!a||a.closest("footer")||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||typeof modal.showModal!=='function')return;
     const url=new URL(a.href);
     if(url.pathname!=='/'+contacts[0])return;
     e.preventDefault();
-    text.value=url.searchParams.get('text')||'Hi LumiPetals! I’d like to ask about your wedding invitations.';
+    const draft=url.searchParams.get('text');
+    const order=draft?.match(/\bto order (?:design )?(LP-\d{2})/i);
+    text.value=order
+      ? `Hi LumiPetals! I’d like a quote for design ${order[1].toUpperCase()}.\n\nWedding date:\nInvitation needed by:\nPreferred language:\n\nCould you share the price, what’s included and the delivery time?`
+      : draft||'Hi LumiPetals! I’d like to ask about your wedding invitations.';
     sync();modal.showModal();
   });
 })();

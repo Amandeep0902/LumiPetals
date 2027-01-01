@@ -27,12 +27,23 @@ for (const path of pages) {
 const designs = readdirSync('.').filter(x=>/^lp-\d+$/.test(x))
 for (const d of designs) assert(!read(d+'/index.html').includes('adsbygoogle'))
 assert(pages.includes('/celebrations/'))
-const studio = read('celebrations/studio.js')
-for (const design of ['carousel','disco','moon','garden']) {
-  assert(studio.includes(design+': {code:'),design)
-  assert(existsSync('celebrations/'+design+'.webp'),design)
+const {collection,designs:catalog} = await import('../celebrations/catalog.js')
+const {languages} = await import('../celebrations/languages.js')
+for (const prefix of ['BD','BS']) assert.equal(collection(prefix).length,20)
+assert.equal(new Set(Object.values(catalog).map(item=>item.code)).size,40)
+for (const file of ['redesign.js','index.html','payment-return.js','studio.html']) {
+  assert(!/studio-editor|lp-edit-link|studio_code|lp-studio-unlocked/.test(read(file)), file)
 }
-assert(!studio.includes('adsbygoogle'))
+assert(read('studio.html').includes('location.replace'))
+for (const design of Object.keys(catalog)) {
+  assert(existsSync('celebrations/'+design+'.webp'),design)
+  for(const id of ['en','hi','kn','englikannada','hinglish']){
+    const lang=languages[id]
+    assert(lang[design][0] && lang[design][1] && lang.age(5).length && lang.baby,design+' '+id)
+  }
+}
+for(const path of ['studio.js','gif.js','vendor/gifenc.esm.js','catalog.js','languages.js'])
+  assert(!read('celebrations/'+path).includes('adsbygoogle'))
 const dir = mkdtempSync(join(tmpdir(),'lumi-check-'))
 try {
   for (const name of ['tools','index.html','celebrations']) cpSync(name,join(dir,name),{recursive:true})

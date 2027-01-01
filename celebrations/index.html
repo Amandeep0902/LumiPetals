@@ -9,7 +9,7 @@
   <link rel="icon" href="/lp.svg">
   <link rel="stylesheet" href="/celebrations/occasions.css">
   <link rel="stylesheet" href="/celebrations/studio.css">
-  <script defer src="/celebrations/studio.js"></script>
+  <script type="module" src="/celebrations/studio.js"></script>
   <script defer src="/studio-contact.js"></script>
 </head>
 <body data-design="carousel">
@@ -26,12 +26,27 @@
 <main>
   <div class="intro">
     <h1><span id="occasion">Birthday</span> <i>invitations</i></h1>
-    <p>Choose a design and try it with your own details.</p>
+    <p>Pick a design, then share a GIF or an interactive invitation.</p>
+    <div class="design-nav">
+      <select id="design-picker" aria-label="Jump to design"></select>
+      <span id="position" aria-live="polite"></span>
+      <button type="button" id="previous-design" aria-label="Previous design">←</button>
+      <button type="button" id="next-design" aria-label="Next design">→</button>
+    </div>
     <div id="designs" role="group" aria-label="Choose a design"></div>
   </div>
   <section id="stage" aria-label="Interactive 3D invitation">
     <div class="decor" aria-hidden="true"></div>
-    <span class="edition">✦ &nbsp; 3D preview</span>
+    <label class="language">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+      <select id="language" aria-label="Invitation language">
+        <option value="en">English</option>
+        <option value="hi" lang="hi">हिन्दी · Hindi</option>
+        <option value="kn" lang="kn">ಕನ್ನಡ · Kannada</option>
+        <option value="englikannada">EngliKannada</option>
+        <option value="hinglish">Hinglish</option>
+      </select>
+    </label>
     <button id="expand" aria-label="View as guest" title="View as guest"><svg aria-hidden="true"><use href="/celebrations/icons.svg#expand"/></svg></button>
     <div class="space">
       <div class="book">
@@ -40,6 +55,7 @@
           <div class="small salutation"></div>
           <strong class="name"></strong>
           <i class="subtitle"></i>
+          <span class="line"></span>
           <div class="rule">✦</div>
           <time></time>
           <span class="venue"></span>
@@ -64,7 +80,14 @@
     <span class="sr" role="status" id="announcement"></span>
   </section>
   <form id="editor" autocomplete="off">
-    <h2>Personalise your card</h2>
+    <div class="edit-heading">
+      <h2>Make it yours</h2>
+      <div class="edit-tools">
+        <button type="button" id="undo" aria-label="Undo" title="Undo" disabled>↶</button>
+        <button type="button" id="redo" aria-label="Redo" title="Redo" disabled>↷</button>
+        <button type="button" id="restore">Reset</button>
+      </div>
+    </div>
     <div class="who">
       <label><span id="label">Birthday name</span><input name="person" maxlength="36" required dir="auto"></label>
       <label id="age">Turning<input name="years" type="number" min="1" max="125" required></label>
@@ -74,20 +97,42 @@
       <label>Time (IST)<input name="hour" type="time" required></label>
     </div>
     <label>Venue<input name="venue" required maxlength="85" dir="auto"></label>
+    <label>Your message<input name="message" dir="auto" maxlength="65" placeholder="Add your own line or keep the design’s message"></label>
+    <div class="styling">
+      <label>Colour palette
+        <select name="palette">
+          <option value="original">Original</option>
+          <option value="champagne">Champagne</option>
+          <option value="rose">Rose velvet</option>
+          <option value="emerald">Emerald</option>
+          <option value="night">Midnight</option>
+        </select>
+      </label>
+      <label>Lettering
+        <select name="lettering">
+          <option value="classic">Classic</option>
+          <option value="romantic">Romantic</option>
+          <option value="modern">Modern</option>
+        </select>
+      </label>
+    </div>
+    <button type="button" id="preview-edits">Preview my card ↗</button>
     <div class="actions">
       <a id="order" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="/celebrations/icons.svg#whatsapp"/></svg>Order on WhatsApp</a>
-      <button type="submit"><svg aria-hidden="true"><use href="/celebrations/icons.svg#share"/></svg>Share preview</button>
+      <button type="submit"><svg aria-hidden="true"><use href="/celebrations/icons.svg#share"/></svg>Share link</button>
+      <button type="button" id="gif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>GIF</button>
     </div>
-    <p class="info">Ask the studio for pricing and availability on WhatsApp.</p>
+    <p class="info" id="export-status" role="status">Download an animated GIF or copy a link to the 3D card.</p>
   </form>
 </main>
 <dialog aria-labelledby="share-heading">
   <button id="close" aria-label="Close">×</button>
-  <h2 id="share-heading">Share a guest preview</h2>
+  <h2 id="share-heading">Share your invitation</h2>
   <p>Anyone with this link can see the name, date, time and venue on the card. Share it privately.</p>
   <input id="url" readonly aria-label="Guest link">
   <button id="copy">Copy link</button>
   <a id="visit" target="_blank" rel="noopener noreferrer">View as guest ↗</a>
+  <a id="send-link" target="_blank" rel="noopener noreferrer">Share link on WhatsApp ↗</a>
   <p role="status" id="status"></p>
 </dialog>
 </body>

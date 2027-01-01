@@ -6,324 +6,629 @@
 <meta name="google-adsense-account" content="ca-pub-5685700209673337">
 <!-- AdSense verification -->
 <title>3D Wedding, Birthday &amp; Baby Shower Invitations | LumiPetals Studio</title>
-<meta name="description" content="Explore interactive wedding invitations, 3D birthday cards and baby shower invitations. Personalise a design and order on WhatsApp.">
+<meta name="description" content="Order a custom wedding website on WhatsApp or make your own 3D birthday and baby shower invitations with shareable links and animated GIFs.">
 <meta property="og:image" content="https://www.lumipetals.com/lp-30/couple.webp">
 <link rel="icon" href="lp.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="monogram.css">
 <link rel="stylesheet" href="studio-lp.css">
 <link rel="stylesheet" href="/keepsakes/gallery.css">
 <script src="/keepsakes/designs.js" defer></script>
 <script src="/keepsakes/polls.js" defer></script>
-<script src="/keepsakes/gallery.js?v=7" defer></script>
+<script src="/keepsakes/gallery.js?v=8" defer></script>
 <link rel="stylesheet" href="/love-notes.css?v=2">
 <link rel="stylesheet" href="/reviews.css?v=2">
 <script defer src="/reviews.js"></script>
 <link rel="stylesheet" href="/portfolio.css?v=6">
 <link rel="stylesheet" href="/celebrations/occasions.css">
+<link rel="stylesheet" href="/redesign.css?v=7">
+<link rel="stylesheet" href="/storefront.css">
+<script type="module" src="/redesign.js?v=6"></script>
 <script src="/studio-contact.js" defer></script>
 </head><body>
-<header><a href="#" class="brand"><span class="signature" aria-hidden="true"><img src="lp-petals.png" width="384" height="256" alt=""><svg viewBox="0 0 384 256"><defs><linearGradient id="petal-gold" x2="100%" y2="20%"><stop offset="0" stop-color="#b26b19" style="--tone:#b26b19"/><stop offset="0.25" stop-color="#ffe097" style="--tone:#ffe097"/><stop offset="0.5" stop-color="#ce8628" style="--tone:#ce8628"/><stop offset="0.75" stop-color="#fff2b7" style="--tone:#fff2b7"/><stop offset="1" stop-color="#ae6012" style="--tone:#ae6012"/></linearGradient></defs><path class="middle" d="M284 80C282 66 269 64 285 40C285 54 299 55 284 80Z"/><path class="west" d="M284 80C269 75 263 80 255 57C264 65 275 55 284 80Z"/><path class="east" d="M284 80C294 57 301 67 314 60C305 78 300 74 284 80Z"/></svg></span><img src="lumipetals.svg" alt="Lumipetals Studio" width="464" height="114"></a>
-<nav id="site-nav"><a href="#collection">Collection</a><a href="#process">How it works</a><a href="#love-notes">Love notes</a><a href="/blog/">Blog</a></nav>
-<a class="contact" href="https://www.instagram.com/lumipetals.studio/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-<button id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h18M1 10h18M1 15h18"/></svg></button>
+
+<!-- Sticky Header -->
+<header class="lp-header">
+  <a href="#" class="brand" aria-label="LumiPetals Studio home">
+    <span class="signature" aria-hidden="true"><img src="lp-petals.png" width="384" height="256" alt=""><svg viewBox="0 0 384 256"><defs><linearGradient id="petal-gold" x2="100%" y2="20%"><stop offset="0" stop-color="#b26b19" style="--tone:#b26b19"/><stop offset="0.25" stop-color="#ffe097" style="--tone:#ffe097"/><stop offset="0.5" stop-color="#ce8628" style="--tone:#ce8628"/><stop offset="0.75" stop-color="#fff2b7" style="--tone:#fff2b7"/><stop offset="1" stop-color="#ae6012" style="--tone:#ae6012"/></linearGradient></defs><path class="middle" d="M284 80C282 66 269 64 285 40C285 54 299 55 284 80Z"/><path class="west" d="M284 80C269 75 263 80 255 57C264 65 275 55 284 80Z"/><path class="east" d="M284 80C294 57 301 67 314 60C305 78 300 74 284 80Z"/></svg></span>
+    <img src="lumipetals.svg" alt="Lumipetals Studio" width="464" height="114">
+  </a>
+
+  <nav id="site-nav" aria-label="Primary navigation">
+    <a href="#" class="is-active">Home</a>
+    <div class="lp-nav-drop">
+      <a href="#library" data-lp-filter="All">Weddings <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <div class="lp-drop-menu">
+        <a href="#library" data-lp-filter="All">All Wedding Designs <span>→</span></a>
+        <a href="#library" data-lp-filter="Original">3D Originals <span>→</span></a>
+        <a href="#library" data-lp-filter="Regional">Regional Traditions <span>→</span></a>
+        <a href="#library" data-lp-filter="Faith">Faith &amp; Interfaith <span>→</span></a>
+        <a href="#library" data-lp-filter="Home">Family &amp; Civil <span>→</span></a>
+      </div>
+    </div>
+    <a href="/?occasion=BD#collection" data-browse="BD">Birthdays</a>
+    <a href="/?occasion=BS#collection" data-browse="BS">Baby Showers</a>
+    <a href="#process">How It Works</a>
+    <a href="#love-notes">Reviews</a>
+    <a href="/blog/">Blog</a>
+  </nav>
+
+  <div class="lp-header-actions">
+    <button type="button" class="lp-icon-btn" id="lp-search-open" aria-label="Search invitations">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
+    <button type="button" class="lp-icon-btn" id="lp-saved-jump" aria-label="View saved invitations">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.2-9A5.5 5.5 0 0 1 12 6.6 5.5 5.5 0 0 1 21.2 12C19 16.5 12 21 12 21z"/></svg>
+      <span class="lp-saved-dot" id="lp-saved-dot" hidden>0</span>
+    </button>
+    <a class="contact" href="https://wa.me/918722890691?text=Hi%20LumiPetals%21%20I%27d%20like%20to%20order%20an%20interactive%20invitation." target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
+    <button id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg></button>
+  </div>
 </header>
-<script>
-(()=>{
- if(location.hash || !matchMedia('(prefers-reduced-motion:no-preference)').matches)return
- const target=document.querySelector('header .signature')
- const mark=target.cloneNode(true)
- mark.querySelector('img').src='lp-entrance.jpg';mark.querySelector('linearGradient').id='intro-gold'
- mark.querySelectorAll('stop').forEach((stop,i)=>stop.style.setProperty('--i',i))
- const intro=document.createElement('button')
- intro.id='lp-intro'
- intro.className='show'
- intro.setAttribute('aria-label','Lumipetals Studio — Skip intro')
- intro.innerHTML='<small>Skip intro</small>'
- const flight=document.createElement('span')
- flight.className='lp-flight'
- flight.append(mark)
- const title=document.createElement('span')
- title.className='lp-title'
- title.setAttribute('aria-hidden','true')
- let index=0
- for(const char of 'LUMIPETALS STUDIO'){
-  const letter=document.createElement('span')
-  letter.textContent=char===' '?'\u00a0':char
-  letter.style.setProperty('--order',index++)
-  title.append(letter)
- }
- intro.prepend(flight,title)
- function align(){
-  const dest=target.getBoundingClientRect()
-  flight.style.setProperty('--x',dest.left+dest.width/2-intro.clientWidth/2+'px')
-  flight.style.setProperty('--y',dest.top+dest.height/2-intro.clientHeight/2+'px')
-  flight.style.setProperty('--ratio',dest.width/flight.offsetWidth)
- }
- const observer=new ResizeObserver(align)
- function dismiss(){
-  observer.disconnect()
-  target.style.removeProperty('visibility')
-  intro.remove()
-  clearTimeout(timer)
-  document.removeEventListener('keydown',dismiss)
-  window.removeEventListener('scroll',dismiss)
- }
- const timer=setTimeout(dismiss,3900)
- intro.onclick=dismiss
- intro.onanimationend=e=>{if(e.animationName==='lp-dock')dismiss()}
- mark.querySelector('img').onerror=dismiss
- document.addEventListener('keydown',dismiss)
- window.addEventListener('scroll',dismiss,{passive:true})
- document.body.prepend(intro)
- target.style.visibility='hidden'
- observer.observe(intro)
- observer.observe(target)
- align()
-})()
-</script>
+
 <main id="portfolio">
-<nav class="occasions" aria-label="Invitation occasion">
-  <a href="#collection" aria-current="page"><svg aria-hidden="true"><use href="/celebrations/icons.svg#rings"/></svg>Weddings</a>
-  <a href="/celebrations/"><svg aria-hidden="true"><use href="/celebrations/icons.svg#cake"/></svg>Birthdays</a>
-  <a href="/celebrations/?design=moon"><svg aria-hidden="true"><use href="/celebrations/icons.svg#moon"/></svg>Baby showers</a>
-</nav>
-<div class="showcase">
-<div class="lead">
-<div class="eyebrow">LumiPetals Studio</div>
-<h1>3D Wedding<br><i>Invitations</i></h1>
-<p>Give your guests a first glimpse of the celebration. Choose an interactive design and we’ll personalise it with your story, dates and venue.</p>
-<div class="hero-links"><a href="#collection">Explore designs ↓</a><a href="https://wedding-invitation-psi-roan.vercel.app/" target="_blank" rel="noopener noreferrer">Try the live demo ↗</a></div>
-</div>
-<a class="hero-art" href="https://wedding-invitation-psi-roan.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Explore the featured LP-01 wedding book">
-<span class="halo"></span>
-<img src="lp01-book.webp" alt="" class="hero-book">
-<img src="lp01-arch.webp" alt="Aarav and Ananya’s invitation with a gold arch and floral border" class="hero-arch">
-<span class="spark" aria-hidden="true">✦</span>
-<span class="caption">LP-01 &nbsp; / &nbsp; The wedding book ↗</span>
-</a>
-</div>
-<div id="collection"></div>
-<section id="library" hidden aria-label="Wedding invitation collection">
-<div id="family-intro" hidden>
-<div class="eyebrow">LumiPetals Studio</div>
-<h2>Help choose an invitation</h2>
-<p>Open each demo and tap ♡ on your favourites. Send your picks back to the WhatsApp chat that shared this list.</p>
-<a href="/#collection">Browse the full collection ↗</a>
-</div>
-<div id="poll-panel" hidden>
-<div class="eyebrow">Family vote</div>
-<h3 id="leaders">Counting votes…</h3>
-<div class="poll-line"><span role="status" id="poll-status"></span><button id="refresh-poll">Refresh</button></div>
-<small>One vote per design per browser · Totals refresh every 20 seconds</small>
-</div>
-<div class="collection-head"><div><div class="eyebrow">The portfolio</div><h2>Invitation collection</h2></div>
-<button type="button" id="saved" aria-pressed="false">♡ Saved (0)</button></div>
-<div class="toolbar">
-<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="lookup" aria-label="Search by design, tradition, city or code" placeholder="Design, tradition, city or code"></label>
-<button id="filters" aria-controls="facets" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7h5m5 0h10M2 17h11m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Filters</button>
-<select id="sort" aria-label="Sort invitations"><option value="featured">Featured first</option><option value="new">Newest first</option><option value="name">Name A–Z</option><option value="code">Design code ↑</option></select>
-</div>
-<div id="categories" role="group" aria-label="Choose one collection"></div>
-<div id="facets" hidden></div>
-<div id="applied"></div>
-<div class="result-bar"><div id="matches" role="status"></div><button id="reset" hidden>Clear all</button>
-<a href="https://wa.me/918722890691?text=Hi%20LumiPetals%21%20I%27d%20like%20a%20custom%20five-page%20invitation%20for%20our%20wedding%20traditions.%20Could%20we%20discuss%20the%20ceremonies%20and%20a%20quote%3F" target="_blank" rel="noopener noreferrer">Request a custom design ↗</a></div>
-<div id="shortlist" hidden>
-<span role="status" id="shortlist-count"></span>
-<a id="view-poll" hidden>View votes</a>
-<a id="share-family" target="_blank" rel="noopener noreferrer">Share with family ↗</a>
-<a id="share-saved" target="_blank" rel="noopener noreferrer">Share all on WhatsApp ↗</a>
-</div>
-<div id="shelf"></div>
-<div id="empty" hidden><h3>No invitations found</h3><p>Try a different keyword or remove a filter.</p><button>Show all designs</button></div>
-<button id="more" hidden>Show more designs</button>
-</section>
-<article id="lp-31">
-<a href="/lp-31/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-31 live invitation">
-<span class="rail-cover">Mira &amp; Ishaan</span><span class="rail-card">Mira &amp; Ishaan</span>
-</a>
-<div class="info">
-<span class="code">LP-31</span>
-<h2>The Wedding Express</h2>
-<p>A vintage railway ticket to a mountain wedding among the cedars of Shimla.</p>
-<p class="feature">Tear the ticket, watch the station board flip and follow the couple’s story through a carriage window.</p>
-<strong>Message for a quote</strong>
-<div class="actions">
-<a class="demo" href="/lp-31/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
-<a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-31.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
-</div>
-<small>Orders open in WhatsApp. Include LP-31 if you message us on Instagram.</small>
-</div>
-</article>
-<article id="lp-30">
-<a href="/lp-30/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-30 live invitation">
-<span class="palm-cover">Diya &amp; Adi</span><span class="palm-card">Diya &amp; Adi</span>
-</a>
-<div class="info">
-<span class="code">LP-30</span>
-<h2>The Jasmine Tide</h2>
-<p>A Kerala wedding by the backwaters, framed by jasmine, palm leaves and gold.</p>
-<p class="feature">Part the leaves, light the brass lamp and turn over illustrated postcards from the couple.</p>
-<strong>Message for a quote</strong>
-<div class="actions">
-<a class="demo" href="/lp-30/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
-<a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-30.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
-</div>
-<small>Orders open in WhatsApp. Include LP-30 if you message us on Instagram.</small>
-</div>
-</article>
-<article id="lp-29">
-<a href="/lp-29/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-29 live invitation">
-<span class="lotus-lid">K &amp; D</span><span class="lotus-leaf">Kiara &amp; Dev</span>
-</a>
-<div class="info">
-<span class="code">LP-29</span>
-<h2>The Lotus Jewel</h2>
-<p>Open a peacock jewellery box to find a lakeside wedding invitation, illustrated in blue and rose gold.</p>
-<p class="feature">Watch a lotus bloom to reveal the date, explore the celebrations and step into your own illustrated love story.</p>
-<strong>Message for a quote</strong>
-<div class="actions">
-<a class="demo" href="/lp-29/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
-<a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-29.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
-</div>
-<small>Orders open in WhatsApp. Include LP-29 if you message us on Instagram.</small>
-</div>
-</article>
-<article id="lp-04">
-<a href="/lp-04/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-04 live invitation">
-<span class="ruby-cover">Ira &amp; Arjun</span>
-<span class="ruby-page">Ira &amp; Arjun<em>12 · 12 · 2027</em></span>
-</a>
-<div class="info">
-<span class="code">LP-04</span>
-<h2>The Ruby Keepsake</h2>
-<p>A ruby wedding book with a golden Ganesha, embossed elephants and a portrait framed in jasmine.</p>
-<p class="feature">Open the 3D cover, pull the tassel to reveal your date and save each celebration to your calendar.</p>
-<strong>Message for a quote</strong>
-<div class="actions">
-<a class="demo" href="/lp-04/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
-<a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-04.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
-</div>
-<small>Orders open in WhatsApp. Include LP-04 if you message us on Instagram.</small>
-</div>
-</article>
-<article id="lp-03">
-<a href="/lp-03/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-03 live invitation">
-<span class="rose-card">Tara &amp; Kabir<span class="mini-dice"><b>21</b><b>NOV</b><b>2027</b></span></span>
-<span class="rose-event">The wedding</span>
-</a>
-<div class="info">
-<span class="code">LP-03</span>
-<h2>The Rose Baraat</h2>
-<p>A rose-lined procession through Jaipur, personalized with your names, wedding date and celebrations.</p>
-<p class="feature">Roll three golden dice to reveal the date, save it to your calendar and turn through the wedding festivities.</p>
-<strong>Message for a quote</strong>
-<div class="actions">
-<a class="demo" href="/lp-03/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
-<a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-03.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
-</div>
-<small>Orders open in WhatsApp. Include LP-03 if you message us on Instagram.</small>
-</div>
-</article>
-<article id="lp-02">
-<a href="/lp-02/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-02 live invitation">
-<span class="gate">Meera<br>&amp; Vihaan</span>
-<span class="vista">Meera<br>&amp; Vihaan<em>14 · 02 · 2027</em></span>
-</a>
-<div class="info">
-<span class="code">LP-02</span>
-<h2>Emerald Palace</h2>
-<p>Invite your guests to a lakeside palace wedding with a link personalized for your celebration.</p>
-<p class="feature">Swing open the golden peacock doors, then swipe through illustrated scenes from haldi to reception.</p>
-<strong>Message for a quote</strong>
-<div class="actions">
-<a class="demo" href="/lp-02/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
-<a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-02.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
-</div>
-<small>Orders open in WhatsApp. Include LP-02 if you message us on Instagram.</small>
-</div>
-</article>
-<article>
-<a href="https://wedding-invitation-psi-roan.vercel.app/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-01 live invitation">
-<img class="book" src="lp01-book.webp" alt="">
-<img class="arch" src="lp01-arch.webp" width="476" height="850" alt="Aarav and Ananya’s opened wedding invitation with a gold arch and floral border">
-</a>
-<div class="info">
-<span class="code">LP-01</span>
-<h2>3D Wedding Invitation</h2>
-<p>An interactive wedding invitation personalized with your names, wedding date, and venue. Share it with guests on WhatsApp.</p>
-<p class="feature">Tap the book to open it, pull the tassel to reveal the date, and explore the celebrations.</p>
-<strong>Message for a quote</strong>
-<div class="actions">
-<a class="demo" href="https://wedding-invitation-psi-roan.vercel.app/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
-<a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-01.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
-</div>
-<small>Orders open in WhatsApp. Include LP-01 if you message us on Instagram.</small>
-</div>
-</article>
-<section id="process"><h2>How it works</h2>
-<ol><li><h3>Request a quote</h3>Send your wedding date and deadline. We’ll confirm pricing, delivery, revisions and how long your link will stay live.</li>
-<li><h3>Make it yours</h3>Share your names, schedule, venue, map link, language and photos. We’ll send a Razorpay link at the agreed payment stage.</li>
-<li><h3>Approve and share</h3>Check your personalized preview on your phone. Once approved, you’ll receive your own invitation link to share with guests.</li></ol>
-</section>
-<section id="love-notes" aria-labelledby="notes-heading">
-<div class="note-ornament" aria-hidden="true">✦</div>
-<h2 id="notes-heading">Love notes <i>for the studio</i></h2>
-<p>What stayed with you after you shared your invitation?</p>
-<button id="write-review" class="review-btn">Write a review</button>
-<dialog id="review-dialog" aria-labelledby="review-heading">
-<form id="review-form">
-<button type="button" id="close-review" aria-label="Close">×</button>
-<h2 id="review-heading">Your review</h2>
-<label>Purchased design<select name="design" required><option value="">Choose your invitation</option></select></label>
-<fieldset><legend>Your rating</legend>
-<div class="stars"><label><input type="radio" required name="stars" value="1" aria-label="1 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="2" aria-label="2 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="3" aria-label="3 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="4" aria-label="4 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="5" aria-label="5 out of 5"><span aria-hidden="true">★</span></label><output id="score"></output></div>
-</fieldset>
-<label>Public display name<input name="display" maxlength="50" required placeholder="First name or nickname"></label>
-<label>Review<textarea name="note" rows="4" minlength="10" maxlength="800" required placeholder="What did you like? What could we improve?"></textarea></label>
-<label>Private order reference (optional)<input name="ref" maxlength="60" placeholder="Order code only"></label>
-<small>Leave out phone numbers, payment details and private links.</small>
-<label class="permission"><input type="checkbox" name="consent" required><span>I purchased this design and agree to publish my display name, rating and review after studio approval.</span></label>
-<button class="review-btn" type="submit">Submit for approval</button>
-<a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
-<p id="review-error" role="alert"></p>
-</form></dialog>
-<p role="status" id="receipt"></p>
-<div id="customer-notes" class="note-grid" hidden></div>
-<button id="load-reviews" hidden>Show more reviews</button>
-<p id="load-error" role="status"></p>
-<div id="sample-notes" class="note-grid">
-<div class="note-card">
-<span>Sample review</span>
-<h3>Ananya &amp; Rahul</h3>
-<div class="note-city">Bengaluru</div>
-<div class="note-rating" role="img" aria-label="Sample rating, 5 out of 5 stars"><span aria-hidden="true">★★★★★</span>Sample rating · 5/5</div>
-<p>“The train ticket opening was so creative! Our relatives kept asking who designed our invitation.”</p>
-<a href="/lp-31/" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="52" height="68" src="/lp-31/train.webp" alt=""><div>The Wedding Express<small>LP-31 · View demo ↗</small></div></a>
-</div>
-<div class="note-card">
-<span>Sample review</span>
-<h3>Priya &amp; Karthik</h3>
-<div class="note-city">Chennai</div>
-<div class="note-rating" role="img" aria-label="Sample rating, 4 out of 5 stars"><span aria-hidden="true">★★★★☆</span>Sample rating · 4/5</div>
-<p>“The traditional details and beautiful animations made the invitation feel so personal.”</p>
-<a href="/lp-30/" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="52" height="68" src="/lp-30/couple.webp" alt=""><div>The Jasmine Tide<small>LP-30 · View demo ↗</small></div></a>
-</div>
-<div class="note-card">
-<span>Sample review</span>
-<h3>Sneha &amp; Arjun</h3>
-<div class="note-city">Hyderabad</div>
-<div class="note-rating" role="img" aria-label="Sample rating, 5 out of 5 stars"><span aria-hidden="true">★★★★★</span>Sample rating · 5/5</div>
-<p>“The colours, music and intricate details were everything we imagined for our wedding invitation.”</p>
-<a href="/lp-29/" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="52" height="68" src="/lp-29/lake.webp" alt=""><div>The Lotus Jewel<small>LP-29 · View demo ↗</small></div></a>
-</div>
-</div>
-<div class="note-contact">
-<a href="https://wa.me/918722890691?text=Hi%20LumiPetals%21%20I%27d%20like%20to%20share%20feedback%20about%20my%20invitation.%0A%0ADesign%20code%3A%20%0AMy%20experience%3A%20" target="_blank" rel="noopener noreferrer">Share your experience on WhatsApp</a>
-<a href="https://www.instagram.com/lumipetals.studio/" target="_blank" rel="noopener noreferrer">Message us on Instagram ↗</a>
-</div>
-<small>Reviews appear here after studio approval.</small>
-</section>
+
+  <section class="welcome" aria-label="Featured invitations">
+    <div class="lp-wrap">
+      <div class="welcome-copy">
+        <div class="overline">LumiPetals Invitation Studio</div>
+        <h1>Invitations for<br><em>every chapter.</em></h1>
+        <p>From wedding vows to little arrivals and birthday wishes. Pick a design and give your guests a card they can open, explore and keep.</p>
+        <div class="welcome-actions">
+          <a class="lp-btn lp-btn-primary" href="#collection">Explore designs ↓</a>
+          <a href="/celebrations/?design=balloon" class="try-card"><span aria-hidden="true">▷</span> Make a party card</a>
+        </div>
+      </div>
+      <div class="display-case">
+        <div class="fan">
+          <a href="/celebrations/?design=carousel" class="print-card" data-position="left" data-label="Sweet Carousel · Birthday">
+            <img src="/celebrations/carousel.webp" alt=""><small>Birthday party</small><i>Mira turns 5</i>
+          </a>
+          <a href="/lp-29/" class="print-card" data-position="front" data-label="The Lotus Jewel · Wedding">
+            <img src="/lp-29/lake.webp" alt=""><small>Our wedding</small><i>Kiara &amp; Dev</i>
+          </a>
+          <a href="/celebrations/?design=moon" class="print-card" data-position="right" data-label="Moonlit Bear · Baby shower">
+            <img src="/celebrations/moon.webp" alt=""><small>Baby shower</small><i>Diya &amp; Adil</i>
+          </a>
+        </div>
+        <div class="rotator">
+          <button type="button" aria-label="Previous invitation">←</button>
+          <span aria-live="polite">The Lotus Jewel · Wedding</span>
+          <button type="button" aria-label="Next invitation">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection" aria-labelledby="cats-heading">
+    <div class="lp-wrap">
+      <h2 id="cats-heading">What are you celebrating?</h2>
+      <div class="shelves" role="group" aria-label="Choose an occasion">
+        <button type="button" data-shelf="LP" aria-pressed="true"><img src="/lp-30/couple.webp" alt=""><span>Weddings<small>31 designs</small></span></button>
+        <button type="button" data-shelf="BD" aria-pressed="false"><img src="/celebrations/safari.webp" alt=""><span>Birthdays<small>20 designs</small></span></button>
+        <button type="button" data-shelf="BS" aria-pressed="false"><img src="/celebrations/balloon.webp" alt=""><span>Baby showers<small>20 designs</small></span></button>
+      </div>
+      <div id="party" hidden>
+        <div class="party-head">
+          <h3></h3>
+          <label>Card language
+            <select id="party-language">
+              <option value="en">English</option><option value="hi">हिन्दी · Hindi</option><option value="kn">ಕನ್ನಡ · Kannada</option>
+              <option value="englikannada">EngliKannada</option><option value="hinglish">Hinglish</option>
+            </select>
+          </label>
+        </div>
+        <div id="party-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Interactive Library (powered by designs.js & gallery.js) -->
+  <section id="library" hidden aria-label="Wedding invitation collection">
+    <div id="family-intro" hidden>
+      <div class="eyebrow">LumiPetals Studio</div>
+      <h2>Help choose an invitation</h2>
+      <p>Open each demo and tap ♡ on your favourites. Send your picks back to the WhatsApp chat that shared this list.</p>
+      <a href="/#collection">Browse the full collection ↗</a>
+    </div>
+    <div id="poll-panel" hidden>
+      <div class="eyebrow">Family vote</div>
+      <h3 id="leaders">Counting votes…</h3>
+      <div class="poll-line"><span role="status" id="poll-status"></span><button id="refresh-poll">Refresh</button></div>
+      <small>One vote per design per browser · Totals refresh every 20 seconds</small>
+    </div>
+    <div class="collection-head">
+      <div><h2>Wedding invitations</h2></div>
+      <button type="button" id="saved" aria-pressed="false">♡ Saved (0)</button>
+    </div>
+    <p class="wedding-service">Preview a design and order on WhatsApp. Our studio personalises your wedding website for you.</p>
+    <div class="toolbar">
+      <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="lookup" aria-label="Search by design, tradition, city or code" placeholder="Search by design, tradition, city or code (e.g. Kerala, LP-31)"></label>
+      <button id="filters" aria-controls="facets" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7h5m5 0h10M2 17h11m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Filters</button>
+      <select id="sort" aria-label="Sort invitations"><option value="featured">Featured first</option><option value="new">Newest first</option><option value="name">Name A–Z</option><option value="code">Design code ↑</option></select>
+    </div>
+    <div id="categories" role="group" aria-label="Choose one collection"></div>
+    <div id="facets" hidden></div>
+    <div id="applied"></div>
+    <div class="result-bar">
+      <div id="matches" role="status"></div>
+      <button id="reset" hidden>Clear all</button>
+      <a href="https://wa.me/918722890691?text=Hi%20LumiPetals%21%20I%27d%20like%20a%20custom%20five-page%20invitation%20for%20our%20wedding%20traditions.%20Could%20we%20discuss%20the%20ceremonies%20and%20a%20quote%3F" target="_blank" rel="noopener noreferrer">Request a custom design ↗</a>
+    </div>
+    <div id="shortlist" hidden>
+      <span role="status" id="shortlist-count"></span>
+      <a id="view-poll" hidden>View votes</a>
+      <a id="share-family" target="_blank" rel="noopener noreferrer">Share with family ↗</a>
+      <a id="share-saved" target="_blank" rel="noopener noreferrer">Share all on WhatsApp ↗</a>
+    </div>
+    <div id="shelf"></div>
+    <div id="empty" hidden><h3>No invitations found</h3><p>Try a different keyword or remove a filter.</p><button>Show all designs</button></div>
+    <button id="more" hidden>Show more designs</button>
+  </section>
+
+  <!-- Signature Original Articles (gallery.js moves these into #shelf automatically) -->
+  <article id="lp-31">
+    <a href="/lp-31/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-31 live invitation">
+      <span class="rail-cover">Mira &amp; Ishaan</span><span class="rail-card">Mira &amp; Ishaan</span>
+    </a>
+    <div class="info">
+      <span class="code">LP-31</span>
+      <h2>The Wedding Express</h2>
+      <p>A vintage railway ticket to a mountain wedding among the cedars of Shimla.</p>
+      <p class="feature">Tear the ticket, watch the station board flip and follow the couple’s story through a carriage window.</p>
+      <strong>Message for a quote</strong>
+      <div class="actions">
+        <a class="demo" href="/lp-31/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
+        <a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-31.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
+      </div>
+      <small>Orders open in WhatsApp. Include LP-31 if you message us on Instagram.</small>
+    </div>
+  </article>
+  <article id="lp-30">
+    <a href="/lp-30/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-30 live invitation">
+      <span class="palm-cover">Diya &amp; Adi</span><span class="palm-card">Diya &amp; Adi</span>
+    </a>
+    <div class="info">
+      <span class="code">LP-30</span>
+      <h2>The Jasmine Tide</h2>
+      <p>A Kerala wedding by the backwaters, framed by jasmine, palm leaves and gold.</p>
+      <p class="feature">Part the leaves, light the brass lamp and turn over illustrated postcards from the couple.</p>
+      <strong>Message for a quote</strong>
+      <div class="actions">
+        <a class="demo" href="/lp-30/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
+        <a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-30.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
+      </div>
+      <small>Orders open in WhatsApp. Include LP-30 if you message us on Instagram.</small>
+    </div>
+  </article>
+  <article id="lp-29">
+    <a href="/lp-29/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-29 live invitation">
+      <span class="lotus-lid">K &amp; D</span><span class="lotus-leaf">Kiara &amp; Dev</span>
+    </a>
+    <div class="info">
+      <span class="code">LP-29</span>
+      <h2>The Lotus Jewel</h2>
+      <p>Open a peacock jewellery box to find a lakeside wedding invitation, illustrated in blue and rose gold.</p>
+      <p class="feature">Watch a lotus bloom to reveal the date, explore the celebrations and step into your own illustrated love story.</p>
+      <strong>Message for a quote</strong>
+      <div class="actions">
+        <a class="demo" href="/lp-29/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
+        <a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-29.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
+      </div>
+      <small>Orders open in WhatsApp. Include LP-29 if you message us on Instagram.</small>
+    </div>
+  </article>
+  <article id="lp-04">
+    <a href="/lp-04/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-04 live invitation">
+      <span class="ruby-cover">Ira &amp; Arjun</span>
+      <span class="ruby-page">Ira &amp; Arjun<em>12 · 12 · 2027</em></span>
+    </a>
+    <div class="info">
+      <span class="code">LP-04</span>
+      <h2>The Ruby Keepsake</h2>
+      <p>A ruby wedding book with a golden Ganesha, embossed elephants and a portrait framed in jasmine.</p>
+      <p class="feature">Open the 3D cover, pull the tassel to reveal your date and save each celebration to your calendar.</p>
+      <strong>Message for a quote</strong>
+      <div class="actions">
+        <a class="demo" href="/lp-04/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
+        <a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-04.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
+      </div>
+      <small>Orders open in WhatsApp. Include LP-04 if you message us on Instagram.</small>
+    </div>
+  </article>
+  <article id="lp-03">
+    <a href="/lp-03/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-03 live invitation">
+      <span class="rose-card">Tara &amp; Kabir<span class="mini-dice"><b>21</b><b>NOV</b><b>2027</b></span></span>
+      <span class="rose-event">The wedding</span>
+    </a>
+    <div class="info">
+      <span class="code">LP-03</span>
+      <h2>The Rose Baraat</h2>
+      <p>A rose-lined procession through Jaipur, personalized with your names, wedding date and celebrations.</p>
+      <p class="feature">Roll three golden dice to reveal the date, save it to your calendar and turn through the wedding festivities.</p>
+      <strong>Message for a quote</strong>
+      <div class="actions">
+        <a class="demo" href="/lp-03/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
+        <a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-03.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
+      </div>
+      <small>Orders open in WhatsApp. Include LP-03 if you message us on Instagram.</small>
+    </div>
+  </article>
+  <article id="lp-02">
+    <a href="/lp-02/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-02 live invitation">
+      <span class="gate">Meera<br>&amp; Vihaan</span>
+      <span class="vista">Meera<br>&amp; Vihaan<em>14 · 02 · 2027</em></span>
+    </a>
+    <div class="info">
+      <span class="code">LP-02</span>
+      <h2>Emerald Palace</h2>
+      <p>Invite your guests to a lakeside palace wedding with a link personalized for your celebration.</p>
+      <p class="feature">Swing open the golden peacock doors, then swipe through illustrated scenes from haldi to reception.</p>
+      <strong>Message for a quote</strong>
+      <div class="actions">
+        <a class="demo" href="/lp-02/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
+        <a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-02.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
+      </div>
+      <small>Orders open in WhatsApp. Include LP-02 if you message us on Instagram.</small>
+    </div>
+  </article>
+  <article>
+    <a href="https://wedding-invitation-psi-roan.vercel.app/" target="_blank" rel="noopener noreferrer" class="preview" aria-label="Open the LP-01 live invitation">
+      <img class="book" src="lp01-book.webp" alt="">
+      <img class="arch" src="lp01-arch.webp" width="476" height="850" alt="Aarav and Ananya’s opened wedding invitation with a gold arch and floral border">
+    </a>
+    <div class="info">
+      <span class="code">LP-01</span>
+      <h2>3D Wedding Invitation</h2>
+      <p>An interactive wedding invitation personalized with your names, wedding date, and venue. Share it with guests on WhatsApp.</p>
+      <p class="feature">Tap the book to open it, pull the tassel to reveal the date, and explore the celebrations.</p>
+      <strong>Message for a quote</strong>
+      <div class="actions">
+        <a class="demo" href="https://wedding-invitation-psi-roan.vercel.app/" target="_blank" rel="noopener noreferrer">Try live demo <span aria-hidden="true">↗</span></a>
+        <a class="order" href="https://wa.me/918722890691?text=Hi%20Lumipetals%21%20I%27d%20like%20to%20order%20design%20LP-01.%20My%20wedding%20date%20is%20___.%20Please%20share%20the%20price%20and%20delivery%20time." target="_blank" rel="noopener noreferrer">Order this design</a>
+      </div>
+      <small>Orders open in WhatsApp. Include LP-01 if you message us on Instagram.</small>
+    </div>
+  </article>
+
+  <!-- 3 Easy Steps -->
+  <section id="process" class="lp-steps" aria-labelledby="steps-heading">
+    <div class="lp-wrap">
+      <div class="lp-section-head">
+        <span class="lp-kicker">Simple &amp; guided</span>
+        <h2 id="steps-heading">From first look to guest list</h2>
+      </div>
+      <ol class="lp-steps-row">
+        <li>
+          <span class="lp-step-num">1</span>
+          <span class="lp-step-arrow" aria-hidden="true">›</span>
+          <h3>Find your design</h3>
+          <p>Explore a live card or save your favourite wedding invitations for a family vote.</p>
+        </li>
+        <li>
+          <span class="lp-step-num">2</span>
+          <span class="lp-step-arrow" aria-hidden="true">›</span>
+          <h3>Make it yours</h3>
+          <p>Enter names, a date and a venue. For a custom wedding, send your ceremony details to the studio on WhatsApp.</p>
+        </li>
+        <li>
+          <span class="lp-step-num">3</span>
+          <h3>Invite your guests</h3>
+          <p>Check the details on your phone. Share a wedding link or send a birthday or baby shower card as an animated GIF.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Why Families Choose LumiPetals -->
+  <section class="lp-why" aria-labelledby="why-heading">
+    <div class="lp-wrap">
+      <div class="lp-section-head">
+        <span class="lp-kicker">Studio promise</span>
+        <h2 id="why-heading">Why Families Choose LumiPetals</h2>
+        <p>Thoughtfully crafted keepsakes that feel personal, festive, and effortless to share.</p>
+      </div>
+      <div class="lp-why-grid">
+        <div class="lp-why-card">
+          <div class="lp-why-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h3>71 interactive designs</h3>
+          <p>3D books, peacock doors, railway tickets, lotus jewel boxes, and illustrated regional scrolls you won't find anywhere else.</p>
+        </div>
+        <div class="lp-why-card">
+          <div class="lp-why-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h3>Made for Indian Celebrations</h3>
+          <p>Built for multi-event weddings, regional traditions, haldi to reception itineraries, Google Maps links, and calendar saves.</p>
+        </div>
+        <div class="lp-why-card">
+          <div class="lp-why-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h3>Five ways to say it</h3>
+          <p>Birthday and baby shower invitations come in English, Hindi, Kannada, EngliKannada and Hinglish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews / Love Notes -->
+  <section id="love-notes" class="lp-reviews" aria-labelledby="notes-heading">
+    <div class="lp-wrap">
+      <div class="note-ornament" aria-hidden="true">✦</div>
+      <h2 id="notes-heading">See What Our <i>Couples Say</i></h2>
+      <p>What stayed with them after they shared their invitation with family and friends?</p>
+      <div class="lp-reviews-summary">
+        <span class="stars-row" aria-hidden="true">★★★★★</span>
+        <span>Sample showcase reviews</span>
+        <button id="write-review" class="review-btn" type="button">Write a review</button>
+      </div>
+
+      <dialog id="review-dialog" aria-labelledby="review-heading">
+        <form id="review-form">
+          <button type="button" id="close-review" aria-label="Close">×</button>
+          <h2 id="review-heading">Your review</h2>
+          <label>Purchased design<select name="design" required><option value="">Choose your invitation</option></select></label>
+          <fieldset><legend>Your rating</legend>
+            <div class="stars"><label><input type="radio" required name="stars" value="1" aria-label="1 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="2" aria-label="2 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="3" aria-label="3 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="4" aria-label="4 out of 5"><span aria-hidden="true">★</span></label><label><input type="radio" required name="stars" value="5" aria-label="5 out of 5"><span aria-hidden="true">★</span></label><output id="score"></output></div>
+          </fieldset>
+          <label>Public display name<input name="display" maxlength="50" required placeholder="First name or nickname"></label>
+          <label>Review<textarea name="note" rows="4" minlength="10" maxlength="800" required placeholder="What did you like? What could we improve?"></textarea></label>
+          <label>Private order reference (optional)<input name="ref" maxlength="60" placeholder="Order code only"></label>
+          <small>Leave out phone numbers, payment details and private links.</small>
+          <label class="permission"><input type="checkbox" name="consent" required><span>I purchased this design and agree to publish my display name, rating and review after studio approval.</span></label>
+          <button class="review-btn" type="submit">Submit for approval</button>
+          <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
+          <p id="review-error" role="alert"></p>
+        </form>
+      </dialog>
+
+      <p role="status" id="receipt"></p>
+      <div id="customer-notes" class="note-grid" hidden></div>
+      <button id="load-reviews" hidden>Show more reviews</button>
+      <p id="load-error" role="status"></p>
+
+      <div id="sample-notes" class="note-grid">
+        <div class="note-card">
+          <div class="lp-reviewer-head">
+            <div class="lp-avatar" style="--av-bg:#fde7ee;--av-fg:#c93b6b">AR</div>
+            <div>
+              <h3>Ananya &amp; Rahul</h3>
+              <div class="note-city">Bengaluru</div>
+            </div>
+          </div>
+          <div class="note-rating" role="img" aria-label="Sample rating, 5 out of 5 stars"><span aria-hidden="true">★★★★★</span>Sample rating · 5/5</div>
+          <p>“The train ticket opening was so creative! Our relatives kept asking who designed our invitation.”</p>
+          <span class="lp-review-tag">✓ Creative Reveal</span>
+          <a href="/lp-31/" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="44" height="54" src="/lp-31/train.webp" alt=""><div>The Wedding Express<small>LP-31 · View demo ↗</small></div></a>
+        </div>
+
+        <div class="note-card">
+          <div class="lp-reviewer-head">
+            <div class="lp-avatar" style="--av-bg:#e3f3ec;--av-fg:#1d7b5a">PK</div>
+            <div>
+              <h3>Priya &amp; Karthik</h3>
+              <div class="note-city">Chennai</div>
+            </div>
+          </div>
+          <div class="note-rating" role="img" aria-label="Sample rating, 4 out of 5 stars"><span aria-hidden="true">★★★★☆</span>Sample rating · 4/5</div>
+          <p>“The traditional details and beautiful animations made the invitation feel so personal.”</p>
+          <span class="lp-review-tag">✓ Traditional Charm</span>
+          <a href="/lp-30/" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="44" height="54" src="/lp-30/couple.webp" alt=""><div>The Jasmine Tide<small>LP-30 · View demo ↗</small></div></a>
+        </div>
+
+        <div class="note-card">
+          <div class="lp-reviewer-head">
+            <div class="lp-avatar" style="--av-bg:#ece6fb;--av-fg:#6846b5">SA</div>
+            <div>
+              <h3>Sneha &amp; Arjun</h3>
+              <div class="note-city">Hyderabad</div>
+            </div>
+          </div>
+          <div class="note-rating" role="img" aria-label="Sample rating, 5 out of 5 stars"><span aria-hidden="true">★★★★★</span>Sample rating · 5/5</div>
+          <p>“The colours, music and intricate details were everything we imagined for our wedding invitation.”</p>
+          <span class="lp-review-tag">✓ Beautiful Design</span>
+          <a href="/lp-29/" target="_blank" rel="noopener noreferrer"><img loading="lazy" width="44" height="54" src="/lp-29/lake.webp" alt=""><div>The Lotus Jewel<small>LP-29 · View demo ↗</small></div></a>
+        </div>
+      </div>
+
+      <div class="note-contact">
+        <a href="https://wa.me/918722890691?text=Hi%20LumiPetals%21%20I%27d%20like%20to%20share%20feedback%20about%20my%20invitation.%0A%0ADesign%20code%3A%20%0AMy%20experience%3A%20" target="_blank" rel="noopener noreferrer">Share feedback on WhatsApp</a>
+        <a href="https://www.instagram.com/lumipetals.studio/" target="_blank" rel="noopener noreferrer">Message us on Instagram ↗</a>
+      </div>
+      <small>Customer reviews appear here after studio approval.</small>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="lp-faq" aria-labelledby="faq-heading">
+    <div class="lp-wrap">
+      <div class="lp-section-head">
+        <span class="lp-kicker">Quick answers</span>
+        <h2 id="faq-heading">Everything You Need to Know</h2>
+        <p>Questions about personalization, delivery, languages, and sharing? We've got you covered.</p>
+      </div>
+      <div class="lp-faq-grid">
+        <aside class="lp-faq-side">
+          <div class="lp-faq-side-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Still have questions?</h3>
+          <p>Message our studio directly and we'll help you pick and customize the right design.</p>
+          <div class="lp-faq-contact-list">
+            <a class="lp-faq-contact-item" href="https://wa.me/918722890691" target="_blank" rel="noopener noreferrer">
+              <span class="lp-faq-dot wa" aria-hidden="true">W</span>
+              <span>Chat on WhatsApp<small>+91 87228 90691</small></span>
+            </a>
+            <a class="lp-faq-contact-item" href="https://www.instagram.com/lumipetals.studio/" target="_blank" rel="noopener noreferrer">
+              <span class="lp-faq-dot rose" aria-hidden="true">IG</span>
+              <span>Instagram Studio<small>@lumipetals.studio</small></span>
+            </a>
+            <a class="lp-faq-contact-item" href="/contact/">
+              <span class="lp-faq-dot gold" aria-hidden="true">✦</span>
+              <span>Custom Commissions<small>Tailored for your traditions</small></span>
+            </a>
+          </div>
+          <a href="https://wa.me/918722890691?text=Hi%20LumiPetals%21%20I%20have%20a%20question%20about%20an%20invitation." target="_blank" rel="noopener noreferrer" class="lp-btn lp-btn-primary">Contact Us <span aria-hidden="true">→</span></a>
+        </aside>
+
+        <div class="lp-faq-list">
+          <div class="lp-faq-item is-open">
+            <button type="button" class="lp-faq-q" aria-expanded="true">
+              <span class="lp-faq-num">01</span>
+              <span>How do I order a personalized invitation from LumiPetals?</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="lp-faq-a">Open any live demo you love, tap <strong>Order this design</strong> to message us on WhatsApp with the design code, and share your wedding date. We'll confirm the price, delivery timeline, and collect your details to build your personalized link.</div>
+          </div>
+
+          <div class="lp-faq-item">
+            <button type="button" class="lp-faq-q" aria-expanded="false">
+              <span class="lp-faq-num">02</span>
+              <span>Can my family help vote on which design we should choose?</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="lp-faq-a">Yes! Tap the heart (♡) on any designs you like to build a shortlist, then click <strong>Share with family</strong> to send a private voting link to your WhatsApp group.</div>
+          </div>
+
+          <div class="lp-faq-item">
+            <button type="button" class="lp-faq-q" aria-expanded="false">
+              <span class="lp-faq-num">03</span>
+              <span>What can be customized inside an invitation?</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="lp-faq-a">We personalize couple names, parents' names, ceremony schedules, dates, venues, Google Maps links, dress codes, photos, RSVP details, and preferred language/text.</div>
+          </div>
+
+          <div class="lp-faq-item">
+            <button type="button" class="lp-faq-q" aria-expanded="false">
+              <span class="lp-faq-num">04</span>
+              <span>Do the invitations work well on WhatsApp and mobile phones?</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="lp-faq-a">Every invitation is designed mobile-first and opens smoothly right from a WhatsApp link with no app download required for your guests.</div>
+          </div>
+
+          <div class="lp-faq-item">
+            <button type="button" class="lp-faq-q" aria-expanded="false">
+              <span class="lp-faq-num">05</span>
+              <span>Can I request a completely custom design for our tradition?</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="lp-faq-a">Yes — message us with your wedding theme, rituals, colour palette, and venue inspiration. We create bespoke five-page interactive invitations tailored to your celebration.</div>
+          </div>
+
+          <div class="lp-faq-item">
+            <button type="button" class="lp-faq-q" aria-expanded="false">
+              <span class="lp-faq-num">06</span>
+              <span>Do you also make birthday and baby shower invitations?</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="lp-faq-a">Choose from 20 <a href="/celebrations/">birthday</a> and 20 <a href="/celebrations/?design=moon">baby shower</a> designs. Open the language menu on the card, personalise your invitation and download a GIF or share the interactive link.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
-<footer><div style="margin-bottom:14px"><a href="/blog/">Wedding blog</a> &nbsp; · &nbsp; <a href="/about/">About us</a> &nbsp; · &nbsp; <a href="/contact/">Contact us</a></div><div style="margin-bottom:12px;line-height:2">WhatsApp the studio<br><a href="https://wa.me/918722890691" target="_blank" rel="noopener noreferrer">+91 87228 90691</a> &nbsp; · &nbsp; <a href="https://wa.me/919972051911" target="_blank" rel="noopener noreferrer">+91 99720 51911</a></div><a href="#love-notes">Love notes</a> &nbsp; · &nbsp; Lumipetals Studio &nbsp; ✧ &nbsp; <a href="https://www.instagram.com/lumipetals.studio/">@lumipetals.studio</a><div style="margin-top:14px"><a href="/privacy.html">Privacy Policy</a> &nbsp; · &nbsp; <a href="/terms.html">Terms &amp; Conditions</a></div></footer>
+
+<!-- Footer -->
+<footer class="lp-footer">
+  <div class="lp-wrap">
+    <div class="lp-footer-grid">
+      <div class="lp-footer-props">
+        <div class="lp-footer-prop"><span>✦</span> 71 Interactive Designs</div>
+        <div class="lp-footer-prop"><span>✎</span> Fully Personalized for You</div>
+        <div class="lp-footer-prop"><span>↗</span> Instant WhatsApp Link Sharing</div>
+        <div class="lp-footer-prop"><span>✓</span> Mobile-First Keepsake Quality</div>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#library" data-lp-filter="All">Wedding Invitations</a></li>
+          <li><a href="#library" data-lp-filter="Original">3D Originals</a></li>
+          <li><a href="#library" data-lp-filter="Regional">Regional Styles</a></li>
+          <li><a href="/celebrations/">Birthday Invitations</a></li>
+          <li><a href="/celebrations/?design=moon">Baby Showers</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Help &amp; Support</h4>
+        <ul>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#love-notes">Reviews</a></li>
+          <li><a href="https://wa.me/918722890691" target="_blank" rel="noopener noreferrer">WhatsApp: +91 87228 90691</a></li>
+          <li><a href="https://wa.me/919972051911" target="_blank" rel="noopener noreferrer">WhatsApp: +91 99720 51911</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/blog/">Wedding Blog</a></li>
+          <li><a href="/contact/">Contact Us</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Stay Connected</h4>
+        <div class="lp-socials">
+          <a class="lp-social-btn wa" href="https://wa.me/918722890691" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">W</a>
+          <a class="lp-social-btn ig" href="https://www.instagram.com/lumipetals.studio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          <a class="lp-social-btn mail" href="/contact/" aria-label="Contact studio">✉</a>
+        </div>
+        <div class="lp-trust-note">
+          <span style="color:var(--lp-rose)">♡</span>
+          <span>Trusted by couples and families celebrating across India.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lp-footer-bar">
+    <div class="lp-wrap">
+      <span>Made with <span style="color:#ff6b93">♥</span> in India for your special moments</span>
+      <span>© 2027 LumiPetals Studio · All Rights Reserved</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick Search Overlay Modal -->
+<div class="lp-search-modal" id="lp-search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lp-search-title">
+  <div class="lp-search-panel">
+    <div class="lp-search-head">
+      <h3 id="lp-search-title">Find your perfect invitation</h3>
+      <button type="button" class="lp-search-close" id="lp-search-close" aria-label="Close search">×</button>
+    </div>
+    <form class="lp-search-input-wrap" id="lp-search-form">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="lp-search-input" aria-label="Search all invitations" placeholder="Try Kerala, birthday or teddy bear">
+      <button type="submit">Search</button>
+    </form>
+    <div class="lp-quick-tags">
+      <small>Popular searches</small>
+      <div class="lp-quick-chips">
+        <button type="button" data-quick-search="Kerala">Kerala</button>
+        <button type="button" data-quick-search="birthday">Birthday</button>
+        <button type="button" data-quick-search="baby shower">Baby shower</button>
+        <button type="button" data-quick-search="Jaipur">Jaipur</button>
+        <button type="button" data-quick-search="Nikah">Nikah</button>
+        <button type="button" data-quick-search="Palace">Palace</button>
+        <button type="button" data-quick-search="Book">3D Book</button>
+        <button type="button" data-quick-search="LP-31">LP-31</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body></html>

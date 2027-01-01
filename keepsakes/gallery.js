@@ -77,7 +77,8 @@
     storage='lp-vote-'+shared.map(r=>r.code).join('-');
     limit=rows.length;
     $('header .brand').href='/';
-    $('footer>a').href='/#love-notes';
+    const reviews = $('footer a[href="#love-notes"]');
+    if (reviews) reviews.href='/#love-notes';
     $('#site-nav').hidden=true;
     $('#menu-toggle').hidden=true;
     $('#portfolio').classList.add('family-view');
