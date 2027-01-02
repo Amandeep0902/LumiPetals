@@ -27,9 +27,3 @@
 #panel:has(#service) a.pill{display:inline-flex;width:auto;padding:12px 15px;margin:4px;font-size:14px}
 #panel .pay-button{justify-content:center}
 #panel #statusMsg{overflow-wrap:anywhere}
-#panel .upi-card{background:#fffaf5;border:1px solid #d8b98a;border-radius:18px;color:#70203c;padding:16px 8px;font-size:14px}
-#panel .upi-card strong{font:24px Georgia,serif}
-#panel .upi-code{width:min(228px,100%);aspect-ratio:1;position:relative;overflow:hidden;margin:12px auto;background:white}
-#panel .upi-code img{position:absolute;width:153.18%;height:auto;max-width:none;left:-26.36%;top:-142.72%;border-radius:0;margin:0;display:block}
-#panel .upi-card p{max-width:340px;margin:10px auto;font-size:14px}
-#panel .upi-card a[download]{text-decoration:underline;color:inherit}

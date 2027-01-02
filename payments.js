@@ -19,28 +19,15 @@ window.order=function(...args){
  if(fixed)host.querySelector('h3').after(summary);
  host.querySelector('.brief').after(box);
  const button=box.querySelector('.pay-button'),form=box.querySelector('form'),status=box.querySelector('.payment-status');
- const qr=document.createElement('div');
- qr.className='upi-card';
- qr.hidden=true;
- qr.innerHTML='<strong></strong><div class="upi-code"><img src="razorpay.png" alt="Scan to pay Amandeep Nayak via UPI"></div><a href="razorpay.png" download="Lumipetals-UPI.png">Save QR for your UPI app</a><p>Check the recipient is Amandeep Nayak. After paying, share your transaction ID for manual verification.</p><a class="pill whatsapp" target="_blank" rel="noopener">Share payment on WhatsApp</a>';
- box.append(qr);
  let active=false,settings={enabled:false},checking=true;
  function update(){
  const k=service.selectedIndex,price=cost[k];
  summary.textContent=services[k];
- const manual=!!price && !checking && !settings.enabled && design.selectedIndex>0;
- form.hidden=!price||manual;
- qr.hidden=!manual;
- if(manual){
-  qr.querySelector('strong').textContent='Scan & enter ₹'+price;
-  const details=[services[k],design.value,k===6?medium.value:'',host.querySelector('#msg').value.trim()].filter(Boolean).join(' · ');
-  qr.querySelector('.whatsapp').href='https://wa.me/918722890691?text='+encodeURIComponent('Hi LumiPetals! Please verify my ₹'+price+' UPI payment for '+details+'. Transaction ID: ');
- }
- status.hidden=manual;
+ form.hidden=!price;
  for(const label of form.querySelectorAll('label')) label.hidden=!settings.enabled||!design.selectedIndex;
  button.disabled=active||checking||!settings.enabled||design.selectedIndex===0;
  button.textContent=active?'Opening Razorpay…':'Pay ₹'+price+' with Razorpay';
- status.textContent=!price?'Message us for a quote.':checking?'Checking checkout…':!design.selectedIndex?'Choose a design to pay.':settings.mode==='test'?'Test payment only':'Confirm personalisation and delivery with the studio.';
+ status.textContent=!price?'Message us for a quote.':checking?'Checking checkout…':!design.selectedIndex?'Choose a design to pay.':!settings.enabled?'Contact the studio for a quote.':settings.mode==='test'?'Test payment only':'Confirm personalisation and delivery with the studio.';
  }
  host.querySelector('#msg').addEventListener('input',update);
  [service,design,medium].forEach(el=>el.addEventListener('change',update));

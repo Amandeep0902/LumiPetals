@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/celebrations.js": {
+      "includeFiles": "celebrations/*.webp"
+    }
+  }
+}
