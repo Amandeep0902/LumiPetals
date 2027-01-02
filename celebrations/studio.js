@@ -1,8 +1,8 @@
-import {drawAccent} from './accents.js?v=2';
-import {languages} from './languages.js?v=2';
-import {designs, collection} from './catalog.js?v=2';
+import {drawAccent} from './accents.js?v=3';
+import {languages} from './languages.js?v=3';
+import {designs, collection} from './catalog.js?v=3';
 
-import {checkout, request} from './checkout.js?v=6';
+import {checkout, request} from './checkout.js?v=7';
 
 (async () => {
   'use strict';
@@ -115,7 +115,7 @@ import {checkout, request} from './checkout.js?v=6';
     const validDate = day.validity.valid && hour.validity.valid;
     const age = years.validity.valid ? years.valueAsNumber : '';
     const subtitle = shower ? copy.baby : age ? copy.age(age) : copy.birthday;
-    setText('.name', name || 'Your name');
+    setText('.name', name || copy.ui.yourName);
     setText('.subtitle', subtitle);
     setText('.salutation', shower ? copy.parents : copy.welcome);
     note.placeholder=copy[key][1];
@@ -128,8 +128,8 @@ import {checkout, request} from './checkout.js?v=6';
       if (title.offsetHeight <= width * .158) break;
     }
     stage.classList.toggle('compact',place.length > 34 || title.offsetHeight > width * .16 || note.value.length>32);
-    $('time').textContent = validDate ? dateText() : 'Date to come';
-    $('.venue').textContent = place || 'Venue to come';
+    $('time').textContent = validDate ? dateText() : copy.ui.dateTbd;
+    $('.venue').textContent = place || copy.ui.venueTbd;
     stage.classList.remove('dense');
     if ($('.portrait').offsetTop < width*.065 || inside.scrollHeight>inside.clientHeight)stage.classList.add('dense');
     $('#calendar').disabled = !validDate;
@@ -141,7 +141,7 @@ import {checkout, request} from './checkout.js?v=6';
       $('.line').textContent,
       'For ' + name + (!shower && age ? ', turning ' + age : ''),
       validDate ? dateText() : '', place,
-      'Could you help me with the ₹99 poster and website bundle?'
+      'Could you help me with the ₹49 poster and website bundle?'
     ].join('\n');
     $('#order').href = 'https://wa.me/918722890691?text=' + encodeURIComponent(message);
   }
@@ -153,6 +153,18 @@ import {checkout, request} from './checkout.js?v=6';
     toggle.textContent = cover.hidden ? copy.close : copy.open;
     $('#calendar').textContent = '+ ' + copy.calendar;
     $('#wish').textContent = copy[key][0] + '  ✦';
+    if (copy.ui) {
+      $('#editor-heading').textContent = copy.ui.makeItYours;
+      $('#label').textContent = shower ? copy.ui.celebrating : copy.ui.birthdayName;
+      $('#age-label').textContent = copy.ui.turning;
+      $('#date-label').textContent = copy.ui.date;
+      $('#time-label').textContent = copy.ui.time;
+      $('#venue-label').textContent = copy.ui.venue;
+      $('#message-label').textContent = copy.ui.message;
+      $('#palette-label').textContent = copy.ui.palette;
+      $('#lettering-label').textContent = copy.ui.lettering;
+      $('#restore').textContent = copy.ui.reset;
+    }
     $('#showers').href = urlFor('moon');
     $('#birthdays').href = urlFor('carousel');
     if (guest) {

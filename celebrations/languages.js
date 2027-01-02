@@ -45,7 +45,8 @@ export const languages = {
     cradle:["Shower with flowers","Bless our little one with love."],
     balloon:["Send some love","Our hearts are floating on air."],
     forest:["Light the fireflies","A little miracle is stirring in the woods."],
-    invite:'We’d love to celebrate with you!'
+    invite:'We’d love to celebrate with you!',
+    ui:{makeItYours:'Make it yours',birthdayName:'Birthday name',celebrating:'Celebrating',turning:'Turning',date:'Event date',time:'Time (IST)',venue:'Venue',message:'Your message',palette:'Colour palette',lettering:'Lettering',reset:'Reset',yourName:'Your name',dateTbd:'Date to come',venueTbd:'Venue to come'}
   },
   hi: {
     dino:["रंग बरसाएँ","जन्मदिन पर मिलकर दहाड़ें!"],
@@ -80,7 +81,7 @@ export const languages = {
     lamb:["तारे से दुआ माँगें","चाँदनी में एक नई लोरी।"],
     label:'Hindi', tag:'hi-IN', sample:['मीरा','दिया और आदिल','रोज़ गार्डन, बेंगलुरु'],
     birthday:'जन्मदिन', shower:'गोद भराई', welcome:'आप सादर आमंत्रित हैं', parents:'गोद भराई का निमंत्रण',
-    age:n=>({1:'पहला',2:'दूसरा',3:'तीसरा',4:'चौथा',6:'छठा'}[n] || n+'वाँ')+' जन्मदिन', baby:'नन्ही सी खुशी आने वाली है',
+    age:n=>({1:'पहला',2:'दूसरा',3:'तीसरा',4:'चौथा',5:'पाँचवाँ',6:'छठा',7:'सातवाँ',8:'आठवाँ',9:'नौवाँ',10:'दसवाँ'}[n] || n+'वाँ')+' जन्मदिन', baby:'नन्ही सी खुशी आने वाली है',
     open:'निमंत्रण खोलें', close:'निमंत्रण बंद करें', calendar:'कैलेंडर में जोड़ें', done:'दुआ माँग ली',
     carousel:['एक दुआ माँगें','झूला झूलें, साथ में केक काटें!'],
     disco:['महफ़िल सजाएँ','आइए, आज मिलकर झूमें!'],
@@ -92,7 +93,8 @@ export const languages = {
     cradle:["फूल बरसाएँ","नन्हे मेहमान को अपना आशीर्वाद दें।"],
     balloon:["प्यार भेजें","खुशियाँ आसमान छू रही हैं।"],
     forest:["जुगनू जगाएँ","नन्हे मेहमान की आहट से वन महक उठा।"],
-    invite:'हमारी खुशियों में शामिल होने ज़रूर आइए!'
+    invite:'हमारी खुशियों में शामिल होने ज़रूर आइए!',
+    ui:{makeItYours:'इसे अपना बनाएँ',birthdayName:'जन्मदिन का नाम',celebrating:'जिनका जश्न है',turning:'उम्र',date:'कार्यक्रम की तारीख़',time:'समय (IST)',venue:'स्थान',message:'आपका संदेश',palette:'रंग शैली',lettering:'अक्षर शैली',reset:'रीसेट',yourName:'आपका नाम',dateTbd:'तारीख़ तय होनी है',venueTbd:'स्थान तय होना है'}
   },
   kn: {
     dino:["ಬಣ್ಣ ಹರಡಿ","ಹುಟ್ಟುಹಬ್ಬಕ್ಕೆ ಘರ್ಜಿಸೋಣ!"],
@@ -139,7 +141,8 @@ export const languages = {
     cradle:["ಹೂ ಮಳೆ ಸುರಿಸಿ","ಪುಟ್ಟ ಕಂದನಿಗೆ ನಿಮ್ಮ ಆಶೀರ್ವಾದವಿರಲಿ."],
     balloon:["ಪ್ರೀತಿ ಕಳುಹಿಸಿ","ನಮ್ಮ ಸಂತಸಕ್ಕೆ ಆಕಾಶವೇ ಮಿತಿ."],
     forest:["ಮಿಂಚುಹುಳು ಬೆಳಗಿಸಿ","ಪುಟ್ಟ ಅತಿಥಿಯ ನಿರೀಕ್ಷೆಯಲ್ಲಿ ಇಡೀ ಕಾಡು."],
-    invite:'ನಮ್ಮ ಸಂಭ್ರಮಕ್ಕೆ ತಪ್ಪದೇ ಬನ್ನಿ!'
+    invite:'ನಮ್ಮ ಸಂಭ್ರಮಕ್ಕೆ ತಪ್ಪದೇ ಬನ್ನಿ!',
+    ui:{makeItYours:'ನಿಮ್ಮದಾಗಿಸಿ',birthdayName:'ಹುಟ್ಟುಹಬ್ಬದ ಹೆಸರು',celebrating:'ಆಚರಣೆಯ ಹೆಸರು',turning:'ವಯಸ್ಸು',date:'ಕಾರ್ಯಕ್ರಮದ ದಿನಾಂಕ',time:'ಸಮಯ (IST)',venue:'ಸ್ಥಳ',message:'ನಿಮ್ಮ ಸಂದೇಶ',palette:'ಬಣ್ಣದ ಆಯ್ಕೆ',lettering:'ಅಕ್ಷರ ಶೈಲಿ',reset:'ಮರುಹೊಂದಿಸಿ',yourName:'ನಿಮ್ಮ ಹೆಸರು',dateTbd:'ದಿನಾಂಕ ಶೀಘ್ರದಲ್ಲೇ',venueTbd:'ಸ್ಥಳ ಶೀಘ್ರದಲ್ಲೇ'}
   },
   hinglish: {
     dino:["Confetti udaao","Birthday par milke dahaadein!"],
@@ -186,6 +189,7 @@ export const languages = {
     cradle:["Phool barsao","Baby ko apna aashirwad dene aana."],
     balloon:["Pyaar bhejo","Hamari khushi sky high hai!"],
     forest:["Jugnu jagao","Jungle mein ek little guest aane wala hai!"],
-    invite:'Hamari celebration mein zaroor aana!'
+    invite:'Hamari celebration mein zaroor aana!',
+    ui:{makeItYours:'Apna banaayein',birthdayName:'Birthday name',celebrating:'Kiska celebration hai',turning:'Turning',date:'Event date',time:'Time (IST)',venue:'Venue',message:'Aapka message',palette:'Colour palette',lettering:'Lettering',reset:'Reset',yourName:'Aapka naam',dateTbd:'Date jaldi aayegi',venueTbd:'Venue jaldi aayega'}
   }
 };

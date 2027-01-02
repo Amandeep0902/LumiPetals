@@ -2,7 +2,7 @@
 
 ## Birthday and baby shower bundle
 
-The celebration editor sells a 1620 × 2592 JPG poster and an interactive guest website together for ₹99. Wedding enquiries remain on WhatsApp. The older payment-link verification route stays separate.
+The celebration editor sells a 1620 × 2592 JPG poster and an interactive guest website together for ₹49. Wedding enquiries remain on WhatsApp. The older payment-link verification route stays separate.
 
 Run `npm ci`, `npm test` and `npm start` at the repository root with Node 22. Open [the editor](http://127.0.0.1:8000/celebrations/). A plain static server cannot render posters or verify orders. To run local Razorpay test checkout with a private file outside the site, use `node --env-file=/path/to/private.env tools/preview.cjs`. Use test credentials locally. The studio password from the old manual flow is no longer used.
 
@@ -20,7 +20,7 @@ Before launch, use [Razorpay test checkout](https://razorpay.com/docs/payments/p
 
 ## Delivery and recovery
 
-`/api/celebrations` creates the order at 9900 paise and binds its signed ticket to the exact invitation content. The browser stores up to 12 orders for recovery for 30 days on this device. After checkout the server verifies the signature and [payment status](https://razorpay.com/docs/api/payments/fetch-with-id/). Recovery uses [payments for the original order](https://razorpay.com/docs/api/orders/fetch-payments/) and the signed ticket. Only captured, unrefunded INR payments for the matching amount and order qualify.
+`/api/celebrations` creates the order at 4900 paise and binds its signed ticket to the exact invitation content. The browser stores up to 12 orders for recovery for 30 days on this device. After checkout the server verifies the signature and [payment status](https://razorpay.com/docs/api/payments/fetch-with-id/). Recovery uses [payments for the original order](https://razorpay.com/docs/api/orders/fetch-payments/) and the signed ticket. Only captured, unrefunded INR payments for the matching amount and order qualify.
 
 The encrypted guest URL contains a snapshot. Anyone with the URL can open the invitation. No database is needed. Clearing site data removes browser recovery. If a customer loses access, verify the transaction and order reference in Razorpay before offering manual help. Rolling Razorpay credentials invalidates old recovery tickets. Already published guest links use the separate invitation secret.
 

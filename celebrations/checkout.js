@@ -1,5 +1,5 @@
-import {designs} from './catalog.js?v=2';
-import {languages} from './languages.js?v=2';
+import {designs} from './catalog.js?v=3';
+import {languages} from './languages.js?v=3';
 
 export async function request(body) {
   const response=await fetch('/api/celebrations',{
@@ -105,7 +105,7 @@ export function checkout(form,readCard) {
       enabled=data.enabled;
       pay.hidden=!!item.paid || !!item.result;
       pay.classList.toggle('unavailable',!enabled);
-      pay.textContent=data.test && enabled?'Razorpay test checkout · ₹99':'Pay ₹99 with Razorpay';
+      pay.textContent=data.test && enabled?'Razorpay test checkout · ₹49':'Pay ₹49 with Razorpay';
       check.hidden=!item.order;
       check.textContent=item.paid?'Get my poster & link':'Check payment';
       if(!enabled)status.textContent='Razorpay checkout is currently unavailable. You can still review your invitation.';

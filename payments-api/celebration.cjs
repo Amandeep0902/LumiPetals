@@ -1,6 +1,6 @@
 const {createHmac, timingSafeEqual, randomBytes} = require('node:crypto');
 
-const amount = 9900;
+const amount = 4900;
 const currency = 'INR';
 const fail = (message, status=400) => { throw Object.assign(new Error(message), {status}); };
 const sign = (secret, data) => createHmac('sha256',secret).update(data).digest('hex');
