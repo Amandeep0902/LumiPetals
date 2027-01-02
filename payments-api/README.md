@@ -4,7 +4,7 @@
 
 Customers buy a 1620 × 2592 JPG poster and a private 3D guest website together for ₹99. They scan the existing Amandeep Nayak UPI QR or save it to their phone, enter ₹99 and send a verification request on WhatsApp. The studio checks each payment manually. Wedding enquiries stay on WhatsApp.
 
-Use Node 22. At the repo root, run `npm ci`, `npm test` and `npm start` to preview the editor. A plain static server cannot render or release an invitation.
+Use Node 22. At the repo root, run `npm ci`, `npm test` and `npm start` to preview the editor. A plain static server cannot render or release an invitation. For a configured local checkout use `node --env-file=/path/to/private.env tools/preview.cjs`. Keep the file outside the site directory. The QR accepts real payments even on localhost. Review, delivery and guest links created on localhost open on that computer only.
 
 ## Activation
 

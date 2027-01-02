@@ -1,4 +1,4 @@
-import {request} from './checkout.js?v=4';
+import {request} from './checkout.js?v=5';
 
 const $=selector=>document.querySelector(selector);
 const token=new URLSearchParams(location.hash.slice(1)).get('review');

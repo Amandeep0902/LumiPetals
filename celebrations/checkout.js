@@ -33,7 +33,7 @@ export function checkout(form,readCard) {
   const ref=$('#reference'),download=$('#download');
   const utr=$('#utr'),prepare=$('#prepare'),send=$('#verify-proof');
   const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-  let current, busy=false, objectUrl, previewOnly=false;
+  let current, busy=false, objectUrl;
 
   function showRecent() {
     const items=recent();
@@ -90,12 +90,13 @@ export function checkout(form,readCard) {
       poster.src='data:image/jpeg;base64,'+data.image;
       await poster.decode();
       $('#website-preview').hidden=JSON.stringify(item.card)!==JSON.stringify(readCard());
-      previewOnly=local && !data.enabled;
-      pay.hidden=!data.enabled && !previewOnly;
-      pay.textContent=previewOnly?'Preview QR screen':item.order?'Resume UPI verification':'Pay ₹99 by UPI QR';
+      pay.hidden=!data.enabled;
+      pay.textContent=item.order?'Resume UPI verification':'Pay ₹99 by UPI QR';
       if(!data.enabled)status.textContent='UPI orders are temporarily unavailable. Please contact the studio before paying.';
       else if(item.order)status.textContent='Already paid? Send your reference without paying again.';
-      else status.textContent='The studio verifies your UPI payment manually on WhatsApp.';
+      else status.textContent=local
+        ? 'This QR sends real money. Order and guest links from this computer are local only.'
+        : 'The studio verifies your UPI payment manually on WhatsApp.';
       $('#export-status').textContent='Review the poster before checkout.';
       modal.showModal();
       modal.scrollTop=0;
@@ -152,24 +153,21 @@ export function checkout(form,readCard) {
     if(busy)return;
     lock(true);
     try {
-      if(!previewOnly && !current.order){
+      if(!current.order){
         current.order=await request({action:'create',card:current.card});
         current.created=Date.now();
       }
-      if(!previewOnly)save(current);
+      save(current);
+      await $('#manual img').decode();
       reference();
       pay.hidden=$('#inclusions').hidden=$('#explain').hidden=true;
-      $('#checkout-title').textContent=previewOnly?'Preview only · Do not pay':'Pay ₹99 by UPI';
-      $('#proof-form').hidden=previewOnly;
-      manual.querySelector('a[download]').hidden=previewOnly;
-      manual.querySelector('p').hidden=previewOnly;
-      manual.querySelector('p:last-child').hidden=previewOnly;
-      status.textContent=previewOnly?'Verification is disabled in this preview.':'Already paid? Send the reference. Do not pay twice.';
+      $('#checkout-title').textContent='Pay ₹99 by UPI';
+      status.textContent='Already paid? Send the reference. Do not pay twice.';
       manual.hidden=false;
       modal.classList.add('paying');
       modal.scrollTop=0;
     }catch(error){
-      status.textContent=error.status?error.message:'Enable browser storage and check your connection before paying.';
+      status.textContent=error.status?error.message:'Could not open the payment QR. Check your connection and browser storage.';
     }finally{lock(false);}
   };
 
