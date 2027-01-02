@@ -1,0 +1,16 @@
+{
+  "name": "lumipetals",
+  "private": true,
+  "engines": {"node": "22.x"},
+  "scripts": {
+    "test": "node tools/check.mjs && node --test payments-api/celebration.test.cjs",
+    "start": "node tools/preview.cjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@fontsource/noto-sans": "^5.2.0",
+    "@fontsource/noto-serif": "^5.2.0",
+    "@fontsource/noto-sans-kannada": "^5.2.0",
+    "@fontsource/noto-sans-devanagari": "^5.2.0"
+  }
+}

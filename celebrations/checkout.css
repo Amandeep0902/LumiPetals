@@ -1,0 +1,51 @@
+.bundle{border-radius:19px;background:#fbf1e9;padding:20px;display:grid;gap:12px;border:1px solid #efdbcb}
+.bundle>div{display:flex;justify-content:space-between;align-items:center;font:24px/1.12 Georgia,serif;gap:8px}
+.bundle strong{font-weight:400}
+.bundle b{font:600 21px system-ui;color:var(--wine)}
+.bundle p,.purchase p{margin:0;font-size:14px;line-height:1.55;color:#704651}
+.bundle button,.purchase button,#orders button,.primary{min-height:46px;border-radius:32px;font:600 15px system-ui}
+.bundle .primary,#checkout .primary{display:block;padding:14px;background:var(--wine);color:white;text-align:center;text-decoration:none;width:100%}
+.primary:hover{filter:brightness(1.15)}
+.bundle #preview-edits{background:#fffbf6}
+#order{text-align:center;background:none;color:var(--wine);font-size:14px;align-self:center}
+#order:hover{text-decoration:underline;background:none}
+#recover,#website-preview,#edit{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+#checkout{width:min(850px,94vw);max-width:none;max-height:94dvh;padding:0;overscroll-behavior:contain}
+#checkout[open]{display:grid;grid-template-columns:1fr 1fr}
+#checkout .proof{display:grid;place-items:center;background:radial-gradient(ellipse at top,#fffbeb,#efd5bd);padding:32px}
+#poster{width:100%;max-height:79dvh;object-fit:contain;box-shadow:0 15px 28px #4c192233;aspect-ratio:5/8}
+#checkout .purchase{padding:50px 30px 30px;display:flex;flex-direction:column;justify-content:center;gap:14px;min-width:0}
+.purchase h2{font:400 36px/1.05 Georgia,serif;margin:0;color:var(--wine)}
+.purchase small{font-size:13px;color:#845263}
+#product{font-weight:600;letter-spacing:.05em}
+#inclusions{border-block:1px solid #ecdace;padding:16px 0 4px}
+#inclusions p{margin-top:5px}
+#status:empty,#reference:empty{display:none}
+#checkout #status{margin:0;font-weight:500}
+#checkout #reference{font-size:12px;overflow-wrap:anywhere}
+#check-payment,#orders button{border:1px solid #d8b6a0;background:#fff8ee;padding:10px}
+#orders button{width:100%;margin-top:8px;overflow-wrap:anywhere}
+#delivery>a#visit{display:block;margin:14px 0}
+#delivery input{width:100%}
+#delivery p{margin-top:14px}
+#checkout button:disabled,.bundle button:disabled{opacity:.55;cursor:wait}
+#checkout #close{position:absolute;top:9px;right:9px;border-radius:50%;background:#fffdf7;box-shadow:0 1px 10px #54121a14}
+.loading main,.loading header{visibility:hidden}
+.loading:before,.invalid-link{display:block;padding:20vh 8vw;text-align:center;font:24px Georgia}
+.loading:before{content:"Opening your invitation…"}
+.legacy #stage:after{content:"LumiPetals · Preview";position:absolute;top:37%;left:50%;transform:translateX(-50%) rotate(-12deg);background:#37112188;color:white;padding:6px 14px;border-radius:40px;white-space:nowrap;pointer-events:none}
+@media(max-width:690px){
+  #checkout[open]{display:block}
+  #checkout #close{position:sticky;float:right;top:6px;margin:6px 6px -50px 0;z-index:1}
+  #checkout .proof{width:100%}
+  #checkout .proof{padding:16px}
+  #poster{width:min(100%,27dvh,275px);height:auto;max-height:none}
+  #checkout .purchase{gap:10px;padding:20px}
+  .purchase h2{font-size:27px}
+  #inclusions strong{display:none}
+  #inclusions p{margin:0}
+  #checkout #status,.purchase p{font-size:13px}
+  #inclusions{padding:10px 0 0}
+  .bundle{padding:16px}
+  .bundle>div{font-size:21px}
+}

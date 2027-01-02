@@ -37,12 +37,12 @@ for (const file of ['redesign.js','index.html','payment-return.js','studio.html'
 assert(read('studio.html').includes('location.replace'))
 for (const design of Object.keys(catalog)) {
   assert(existsSync('celebrations/'+design+'.webp'),design)
-  for(const id of ['en','hi','kn','englikannada','hinglish']){
+  for(const id of ['en','hi','kn','hinglish']){
     const lang=languages[id]
     assert(lang[design][0] && lang[design][1] && lang.age(5).length && lang.baby,design+' '+id)
   }
 }
-for(const path of ['studio.js','gif.js','vendor/gifenc.esm.js','catalog.js','languages.js'])
+for(const path of ['studio.js','checkout.js','catalog.js','languages.js'])
   assert(!read('celebrations/'+path).includes('adsbygoogle'))
 const dir = mkdtempSync(join(tmpdir(),'lumi-check-'))
 try {

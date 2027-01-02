@@ -2,10 +2,32 @@ import {drawAccent} from './accents.js?v=2';
 import {languages} from './languages.js?v=2';
 import {designs, collection} from './catalog.js?v=2';
 
-(() => {
+import {checkout, request} from './checkout.js';
+
+(async () => {
   'use strict';
   const $ = selector => document.querySelector(selector);
   const params = new URLSearchParams(location.search);
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const token = fragment.get('invite');
+  const guest = fragment.has('invite');
+  if (guest) {
+    document.body.classList.add('guest','loading');
+    try {
+      const {card} = await request({action:'guest',token});
+      params.set('design',card.key);
+      params.set('lang',card.lang);
+      for(const [k,v] of Object.entries(card))fragment.set(k,v);
+    } catch {
+      document.body.classList.remove('loading');
+      const error = document.createElement('p');
+      error.className='invalid-link';
+      error.textContent='This invitation could not be opened. Please reload or ask the host for the complete link.';
+      document.body.replaceChildren(error);
+      return;
+    }
+    document.body.classList.remove('loading');
+  }
   const requested = params.get('design');
   const language = $('#language');
   language.value = Object.hasOwn(languages,params.get('lang')) ? params.get('lang') : 'en';
@@ -23,17 +45,15 @@ import {designs, collection} from './catalog.js?v=2';
   door.classList.replace('left','right');
   $('.book').append(door);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const payload = new URLSearchParams(location.hash.slice(1));
-  const guest = payload.has('guest');
-  // Pasting a guest link into the matching editor tab changes only its fragment.
+  const payload = fragment;
+  // Unsigned links from the old editor remain readable as previews only.
+  const legacy = !guest && payload.has('guest');
+  document.body.classList.toggle('legacy',legacy);
   window.addEventListener('hashchange', () => {
-    if (guest || new URLSearchParams(location.hash.slice(1)).has('guest')) location.reload();
+    if (guest || legacy || /(?:#|&)(invite|guest)=/.test(location.hash)) location.reload();
   });
   const setText = (selector, value) => document.querySelectorAll(selector).forEach(el => el.textContent = value);
   const urlFor = design => new URL('?design=' + design + '&lang=' + language.value, location.href);
-  const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-
-  // The form is local to this tab. Only an explicit share creates a guest URL.
   const example = new Date();
   example.setDate(example.getDate() + 35 + (6 - example.getDay()));
   const sampleDay = [example.getFullYear(),example.getMonth()+1,example.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
@@ -48,18 +68,18 @@ import {designs, collection} from './catalog.js?v=2';
   const inputs=[person,years,day,hour,venue,note,palette,lettering];
   const undo=[],redo=[];
   let draft;
-  if (!guest) {
+  if (!guest && !legacy) {
     try { draft=JSON.parse(sessionStorage.getItem(draftKey)); } catch {}
   }
   for (const field of [person, years, day, hour, venue]) {
-    let value = guest && payload.get(field.name);
+    let value = (guest || legacy) && payload.get(field.name);
     field.value = value ? value.trim().slice(0,field.maxLength > 0 ? field.maxLength : 10) : '';
     if (!field.value || !field.validity.valid) field.value = sample[field.name];
   }
   function applyChoice(select,value){
     if([...select.options].some(option=>option.value===value))select.value=value;
   }
-  if (guest) {
+  if (guest || legacy) {
     note.value=(payload.get('message')||'').trim().slice(0,note.maxLength);
     applyChoice(palette,payload.get('palette'));
     applyChoice(lettering,payload.get('lettering'));
@@ -115,13 +135,13 @@ import {designs, collection} from './catalog.js?v=2';
     $('#calendar').disabled = !validDate;
     const design = designs[key];
     const message = [
-      'Hi LumiPetals! I’d like to order the ' + design.title + ' 3D ' + occasion.toLowerCase() + ' invitation (' + design.code + ').',
+      'Hi LumiPetals! I need help with the ' + design.title + ' 3D ' + occasion.toLowerCase() + ' invitation (' + design.code + ').',
       'Language: ' + copy.label,
       'Style: ' + palette.selectedOptions[0].text + ' · ' + lettering.selectedOptions[0].text,
       $('.line').textContent,
       'For ' + name + (!shower && age ? ', turning ' + age : ''),
       validDate ? dateText() : '', place,
-      'Could you share the price and delivery time?'
+      'Could you help me with the ₹99 poster and website bundle?'
     ].join('\n');
     $('#order').href = 'https://wa.me/918722890691?text=' + encodeURIComponent(message);
   }
@@ -151,12 +171,12 @@ import {designs, collection} from './catalog.js?v=2';
     $('#undo').disabled=!undo.length;
     $('#redo').disabled=!redo.length;
     if(guest)return;
-    let status='Draft saved in this tab. Download a GIF or share a 3D link.';
+    let status='Draft saved in this tab. Preview both before paying.';
     try{
       const values=Object.fromEntries([...edited].map(i=>[i.name,i.value]));
       sessionStorage.setItem(draftKey,JSON.stringify({values}));
-    }catch{status='Storage unavailable. Download a GIF or copy your link before closing.'}
-    if(!$('#gif').disabled)$('#export-status').textContent=status;
+    }catch{status='Keep this tab open to save your edits.'}
+    $('#export-status').textContent=status;
   }
   function checkpoint(target){
     if(!target || target!==lastInput || Date.now()-lastTime>600){
@@ -200,7 +220,7 @@ import {designs, collection} from './catalog.js?v=2';
     if (!guest && !edited.has(person)) person.value = next.sample[Number(shower)];
     if (!guest && !edited.has(venue)) venue.value = next.sample[2];
     const url = urlFor(key);
-    if (guest) {url.hash = location.hash;url.searchParams.set('view','guest')}
+    if (guest) url.hash = location.hash;
     history.replaceState(null,'',url);
     localise();
     if(!guest)remember();
@@ -280,7 +300,8 @@ import {designs, collection} from './catalog.js?v=2';
     update();remember();
   };
   $('#preview-edits').onclick=()=>{
-    openCard(true);
+    if (!form.reportValidity()) return;
+    openCard(false);
     $('#expand').click();
     $('#expand').focus({preventScroll:true});
   };
@@ -303,7 +324,7 @@ import {designs, collection} from './catalog.js?v=2';
   };
   toggle.onclick = () => openCard(!stage.classList.contains('opened'));
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || $('dialog').open) return;
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]') || document.querySelector('.razorpay-container')) return;
     if (stage.classList.contains('opened')) {
       openCard(false);
       toggle.focus({preventScroll:true});
@@ -318,70 +339,12 @@ import {designs, collection} from './catalog.js?v=2';
     window.scrollTo(0,expanded?0:editorTop);
   };
   $('#order').onclick = e => { if (!form.reportValidity()) e.preventDefault(); };
-  $('#gif').onclick = async e => {
-    if (!form.reportValidity()) return;
-    const button = e.currentTarget;
-    const status = $('#export-status');
-    const style = getComputedStyle(stage);
-    // Freeze one consistent version even if the editor changes during encoding.
-    const card = {
-      key, lang:language.value, colors:designs[key].colors, effect:designs[key].effect, lettering:lettering.value,
-      greeting:$('.salutation').textContent, name:person.value.trim(),
-      subtitle:$('.subtitle').textContent, line:$('.line').textContent,
-      date:dateText(), venue:venue.value.trim(),
-      paper:style.getPropertyValue('--card').trim(), ink:style.getPropertyValue('--ink').trim(),
-      gold:style.getPropertyValue('--gold').trim()
-    };
-    const exported=current;
-    button.disabled = true;
-    status.textContent = 'Preparing animation…';
-    try {
-      const {createGIF} = await import('./gif.js');
-      const blob = await createGIF(card, n => { status.textContent = 'Creating your GIF… ' + n + '%'; });
-      if(exported!==current){
-        status.textContent='Your details changed during export. Download again for the latest version.';
-        return;
-      }
-      const download = document.createElement('a');
-      download.href = URL.createObjectURL(blob);
-      download.download = 'LumiPetals-' + card.key + '-' + card.lang + '.gif';
-      download.textContent = 'Save GIF again';
-      status.replaceChildren('Your GIF is ready. ',download);
-      download.click();
-      setTimeout(() => {
-        URL.revokeObjectURL(download.href);
-        if (download.isConnected) status.textContent = 'Download a GIF or share a 3D invitation link.';
-      },120000);
-    } catch (error) {
-      console.error(error);
-      status.textContent = 'Could not create the GIF. Reload and try again, or share the link.';
-    } finally {
-      button.disabled = false;
-    }
-  };
-  form.onsubmit = e => {
-    e.preventDefault();
-    const url = urlFor(key);
-    const details = new URLSearchParams(new FormData(form));
-    details.set('guest','1');
-    url.searchParams.set('view','guest');
-    url.hash = details;
-    $('#visit').href = $('#url').value = url.href;
-    $('#send-link').hidden = local;
-    if (!local) $('#send-link').href = 'https://wa.me/?text=' + encodeURIComponent(copy.invite + '\n' + url.href);
-    $('#status').textContent = local ? 'This preview link works on this computer only. Download the GIF to send it now.' : '';
-    $('dialog').showModal();
-  };
-  $('#close').onclick = () => $('dialog').close();
-  $('#copy').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText($('#url').value);
-      $('#status').textContent = local ? 'Local preview copied. It opens only on this computer.' : 'Guest link copied.';
-    } catch {
-      $('#url').select();
-      $('#status').textContent = 'Copy the selected link to share it.';
-    }
-  };
+  if (!guest) checkout(form, () => {
+    const style=getComputedStyle(stage);
+    const color = prop => style.getPropertyValue(prop).trim();
+    return {key,lang:language.value,...Object.fromEntries(new FormData(form)),
+      paper:color('--card'),ink:color('--ink'),gold:color('--gold')};
+  });
 
   // Calendar entries use UTC so guests see the right instant outside India.
   $('#calendar').onclick = () => {

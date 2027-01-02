@@ -51,3 +51,7 @@ voyages.css
 voyages.jpg
 voyages.js
 weddings.jpg
+/celebrations/gif.js
+/celebrations/vendor/gifenc.esm.js
+/payments-api/celebration.test.cjs
+/tools/preview.cjs
