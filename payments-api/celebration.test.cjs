@@ -1,12 +1,52 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
+const {createHmac}=require('node:crypto');
+const {gateway}=require('./celebration.cjs');
 const {invitation,guestLinks}=require('./invitation.cjs');
 const {render}=require('./poster.cjs');
 const {loadImage}=require('@napi-rs/canvas');
 
+const env={RAZORPAY_KEY_ID:'rzp_test_local',RAZORPAY_KEY_SECRET:'fake-for-local-tests'};
 const card=invitation({key:'dino',lang:'en',years:'5',person:'Aarav',day:'2027-07-21',hour:'15:00',
   venue:'Lotus Gardens',message:'Join the parade!',palette:'original',lettering:'classic',
   paper:'#fffdfa',ink:'#421d31',gold:'#a56530'});
+const payment={id:'pay_unique',order_id:'order_unique',amount:9900,currency:'INR',amount_refunded:0,refund_status:null,captured:true,status:'captured'};
+const result={razorpay_order_id:payment.order_id,razorpay_payment_id:payment.id,
+  razorpay_signature:createHmac('sha256',env.RAZORPAY_KEY_SECRET).update('order_unique|pay_unique').digest('hex')};
+
+function fixture(change={}) {
+  return gateway(env,async(url,options)=>{
+    if(options.method==='POST') {
+      assert.equal(url,'https://api.razorpay.com/v1/orders');
+      const data=JSON.parse(options.body);
+      assert.equal(data.amount,9900);
+      assert.equal(data.currency,'INR');
+      assert(!options.body.includes(card.person)&&!options.body.includes(card.venue));
+      return Response.json({...data,id:'order_unique'});
+    }
+    const record={...payment,...change};
+    if(url.endsWith('/orders/order_unique/payments'))return Response.json({items:[record]});
+    assert(url.endsWith('/payments/pay_unique'));
+    return Response.json(record);
+  });
+}
+
+test('only a verified captured payment releases the exact paid invitation',async()=>{
+  const pay=fixture(),order=await pay.create(card);
+  assert.equal(await pay.verify(card,order,result),payment.id);
+  assert.equal(await pay.verify(card,order),payment.id);
+  assert(!JSON.stringify(order).includes(env.RAZORPAY_KEY_SECRET));
+  for(const edit of [{person:'Other'},{lang:'hi'},{key:'train'},{venue:'Elsewhere'}])
+    await assert.rejects(pay.verify({...card,...edit},order,result),{status:403});
+  await assert.rejects(pay.verify(card,{...order,id:'order_another'},result),{status:403});
+  await assert.rejects(pay.verify(card,order,{...result,razorpay_signature:'0'.repeat(64)}),{status:403});
+  for(const problem of [{amount:1},{currency:'USD'},{order_id:'order_fake'},{amount_refunded:1},
+    {status:'refunded'},{captured:false},{status:'authorized'},{status:'failed'}]){
+    await assert.rejects(fixture(problem).verify(card,order,result));
+    await assert.rejects(fixture(problem).verify(card,order));
+  }
+  await assert.rejects(gateway({}).create(card),{status:503});
+});
 test('invalid fields and wedding templates are rejected',()=>{
   for(const edit of [{key:'LP-01'},{key:'../file'},{key:'constructor'},{lang:'missing'},{years:'0'},{person:''},
     {day:'2027-02-30'},{hour:'24:30'},{palette:'blue'},{ink:'invalid'},{message:'a'.repeat(66)}])
@@ -37,48 +77,43 @@ test('both occasions render watermarked proofs and high resolution JPGs',async()
   }
 });
 
-test('UPI proof, staff approval, delivery and guest links cannot substitute for each other',async t=>{
+test('API separates environments and requires payment before guest publication',async t=>{
   const checkout=require('../api/celebrations.js');
   const old={...process.env};
   t.after(()=>{
-    for (const key of ['LUMI_INVITE_SECRET','LUMI_STUDIO_PASSWORD']){
+    for (const key of [...Object.keys(env),'VERCEL_ENV','LUMI_INVITE_SECRET']){
       if(old[key]===undefined)delete process.env[key];else process.env[key]=old[key];
     }
   });
-  const password='example-studio-password-for-testing';
-  const utr='123456789012';
-  process.env.LUMI_INVITE_SECRET='test-only-invitation-secret-32-characters';
-  delete process.env.LUMI_STUDIO_PASSWORD;
+  Object.assign(process.env,env,{LUMI_INVITE_SECRET:'demo-invitation-key-for-test-only',VERCEL_ENV:'production'});
   const send=async body=>{
     const res={setHeader(){},status(code){this.code=code;return this;},json(data){this.body=data;}};
     await checkout({method:'POST',headers:{'content-type':'application/json'},body},res);
     return res;
   };
   assert.equal((await send({action:'create',card})).code,503);
-  process.env.LUMI_STUDIO_PASSWORD=password;
+  process.env.VERCEL_ENV='preview';
+  process.env.RAZORPAY_KEY_ID='rzp_live_demo';
+  assert.equal((await send({action:'create',card})).code,503);
+  Object.assign(process.env,env);
+  for (const action of ['inspect','submit','approve']) {
+    assert.equal((await send({action,card,confirmed:true,amount:9900})).code,400);
+  }
   const proof=await send({action:'preview',card});
   assert.equal(proof.body.enabled,true);
   assert.equal(proof.body.token,undefined);
-  const order=(await send({action:'create',card})).body;
-  assert.equal((await send({action:'submit',token:order.token,utr:'12'})).code,400);
-  const {token}=(await send({action:'submit',token:order.token,utr})).body;
-  assert(!token.includes(utr));
-  for(const invalid of [order.token,token]){
-    assert.equal((await send({action:'redeem',token:invalid})).code,404);
-    assert.equal((await send({action:'guest',token:invalid})).code,404);
-  }
-  assert.equal((await send({action:'inspect',token})).code,403);
-  assert.equal((await send({action:'inspect',token,password})).body.utr,utr);
-  const approve={action:'approve',token,utr,amount:9900,confirmed:true,password};
-  for(const edit of [{password:'wrong'},{confirmed:false},{utr:'111111111111'},{amount:1},{token:order.token}])
-    assert((await send({...approve,...edit})).code>=400);
-  const release=await send(approve);
-  assert.equal(release.code,200);
-  assert.equal((await send({action:'guest',token:release.body.token})).code,404);
-  const paid=await send({action:'redeem',token:release.body.token,card:{...card,person:'Other'}});
+  assert.equal((await send({action:'redeem',card})).code,403);
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    if(options.method==='POST')return Response.json({...JSON.parse(options.body),id:payment.order_id});
+    return Response.json(payment);
+  });
+  const {body:order}=await send({action:'create',card,amount:1});
+  assert.equal(order.amount,9900);
+  assert.equal(order.key,env.RAZORPAY_KEY_ID);
+  assert.equal(order.currency,'INR');
+  assert.equal(order.test,true);
+  const paid=await send({action:'redeem',order,result,card});
   assert.equal(paid.code,200);
-  assert.equal(paid.body.id,order.id);
-  assert.equal((await send({action:'redeem',token:paid.body.token})).code,404);
   assert.equal((await loadImage(Buffer.from(paid.body.image,'base64'))).width,1620);
   assert.deepEqual((await send({action:'guest',token:paid.body.token})).body.card,card);
 });

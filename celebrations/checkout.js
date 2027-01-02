@@ -11,7 +11,23 @@ export async function request(body) {
   return data;
 }
 
-const storage='lp-qr-orders-v1';
+let sdk;
+function razorpay() {
+  if(window.Razorpay)return Promise.resolve();
+  if(!sdk)sdk=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://checkout.razorpay.com/v1/checkout.js';
+    script.onload=()=>window.Razorpay?resolve():reject(new Error('Checkout unavailable'));
+    script.onerror=reject;
+    const timer=setTimeout(()=>{script.remove();reject(new Error('Checkout timed out'));},18000);
+    script.addEventListener('load',()=>clearTimeout(timer));
+    script.addEventListener('error',()=>clearTimeout(timer));
+    document.head.append(script);
+  }).catch(err=>{sdk=null;throw err;});
+  return sdk;
+}
+
+const storage='lp-orders-v1';
 function recent() {
   try {
     const items=JSON.parse(localStorage.getItem(storage)||'[]');
@@ -28,22 +44,21 @@ function save(item) {
 
 export function checkout(form,readCard) {
   const $=selector=>document.querySelector(selector);
-  const modal=$('#checkout'), pay=$('#pay'),manual=$('#manual'),review=$('#review');
+  const modal=$('#checkout'), pay=$('#pay'),check=$('#check-payment'),review=$('#review');
   const status=$('#status'),poster=$('#poster'),recover=$('#recover');
   const ref=$('#reference'),download=$('#download');
-  const utr=$('#utr'),prepare=$('#prepare'),send=$('#verify-proof');
-  const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-  let current, busy=false, objectUrl;
+  let current, busy=false, objectUrl, enabled=false;
 
   function showRecent() {
     const items=recent();
     recover.hidden=!items.length;
-    if(items.length)recover.textContent='Resume recent orders ('+items.length+')';
+    if(items.length)recover.textContent='Check recent orders ('+items.length+')';
   }
   showRecent();
   function lock(state) {
     busy=state;
-    for(const el of [pay,prepare,utr,review,recover,$('#edit'),$('#close'),$('#website-preview')])el.disabled=state;
+    for(const el of [pay,check,review,recover,$('#edit'),$('#close'),$('#website-preview')])el.disabled=state;
+    pay.disabled=check.disabled=state||!enabled;
   }
   modal.oncancel=e=>{if(busy)e.preventDefault();};
   $('#edit').onclick=$('#close').onclick=()=>modal.close();
@@ -61,10 +76,7 @@ export function checkout(form,readCard) {
     ref.textContent=current.order?'Order '+current.order.id:'';
   }
   function clear() {
-    $('#delivery').hidden=manual.hidden=pay.hidden=send.hidden=true;
-    modal.classList.remove('paying');
-    utr.value='';
-    prepare.hidden=false;
+    $('#delivery').hidden=check.hidden=pay.hidden=true;
     $('#inclusions').hidden=$('#explain').hidden=$('#edit').hidden=false;
     $('#website-preview').hidden=false;
     $('#checkout-title').textContent='Check your invitation';
@@ -90,13 +102,15 @@ export function checkout(form,readCard) {
       poster.src='data:image/jpeg;base64,'+data.image;
       await poster.decode();
       $('#website-preview').hidden=JSON.stringify(item.card)!==JSON.stringify(readCard());
-      pay.hidden=!data.enabled;
-      pay.textContent=item.order?'Resume UPI verification':'Pay ₹99 by UPI QR';
-      if(!data.enabled)status.textContent='UPI orders are temporarily unavailable. Please contact the studio before paying.';
-      else if(item.order)status.textContent='Already paid? Send your reference without paying again.';
-      else status.textContent=local
-        ? 'This QR sends real money. Order and guest links from this computer are local only.'
-        : 'The studio verifies your UPI payment manually on WhatsApp.';
+      enabled=data.enabled;
+      pay.hidden=!!item.paid || !!item.result;
+      pay.classList.toggle('unavailable',!enabled);
+      pay.textContent=data.test && enabled?'Razorpay test checkout · ₹99':'Pay ₹99 with Razorpay';
+      check.hidden=!item.order;
+      check.textContent=item.paid?'Get my poster & link':'Check payment';
+      if(!enabled)status.textContent='Razorpay checkout is currently unavailable. You can still review your invitation.';
+      else if(item.order)status.textContent='Check your previous payment before trying again.';
+      else if(data.test)status.textContent='Razorpay test mode. No real money will be charged.';
       $('#export-status').textContent='Review the poster before checkout.';
       modal.showModal();
       modal.scrollTop=0;
@@ -125,10 +139,7 @@ export function checkout(form,readCard) {
   };
 
   function deliver(data) {
-    const card=data;
-    current={card};
-    clear();
-    if(!modal.open)modal.showModal();
+    const {card}=current;
     const bytes=Uint8Array.from(atob(data.image),c=>c.charCodeAt(0));
     objectUrl=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));
     download.href=poster.src=objectUrl;
@@ -138,75 +149,92 @@ export function checkout(form,readCard) {
     link.hash='invite='+data.token+'&v=1';
     $('#url').value=$('#visit').href=link.href;
     $('#send-link').href='https://wa.me/?text='+encodeURIComponent(languages[card.lang].invite+'\n'+link.href);
-    $('#send-link').hidden=local;
+    $('#send-link').hidden=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
     $('#checkout-title').textContent='Your invitation is ready';
     $('#delivery').hidden=false;
-    $('#explain').hidden=$('#edit').hidden=$('#inclusions').hidden=pay.hidden=manual.hidden=true;
+    $('#explain').hidden=$('#edit').hidden=$('#inclusions').hidden=pay.hidden=check.hidden=true;
     status.textContent='Payment verified. If the download didn’t start, tap below. Save your website link too.';
-    ref.textContent='Order '+data.id;
+    ref.textContent='Payment '+data.payment;
     download.click();
     download.focus({preventScroll:true});
     modal.scrollTop=0;
   }
 
-  pay.onclick=async()=>{
-    if(busy)return;
+  async function redeem(result) {
     lock(true);
+    if(!modal.open)modal.showModal();
+    pay.hidden=check.hidden=true;
+    status.textContent='Checking payment and preparing your files…';
+    if(result) {
+      current.result=result;
+      try {save(current);} catch {}
+    }
     try {
-      if(!current.order){
+      let data;
+      for(let attempt=0;attempt<3;attempt++){
+        try {
+          data=await request({action:'redeem',card:current.card,order:current.order,result});
+          break;
+        } catch(error) {
+          if(error.status!==409||attempt===2||!result)throw error;
+          await new Promise(resolve=>setTimeout(resolve,1600));
+        }
+      }
+      current.paid=true;
+      delete current.result;
+      try {save(current);} catch {}
+      deliver(data);
+    } catch(error) {
+      check.hidden=false;
+      // A cancelled or failed attempt can be retried using the same order.
+      pay.hidden=!!current.result || !!current.paid || error.status!==409;
+      status.textContent=error.status?error.message:'Could not confirm your download. Check payment again without paying twice.';
+    } finally {lock(false);}
+  }
+  check.onclick=()=>redeem();
+
+  pay.onclick=async()=>{
+    if(busy||!enabled)return;
+    lock(true);
+    status.textContent='Opening secure checkout…';
+    try {
+      await razorpay();
+      if(!current.order) {
         current.order=await request({action:'create',card:current.card});
         current.created=Date.now();
       }
+      // Keep the exact order and invitation for recovery before accepting payment.
       save(current);
-      await $('#manual img').decode();
       reference();
-      pay.hidden=$('#inclusions').hidden=$('#explain').hidden=true;
-      $('#checkout-title').textContent='Pay ₹99 by UPI';
-      status.textContent='Already paid? Send the reference. Do not pay twice.';
-      manual.hidden=false;
-      modal.classList.add('paying');
-      modal.scrollTop=0;
-    }catch(error){
-      status.textContent=error.status?error.message:'Could not open the payment QR. Check your connection and browser storage.';
-    }finally{lock(false);}
+      const order=current.order;
+      let returned=false;
+      const checkout=new window.Razorpay({
+        key:order.key,order_id:order.id,amount:order.amount,currency:order.currency,
+        name:'LumiPetals',description:'Invitation poster + 3D website · '+designs[current.card.key].code,
+        theme:{color:'#6c1b36'},
+        handler:response=>{
+          if(returned)return;
+          returned=true;
+          redeem(response);
+        },
+        modal:{ondismiss:()=>{
+          if(returned)return;
+          returned=true;
+          lock(false);
+          check.hidden=false;
+          status.textContent='Checkout closed. If debited, check your payment before trying again.';
+          if(!modal.open)modal.showModal();
+        }}
+      });
+      // Razorpay overlays the document, so release the native modal top layer first.
+      modal.close();
+      checkout.open();
+    } catch(error) {
+      lock(false);
+      if(!modal.open)modal.showModal();
+      status.textContent=error.status?error.message:'Checkout could not open. Enable browser storage and check your connection.';
+    }
   };
-
-  utr.oninput=()=>{
-    send.hidden=true;
-    send.removeAttribute('href');
-    prepare.hidden=false;
-  };
-  $('#proof-form').onsubmit=async e=>{
-    e.preventDefault();
-    if(busy||!current.order)return;
-    lock(true);
-    try {
-      const reference=utr.value.trim().toUpperCase();
-      const proof=await request({action:'submit',token:current.order.token,utr:reference});
-      const link=new URL('/celebrations/verify.html',location.origin);
-      link.hash='review='+proof.token+'&v=1';
-      const message=['Hi LumiPetals, please verify my ₹99 UPI payment for the poster and 3D website.',
-        'Order '+proof.id+' · '+orderLabel(current),'UPI reference '+reference,
-        'Studio review link',link.href].join('\n');
-      send.href='https://api.whatsapp.com/send?phone=918722890691&text='+encodeURIComponent(message);
-      send.hidden=false;
-      prepare.hidden=true;
-      status.textContent='Your draft is ready. Tap Send for verification and send it in WhatsApp.';
-      send.focus();
-    }catch(error){
-      status.textContent=error.status?error.message:'Could not prepare your message. Keep your receipt and try again.';
-    }finally{lock(false);}
-  };
-
-  const fragment=new URLSearchParams(location.hash.slice(1));
-  if(fragment.has('delivery')){
-    lock(true);
-    $('#export-status').textContent='Opening your approved invitation…';
-    request({action:'redeem',token:fragment.get('delivery')}).then(deliver).catch(()=>{
-      $('#export-status').textContent='Could not open the delivery link. Please try again or contact the studio.';
-      $('#export-status').scrollIntoView({block:'center'});
-    }).finally(()=>lock(false));
-  }
 
   $('#copy').onclick=async()=>{
     try {await navigator.clipboard.writeText($('#url').value);status.textContent='Guest link copied.';}

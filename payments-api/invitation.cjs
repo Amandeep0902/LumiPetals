@@ -29,14 +29,13 @@ function invitation(data) {
 }
 
 // A guest URL contains only an authenticated, encrypted snapshot. It isn't a payment receipt.
-function sealedLinks(secret, purpose) {
+function guestLinks(secret) {
   const enabled = typeof secret==='string' && secret.trim().length>=32;
   const key = enabled && createHash('sha256').update(secret.trim()).digest();
   function publish(card) {
     if(!key)fail('Website publishing is unavailable.',503);
     const nonce=randomBytes(12);
     const cipher=createCipheriv('aes-256-gcm',key,nonce);
-    if(purpose)cipher.setAAD(Buffer.from(purpose));
     const bytes=Buffer.concat([nonce,cipher.update(JSON.stringify(card)),cipher.final(),cipher.getAuthTag()]);
     return 'v1.'+bytes.toString('base64url');
   }
@@ -46,14 +45,11 @@ function sealedLinks(secret, purpose) {
     try {
       const bytes=Buffer.from(token.slice(3),'base64url');
       const decipher=createDecipheriv('aes-256-gcm',key,bytes.subarray(0,12));
-      if(purpose)decipher.setAAD(Buffer.from(purpose));
       decipher.setAuthTag(bytes.subarray(-16));
       const data=Buffer.concat([decipher.update(bytes.subarray(12,-16)),decipher.final()]);
-      const value=JSON.parse(data.toString());
-      return purpose ? value : invitation(value);
+      return invitation(JSON.parse(data.toString()));
     } catch {fail('Invalid invitation link.',404);}
   }
   return {enabled,publish,open};
 }
-const guestLinks=secret=>sealedLinks(secret,'');
-module.exports={invitation,guestLinks,sealedLinks};
+module.exports={invitation,guestLinks};

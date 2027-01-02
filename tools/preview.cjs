@@ -25,6 +25,7 @@ function server(){
         res.json=data=>{res.setHeader('Content-Type','application/json');res.end(JSON.stringify(data));};
         return await checkout(req,res);
       }
+      if(['/razorpay.png','/qr.js'].includes(pathname.toLowerCase()))return res.writeHead(404).end();
       if(req.method!=='GET'||/[\\:]/.test(pathname)||pathname.split('/').some(p=>p.startsWith('.'))||
          /^\/(node_modules|api|payments-api|tools)(\/|$)/i.test(pathname))return res.writeHead(404).end();
       let file=path.resolve(root,'.'+pathname);

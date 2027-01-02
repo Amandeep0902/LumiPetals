@@ -9,8 +9,8 @@
   <link rel="icon" href="/lp.svg">
   <link rel="stylesheet" href="/celebrations/occasions.css?v=2">
   <link rel="stylesheet" href="/celebrations/studio.css?v=3">
-  <link rel="stylesheet" href="/celebrations/checkout.css?v=4">
-  <script type="module" src="/celebrations/studio.js?v=5"></script>
+  <link rel="stylesheet" href="/celebrations/checkout.css?v=6">
+  <script type="module" src="/celebrations/studio.js?v=6"></script>
   <script defer src="/studio-contact.js"></script>
 </head>
 <body data-design="carousel">
@@ -118,11 +118,11 @@
     </div>
     <div class="bundle">
       <div><strong>Poster + 3D website</strong><b>₹99</b></div>
-      <p>Pay by UPI. The studio checks your payment before sending your poster and website on WhatsApp.</p>
+      <p>Pay once with Razorpay. Your poster downloads automatically and your private guest link appears after payment confirmation.</p>
       <button type="button" id="preview-edits">Preview 3D website ↗</button>
       <button type="submit" id="review" class="primary">Preview poster &amp; checkout →</button>
       <p class="info" id="export-status" role="status">Check your invitation in your chosen language before paying.</p>
-      <button type="button" id="recover" hidden>Resume a recent order</button>
+      <button type="button" id="recover" hidden>Check a recent order</button>
     </div>
     <a id="order" target="_blank" rel="noopener noreferrer">Need help? Ask on WhatsApp ↗</a>
   </form>
@@ -139,22 +139,9 @@
       <p>1620 × 2592 JPG poster<br>Shareable 3D invitation website</p>
       <button id="website-preview">View 3D preview ↗</button>
     </div>
-    <section id="manual" hidden>
-      <p>Scan the code or save it and open it in your UPI app. Enter <strong>₹99</strong> and confirm the recipient is <strong>Amandeep Nayak</strong>.</p>
-      <div class="qr-crop"><img src="/razorpay.png" alt="Amandeep Nayak’s UPI QR code"></div>
-      <a href="/razorpay.png" download="LumiPetals-UPI.png">Save QR code</a>
-      <form id="proof-form">
-        <label>UPI transaction reference (UTR)
-          <input id="utr" required minlength="8" maxlength="35" pattern="[a-zA-Z0-9\-]{8,35}" autocomplete="off" placeholder="From your successful payment">
-        </label>
-        <button type="submit" id="prepare" class="primary">Prepare WhatsApp message</button>
-      </form>
-      <a id="verify-proof" class="primary" target="_blank" rel="noopener noreferrer" hidden>Send for verification ↗</a>
-      <p>Send the draft to the studio on WhatsApp. After checking the credit, the studio will reply with your private download link. Never share your PIN or OTP.</p>
-    </section>
     <p role="status" id="status"></p>
-    <button id="pay" class="primary" hidden>Pay ₹99 by UPI QR</button>
-
+    <button id="pay" class="primary" hidden>Pay ₹99 with Razorpay</button>
+    <button id="check-payment" hidden>Check payment</button>
     <button id="edit">Back to editing</button>
     <div id="delivery" hidden>
       <a id="download" class="primary">Download poster</a>
