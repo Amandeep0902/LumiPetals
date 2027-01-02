@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Studio payment review | LumiPetals</title>
+<link rel="stylesheet" href="/celebrations/studio.css?v=3">
+<link rel="stylesheet" href="/celebrations/checkout.css?v=4">
+<script type="module" src="/celebrations/verify.js"></script>
+<style>
+  body{padding:5vh 16px;background:#f9f0e6}
+  .review{background:#fffcf7;max-width:520px;padding:26px;margin:auto;border-radius:22px}
+  h1{font:32px Georgia;margin:12px 0}
+  form,label{display:grid;gap:10px;font-size:15px}
+  form{margin:20px 0}
+  img{display:block;max-width:100%;width:192px;margin:12px auto}
+  input[type=checkbox]{height:22px;width:22px}
+  label.confirm{grid-template-columns:auto 1fr}
+  strong{overflow-wrap:anywhere}
+  #result{color:#842535}
+</style>
+</head>
+<body>
+<div class="review">
+  <small>LUMIPETALS · STUDIO ONLY</small>
+  <h1>Review ₹99 UPI payment</h1>
+  <p>Check the website address before signing in. Only use the official LumiPetals domain. Never send the studio password in a chat.</p>
+  <form id="login">
+    <label>Studio password<input id="password" required type="password" autocomplete="current-password"></label>
+    <button class="primary">Review order</button>
+  </form>
+  <form id="confirm" hidden>
+    <strong id="details"></strong>
+    <img id="preview" alt="Customer invitation preview">
+    <p>A message or screenshot is not proof of payment. Find the actual credit in the receiving account and check your order register for duplicate references.</p>
+    <label>Reference from the credited payment<input id="received" required autocomplete="off" maxlength="35"></label>
+    <label class="confirm"><input id="verified" type="checkbox" required>I verified a successful ₹99 credit to Amandeep Nayak and recorded this reference against this order only.</label>
+    <button class="primary">Approve and create delivery link</button>
+  </form>
+  <p id="result" role="status"></p>
+  <section id="done" hidden>
+    <p>Send this link privately in the original customer chat. The customer can download the poster and copy their guest website link.</p>
+    <input id="link" readonly aria-label="Private delivery link">
+    <button class="primary" id="copy-link">Copy customer message</button>
+  </section>
+</div>
+</body>
+</html>

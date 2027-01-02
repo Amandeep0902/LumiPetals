@@ -2,7 +2,7 @@ import {drawAccent} from './accents.js?v=2';
 import {languages} from './languages.js?v=2';
 import {designs, collection} from './catalog.js?v=2';
 
-import {checkout, request} from './checkout.js';
+import {checkout, request} from './checkout.js?v=4';
 
 (async () => {
   'use strict';
@@ -50,7 +50,7 @@ import {checkout, request} from './checkout.js';
   const legacy = !guest && payload.has('guest');
   document.body.classList.toggle('legacy',legacy);
   window.addEventListener('hashchange', () => {
-    if (guest || legacy || /(?:#|&)(invite|guest)=/.test(location.hash)) location.reload();
+    if (guest || legacy || fragment.has('delivery') || /(?:#|&)(invite|guest|delivery)=/.test(location.hash)) location.reload();
   });
   const setText = (selector, value) => document.querySelectorAll(selector).forEach(el => el.textContent = value);
   const urlFor = design => new URL('?design=' + design + '&lang=' + language.value, location.href);
@@ -324,7 +324,7 @@ import {checkout, request} from './checkout.js';
   };
   toggle.onclick = () => openCard(!stage.classList.contains('opened'));
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || document.querySelector('dialog[open]') || document.querySelector('.razorpay-container')) return;
+    if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
     if (stage.classList.contains('opened')) {
       openCard(false);
       toggle.focus({preventScroll:true});
