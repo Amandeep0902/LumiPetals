@@ -10,7 +10,7 @@ const env={RAZORPAY_KEY_ID:'rzp_test_local',RAZORPAY_KEY_SECRET:'fake-for-local-
 const card=invitation({key:'dino',lang:'en',years:'5',person:'Aarav',day:'2027-07-21',hour:'15:00',
   venue:'Lotus Gardens',message:'Join the parade!',palette:'original',lettering:'classic',
   paper:'#fffdfa',ink:'#421d31',gold:'#a56530'});
-const payment={id:'pay_unique',order_id:'order_unique',amount:9900,currency:'INR',amount_refunded:0,refund_status:null,captured:true,status:'captured'};
+const payment={id:'pay_unique',order_id:'order_unique',amount:4900,currency:'INR',amount_refunded:0,refund_status:null,captured:true,status:'captured'};
 const result={razorpay_order_id:payment.order_id,razorpay_payment_id:payment.id,
   razorpay_signature:createHmac('sha256',env.RAZORPAY_KEY_SECRET).update('order_unique|pay_unique').digest('hex')};
 
@@ -19,7 +19,7 @@ function fixture(change={}) {
     if(options.method==='POST') {
       assert.equal(url,'https://api.razorpay.com/v1/orders');
       const data=JSON.parse(options.body);
-      assert.equal(data.amount,9900);
+      assert.equal(data.amount,4900);
       assert.equal(data.currency,'INR');
       assert(!options.body.includes(card.person)&&!options.body.includes(card.venue));
       return Response.json({...data,id:'order_unique'});
@@ -97,7 +97,7 @@ test('API separates environments and requires payment before guest publication',
   assert.equal((await send({action:'create',card})).code,503);
   Object.assign(process.env,env);
   for (const action of ['inspect','submit','approve']) {
-    assert.equal((await send({action,card,confirmed:true,amount:9900})).code,400);
+    assert.equal((await send({action,card,confirmed:true,amount:4900})).code,400);
   }
   const proof=await send({action:'preview',card});
   assert.equal(proof.body.enabled,true);
@@ -108,7 +108,7 @@ test('API separates environments and requires payment before guest publication',
     return Response.json(payment);
   });
   const {body:order}=await send({action:'create',card,amount:1});
-  assert.equal(order.amount,9900);
+  assert.equal(order.amount,4900);
   assert.equal(order.key,env.RAZORPAY_KEY_ID);
   assert.equal(order.currency,'INR');
   assert.equal(order.test,true);
